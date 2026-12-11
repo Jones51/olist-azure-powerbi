@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2937" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker>
+  </defs>
+  <rect width="1280" height="800" fill="#ffffff"/>
+  <text x="20" y="34" font-size="20" font-weight="700">Arquitetura da fundação (F-01 a F-05)</text>
+  <text x="1260" y="34" text-anchor="end" fill="#6b7280">Tracejado = ainda não criado</text>
+
+  <!-- Assinatura -->
+  <rect x="220" y="56" width="700" height="724" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="236" y="80" font-weight="700" font-size="14">Assinatura Azure "Assinatura New"</text>
+  <text x="236" y="98" fill="#475569">Conta de cobrança: tudo que gera custo é faturado aqui</text>
+
+  <!-- Grupo de recursos -->
+  <rect x="240" y="112" width="660" height="528" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="256" y="136" font-weight="700" font-size="14">Grupo de recursos rg-olist-dev · região East US</text>
+  <text x="256" y="154" fill="#475569">Pasta lógica do projeto: agrupa recursos, tags, permissões e custo</text>
+
+  <!-- Storage -->
+  <rect x="260" y="176" width="180" height="150" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="272" y="198" font-weight="700">Conta de armazenamento</text>
+  <text x="272" y="216">stolistdev0001</text>
+  <text x="272" y="234" fill="#475569">ADLS Gen2 · LRS · Hot</text>
+  <rect x="272" y="246" width="156" height="68" rx="6" fill="#ecfeff" stroke="#0891b2"/>
+  <text x="282" y="266" font-weight="600">Contêiner landing</text>
+  <text x="282" y="284">poc/poc_pedidos.csv</text>
+  <text x="282" y="302" fill="#475569">zona de pouso</text>
+
+  <!-- ADF -->
+  <rect x="480" y="176" width="180" height="150" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="492" y="198" font-weight="700">Data Factory</text>
+  <text x="492" y="216">adf-olist-dev-01</text>
+  <text x="492" y="234" fill="#475569">orquestra e copia</text>
+  <rect x="492" y="246" width="156" height="68" rx="6" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text x="502" y="266" font-weight="600">pl_poc_csv_to_sql</text>
+  <text x="502" y="284">atividade Copiar dados</text>
+  <text x="502" y="302" fill="#475569">2 linked services</text>
+
+  <!-- SQL -->
+  <rect x="700" y="176" width="180" height="200" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="712" y="198" font-weight="700">Servidor SQL lógico</text>
+  <text x="712" y="216">sql-olist-dev-01</text>
+  <text x="712" y="234" fill="#475569">firewall + admin Entra</text>
+  <rect x="712" y="246" width="156" height="118" rx="6" fill="#ecfdf5" stroke="#059669"/>
+  <text x="722" y="266" font-weight="600">Banco sqldb-olist</text>
+  <text x="722" y="284" fill="#475569">oferta gratuita, pausa</text>
+  <text x="722" y="306">stg  · poc_pedidos</text>
+  <text x="722" y="326" fill="#6b7280">core · (vazio)</text>
+  <text x="722" y="346" fill="#6b7280">gold · (vazio)</text>
+
+  <!-- Identidade -->
+  <rect x="260" y="396" width="620" height="62" rx="8" fill="#fffbeb" stroke="#d97706"/>
+  <text x="272" y="418" font-weight="700">Identidade gerenciada do Data Factory (sem senhas)</text>
+  <text x="272" y="438">Storage: função Colaborador de Dados do Storage Blob · Banco: usuário com leitura e escrita</text>
+  <line x1="350" y1="396" x2="350" y2="328" stroke="#d97706" stroke-dasharray="3 3"/>
+  <line x1="570" y1="396" x2="570" y2="328" stroke="#d97706" stroke-dasharray="3 3"/>
+  <line x1="790" y1="396" x2="790" y2="378" stroke="#d97706" stroke-dasharray="3 3"/>
+
+  <!-- Monitor -->
+  <rect x="260" y="480" width="300" height="140" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="272" y="502" font-weight="700">Monitoramento e alertas</text>
+  <text x="272" y="524">Grupo de ações ag-olist-dev</text>
+  <text x="272" y="542" fill="#475569">e-mail e push no app do Azure</text>
+  <text x="272" y="566">Regra de alerta no banco:</text>
+  <text x="272" y="584">saldo gratuito &lt; 10.000 s de vCore</text>
+  <text x="272" y="606" fill="#475569">avisa antes de o banco pausar</text>
+
+  <!-- Key Vault futuro -->
+  <rect x="580" y="480" width="300" height="140" rx="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="592" y="502" font-weight="700" fill="#6b7280">Key Vault (história A-06)</text>
+  <text x="592" y="524" fill="#6b7280">Cofre para segredos, se algum</text>
+  <text x="592" y="542" fill="#6b7280">serviço precisar de senha ou chave.</text>
+  <text x="592" y="566" fill="#6b7280">Hoje não é necessário: o Data Factory</text>
+  <text x="592" y="584" fill="#6b7280">já usa identidade gerenciada.</text>
+
+  <!-- Orçamentos -->
+  <rect x="240" y="660" width="660" height="100" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="256" y="684" font-weight="700">Gerenciamento de custos: 2 orçamentos de R$ 10 por mês</text>
+  <text x="256" y="706">Um no grupo de recursos (budget-olist-dev-mensal) e um na assinatura (...-mensal-ass)</text>
+  <text x="256" y="726">Alertas de gasto real e previsto, enviados por e-mail e push pelo ag-olist-dev</text>
+  <text x="256" y="746" fill="#475569">Só avisam, não bloqueiam gasto. Validade atual: 28/02/2027</text>
+
+  <!-- Fontes -->
+  <text x="20" y="160" font-weight="700" font-size="14">Fontes de dados</text>
+  <rect x="20" y="200" width="170" height="100" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <text x="32" y="224" font-weight="700">Arquivo CSV</text>
+  <text x="32" y="244">Hoje: poc_pedidos.csv</text>
+  <text x="32" y="262" fill="#475569">5 linhas de teste</text>
+  <text x="32" y="284" fill="#6b7280">Depois: 9 CSVs da Olist</text>
+  <rect x="20" y="340" width="170" height="80" rx="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="32" y="364" font-weight="700" fill="#6b7280">API do Banco Central</text>
+  <text x="32" y="384" fill="#6b7280">IPCA e dólar</text>
+  <text x="32" y="402" fill="#6b7280">história A-03</text>
+
+  <!-- Computador -->
+  <rect x="950" y="112" width="310" height="528" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="966" y="136" font-weight="700" font-size="14">Seu computador (Windows)</text>
+  <text x="966" y="154" fill="#475569">Fora do Azure, sem custo</text>
+
+  <rect x="970" y="176" width="270" height="110" rx="8" fill="#ffffff" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="982" y="198" font-weight="700">Power BI Desktop (gratuito)</text>
+  <text x="982" y="218">Importa stg.poc_pedidos</text>
+  <text x="982" y="238">Cartão: 830,14 (igual ao banco)</text>
+  <text x="982" y="262" fill="#475569">Modo Import: o banco só acorda</text>
+  <text x="982" y="278" fill="#475569">na atualização dos dados</text>
+
+  <rect x="970" y="336" width="270" height="110" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="982" y="358" font-weight="700">Claude + Power BI Modeling MCP</text>
+  <text x="982" y="378">Servidor local da Microsoft</text>
+  <text x="982" y="398">Lê e altera o modelo semântico</text>
+  <text x="982" y="422" fill="#475569">Não cria visuais do relatório</text>
+
+  <rect x="970" y="496" width="270" height="110" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <text x="982" y="518" font-weight="700">VS Code e portal do Azure</text>
+  <text x="982" y="538">Scripts SQL (schemas, tabela,</text>
+  <text x="982" y="556">usuário do Data Factory)</text>
+  <text x="982" y="580" fill="#475569">Firewall libera só o seu IP</text>
+
+  <rect x="950" y="660" width="310" height="100" rx="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="966" y="684" font-weight="700" fill="#6b7280">GitHub (pendente da F-01)</text>
+  <text x="966" y="706" fill="#6b7280">Repositório público com o projeto,</text>
+  <text x="966" y="724" fill="#6b7280">os scripts SQL, o PBIP e, depois,</text>
+  <text x="966" y="742" fill="#6b7280">os pipelines do Data Factory</text>
+
+  <!-- Setas do fluxo de dados -->
+  <g stroke="#1d4ed8" stroke-width="2.2" fill="none">
+    <line x1="190" y1="250" x2="258" y2="250" marker-end="url(#a)"/>
+    <line x1="440" y1="210" x2="478" y2="210" marker-end="url(#a)"/>
+    <line x1="660" y1="210" x2="698" y2="210" marker-end="url(#a)"/>
+    <line x1="880" y1="210" x2="968" y2="210" marker-end="url(#a)"/>
+    <line x1="1105" y1="336" x2="1105" y2="288" marker-end="url(#a)" marker-start="url(#a)"/>
+  </g>
+  <g fill="#1d4ed8" font-weight="700">
+    <circle cx="224" cy="232" r="11"/><circle cx="459" cy="192" r="11"/><circle cx="679" cy="192" r="11"/><circle cx="924" cy="192" r="11"/><circle cx="1128" cy="312" r="11"/>
+  </g>
+  <g fill="#ffffff" font-weight="700" text-anchor="middle">
+    <text x="224" y="236.5">1</text><text x="459" y="196.5">2</text><text x="679" y="196.5">3</text><text x="924" y="196.5">4</text><text x="1128" y="316.5">5</text>
+  </g>
+  <!-- seta cinza: scripts -->
+  <path d="M970 550 L935 550 L935 330 L882 330" stroke="#6b7280" stroke-width="1.6" fill="none" marker-end="url(#g)"/>
+  <!-- futuro API -->
+  <path d="M190 380 L205 380 L205 300 L258 300" stroke="#6b7280" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#g)"/>
+
+  <!-- Legenda -->
+  <text x="20" y="500" font-weight="700" font-size="14">Fluxo dos dados</text>
+  <text x="20" y="524">1  Upload do CSV</text>
+  <text x="20" y="546">2  Data Factory lê</text>
+  <text x="20" y="568">3  Data Factory grava</text>
+  <text x="20" y="590">4  Power BI importa</text>
+  <text x="20" y="612">5  Claude lê e edita</text>
+  <text x="34" y="630">o modelo (local)</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1ZTE3ZTkxOS02ZDhlLTQzMWMtYjlkYy00YWE4ZmU0ZDM0MzgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaD14xd1Etfstl1jDDYQbw7MAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplZmNiOTI3Zi0zMjQ5LTRmZmQtOGRjOC1hNmNmNDI5ZTc4ZjRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoyxxonl0c8fTfMkdU/rD/swAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg3RAqoK9+wwQUQpLrh9DD/g1K4XjsTwv5ObjG11WstEakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDjYj+3F+N2QqJLamxd3hM8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYII92VBZgodezr5/3PhWX6KuUbmluh2SujnH0YFzBKl+FZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSdkZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjVlMTdlOTE5LTZkOGUtNDMxYy1iOWRjLTRhYThmZTRkMzQzOC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjlmMTkzOGZjLTUxY2ItNGQzMi04M2ZjLTcyZjdmNTY2MTkwOXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDdECqgr37DBBRCkuuH0MP+DUrheOxPC/k5uMbXVay0RqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgghMfmUOv2Z7ZYbySyY/vV4cJd55MO17X61yAx8yFSGKqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggv6FHOsr5q5UWcCBcOHlTKueYBWWqHVCccSd0hIukTeV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDgk3bClto1edPuRFKckvCW3uNs5vHh65RBK1Rp8loEhOTadC5+52C3W1403pMRxwqnPhPXjj5z9prmVBgTMxLY=</c2pa:manifest></metadata></svg>

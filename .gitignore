@@ -1,0 +1,35 @@
+# --- Power BI Project (PBIP) ---
+# Arquivos locais que o Power BI Desktop gera e que não devem ir para o Git
+# Ref.: https://learn.microsoft.com/power-bi/developer/projects/projects-overview
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix
+*.pbit
+
+# --- Dados ---
+# Os CSVs da Olist e extrações locais não vão para o repositório
+data/*
+!data/README.md
+*.csv
+*.parquet
+
+# --- Segredos e configuração local ---
+.env
+.env.*
+*.publishsettings
+local.settings.json
+**/secrets*.json
+
+# --- Claude Code ---
+# Skills de terceiros: instaladas localmente com scripts/instalar-skills.ps1
+.claude/skills/*
+!.claude/skills/README.md
+skills-para-instalar/
+.claude/settings.local.json
+
+# --- Editores e sistema ---
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+desktop.ini

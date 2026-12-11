@@ -1,0 +1,61 @@
+# Diário de uso de IA
+
+Registro de cada uso relevante do Claude no projeto. Ele alimenta o balanço final (história C-04), que precisa mostrar onde a IA ajudou e pelo menos um caso em que ela errou.
+
+## Como registrar
+
+Copie o bloco abaixo para cada uso. Seja honesto no "ajuste humano": é a parte mais valiosa do case.
+
+```markdown
+### AAAA-MM-DD · <ID da história> · <tarefa em poucas palavras>
+- **Ferramenta:** Claude (app / Claude Code / MCP do Power BI) e skill usada, se houver
+- **Prompt (resumo):** o que foi pedido
+- **Resultado:** o que a IA entregou
+- **Ajuste humano:** o que foi corrigido, rejeitado ou validado, e como
+- **Erro da IA?** sim/não. Se sim, qual e como foi detectado
+- **Tempo estimado poupado:** ex.: 30 min
+```
+
+## Registros
+
+### 2026-12-10 · F-01 · Esqueleto do repositório
+- **Ferramenta:** Claude (projeto no claude.ai com acesso à pasta local)
+- **Prompt (resumo):** criar a estrutura de pastas, README, .gitignore para PBIP, guia de configuração do Azure para a F-02 e instalar skills de Power BI
+- **Resultado:** estrutura `infra/ pipelines/ sql/ powerbi/ docs/`, README inicial, `.gitignore`, `CLAUDE.md`, guia `docs/setup-azure-f02.md` com preços de fontes oficiais, três skills em `.claude/skills/`
+- **Ajuste humano:** Foi necessária a mudança do nome do banco de dados que já existia, que a gente teve que alterar. Na parte da criação do data factory, a gente teve que mudar o script para ser rodado antes, para deletar por questões de permissão entre as configurações que foram aplicadas. 
+- **Erro da IA?** Acredito que não houve nenhum erro no processo, só o nome que já havia sido utilizado e essa questão da permissão que a gente teve que ajustar. No restante, percorreu tudo de maneira correta até conseguir aceitar e fazer a conexão com o MCP do Power BI sem problemas. 
+- **Tempo estimado poupado:** É um processo que eu não teria experiência para fazer. Provavelmente, ia demorar muito mais tempo seguindo algum tutorial e fazendo todas as etapas manualmente também. Com a ajuda da IA, a gente conseguiu automatizar grande parte do processo e toda a parte de configuração do Azure, em que consegui configurar o teste do começo ao fim e validar as informações. 
+
+<!-- As entradas abaixo foram rascunhadas pelo Claude em 2026-12-11 a partir da conversa. Revise e ajuste com as suas palavras. -->
+
+### 2026-12-11 · F-02 · Grupo de recursos, orçamento e grupo de ações
+- **Ferramenta:** Claude (projeto no claude.ai), guia `docs/setup-azure-f02.md`
+- **Prompt (resumo):** passo a passo de custo baixo para criar o grupo de recursos e o alerta de orçamento
+- **Resultado:** guia com preços de fontes oficiais; `rg-olist-dev`, dois orçamentos de R$ 10 e o grupo de ações `ag-olist-dev`
+- **Ajuste humano:** a criação do grupo de ações falhou porque o provedor `Microsoft.Insights` não estava registrado. O passo de registro estava no guia, mas só foi feito depois do erro
+- **Erro da IA?** não
+- **Tempo estimado poupado:** _preencher_
+
+### 2026-12-11 · F-03 · Azure SQL Database gratuito
+- **Ferramenta:** Claude (projeto no claude.ai), guia `docs/setup-azure-f03.md`
+- **Prompt (resumo):** criar o banco na oferta gratuita com pausa automática, schemas e alerta de saldo
+- **Resultado:** `sql-olist-dev-01` / `sqldb-olist`, schemas `stg`, `core` e `gold`, alerta em saldo gratuito < 10.000 s
+- **Ajuste humano:** a primeira conferência dos schemas voltou vazia porque a conexão estava no banco `master`. Foi preciso trocar para `sqldb-olist` e rodar o script
+- **Erro da IA?** sim, pequeno. O guia não avisou que a regra de alerta tem custo estimado de US$ 0,10 por mês. Detectado na tela de criação do alerta
+- **Tempo estimado poupado:** _preencher_
+
+### 2026-12-11 · F-04 · Claude conectado ao Power BI pelo MCP
+- **Ferramenta:** Claude Code no VS Code + Power BI Modeling MCP Server
+- **Prompt (resumo):** conectar ao arquivo `teste-mcp` no Power BI Desktop e listar tabelas e colunas
+- **Resultado:** conexão estabelecida e tabela `Vendas` listada com as duas colunas (print em `img/mcp-powerBi.png`)
+- **Ajuste humano:** o arquivo de configuração já tinha outras preferências; o bloco `mcpServers` foi inserido sem apagar o restante. Aceite do EULA autorizado por mim
+- **Erro da IA?** não
+- **Tempo estimado poupado:** _preencher_
+
+### 2026-12-11 · F-05 · Prova de conceito de ponta a ponta
+- **Ferramenta:** Claude (projeto no claude.ai), guia `docs/setup-poc-f05.md`
+- **Prompt (resumo):** levar um CSV do Data Lake até uma tabela do Azure SQL e ler no Power BI
+- **Resultado:** `stolistdev0001`, `adf-olist-dev-01`, pipeline `pl_poc_csv_to_sql`; 5 linhas e total 830,14 no banco e no Power BI
+- **Ajuste humano:** nome do storage trocado (o sugerido já existia); redundância corrigida de GRS para LRS; login Entra falhou no VS Code e os scripts foram rodados no editor de consultas do portal; linha vazia removida do mapeamento
+- **Erro da IA?** sim. O guia mandava usar `TRUNCATE TABLE` no script de pré-cópia, mas a permissão dada ao Data Factory (`db_datawriter`) não permite `TRUNCATE`. O pipeline falhou com erro 2200 e a correção foi trocar por `DELETE FROM`. O guia também não previu a linha vazia de `_load_date` no mapeamento
+- **Tempo estimado poupado:** _preencher_

@@ -1,0 +1,18 @@
+# Normaliza fim de linha para texto e evita diffs falsos entre Windows e GitHub
+* text=auto
+
+# Arquivos do PBIP e scripts são texto
+*.tmdl   text eol=crlf
+*.pbism  text eol=crlf
+*.pbir   text eol=crlf
+*.json   text eol=crlf
+*.sql    text eol=crlf
+*.bicep  text eol=lf
+*.md     text eol=lf
+*.ps1    text eol=crlf
+
+# Binários
+*.pbix binary
+*.abf  binary
+*.png  binary
+*.jpg  binary
