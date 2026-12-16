@@ -1,6 +1,6 @@
 # Olist no Azure + Power BI + Claude
 
-Case de portfólio: pipeline de dados 100% Azure com o dataset público da Olist, modelo semântico e relatório no Power BI Desktop, e uso documentado de IA (Claude) no desenvolvimento.
+Case de portfólio: pipeline de dados 100% Azure com o dataset público da Olist, modelo semântico e relatório no Power BI Desktop, publicados no Power BI Service, e uso documentado de IA (Claude) no desenvolvimento.
 
 > Status: em construção. A versão final deste README, com capturas de tela e instruções de reprodução, sai na história C-05.
 
@@ -14,6 +14,7 @@ Case de portfólio: pipeline de dados 100% Azure com o dataset público da Olist
 | Modelo semântico com Claude via MCP | A fazer |
 | Relatório | A fazer |
 | Controle de acesso | A fazer |
+| Power BI Service e comparação com Fabric | A fazer |
 | Documento do case | A fazer |
 
 ## Pergunta de negócio
@@ -33,6 +34,7 @@ O diagrama mostra o estado atual, validado de ponta a ponta com um arquivo de te
 | Transformação | Azure SQL Database (oferta gratuita) | Volume pequeno, transformação cabe em SQL, custo zero dentro do limite mensal |
 | Segredos | Azure Key Vault | Nenhuma senha no código nem no pipeline |
 | Semântica e relatório | Power BI Desktop (gratuito), formato PBIP/TMDL | Versionável no Git |
+| Publicação | Power BI Service (teste do Fabric), workspaces Dev e Prod | Atualização agendada, integração Git, pipeline de implantação e RLS imposto |
 | IA | Claude + Power BI Modeling MCP | Cria medidas, relacionamentos e descrições direto no modelo |
 
 As decisões e alternativas ficam em [`docs/adr/`](docs/adr/) e os custos em [`docs/custos.md`](docs/custos.md).

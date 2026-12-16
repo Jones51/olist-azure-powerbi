@@ -24,3 +24,5 @@ Decisões previstas (história C-02):
 - 0002: Azure SQL Database e não Synapse ou Fabric
 - 0003: Claude via MCP e não Copilot
 - 0004: Modo Import e não DirectQuery
+- 0005: Controle de acesso em três camadas (aceita, ver 0005-controle-de-acesso.md)
+- 0006: Azure como base, Power BI Service para publicação e Fabric só para comparação (aceita, ver 0006-azure-base-service-fabric.md)
