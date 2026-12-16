@@ -47,6 +47,8 @@ Se preferir o editor de consultas do portal, apague as linhas `GO` antes de exec
 
 No estúdio do Data Factory, crie três conjuntos de dados.
 
+> **Ordem que evita erro.** Na tela de criação, deixe pasta, arquivo e tabela **em branco** e escolha **Importar esquema: Nenhum**. Depois de clicar em OK, crie os parâmetros na aba **Parâmetros** e só então preencha as expressões `@dataset()...` na aba **Conexão**, com "Adicionar conteúdo dinâmico". Se a expressão for digitada na tela de criação com o esquema em "Da conexão/repositório", aparece "Falha na importação do esquema: ... property 'arquivo' doesn't exist", porque o parâmetro ainda não existe. A aba Esquema desses conjuntos fica vazia, e isso é esperado.
+
 **`ds_adls_landing_csv`** (Azure Data Lake Storage Gen2 > **DelimitedText**)
 
 - Linked service: `ls_adls_olist`. Marque **Primeira linha como cabeçalho**. Importar esquema: **Nenhum**.
