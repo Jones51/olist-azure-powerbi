@@ -69,3 +69,11 @@ Padronização dos nomes dos projetos e estrutura em inglês, uma vez que a idei
 - **Ajuste humano:** conferência no Power BI Desktop (relações, tabela de datas e receita por ano batendo com o banco) e pedido para reorganizar a disposição das tabelas
 - **Erro da IA?** não
 - **Tempo estimado poupado:** _preencher_
+
+### 2026-12-18 · M-03 · Medidas base
+- **Ferramenta:** Claude (projeto no claude.ai) com o servidor MCP de modelagem do Power BI, conectado ao modelo aberto no Desktop
+- **Prompt (resumo):** criar as medidas base em inglês e validar cada uma contra o gold
+- **Resultado:** tabela `Key Measures` com 14 medidas em quatro pastas, todas com descrição e formato; validação por consulta DAX registrada em `docs/setup-modelo-m03.md`
+- **Ajuste humano:** revisão das medidas no Desktop e salvamento do projeto
+- **Erro da IA?** pequeno. A primeira tentativa usou o nome `Measures` para a tabela, que é reservado pelo Power BI; a tabela ficou como `Key Measures`
+- **Tempo estimado poupado:** _preencher_

@@ -1,0 +1,97 @@
+/// Home table for all measures. It holds no data.
+table 'Key Measures'
+	lineageTag: d9713da7-c2f9-4548-bfb6-80b379279278
+
+	/// Total value of products sold, in BRL. Freight is not included.
+	measure Revenue = SUM ( 'Order Items'[product_amount] )
+		formatString: "R$" #,0.00
+		displayFolder: Sales
+		lineageTag: cf6f8a4c-d071-4edc-8549-2c52126a2c2a
+
+	/// Total freight charged to customers, in BRL.
+	measure Freight = SUM ( 'Order Items'[freight_amount] )
+		formatString: "R$" #,0.00
+		displayFolder: Sales
+		lineageTag: 27db11bd-5159-4a56-b5a1-e66c951f62cc
+
+	/// Freight as a share of revenue.
+	measure 'Freight Ratio' = DIVIDE ( [Freight], [Revenue] )
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: 6ba5e8c5-6c09-45db-8e98-5a4caae86abd
+
+	/// Number of order items sold. One order can have several items.
+	measure 'Items Sold' = COUNTROWS ( 'Order Items' )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: ca3ea9e3-6137-4834-8c8c-77dfb20a557c
+
+	/// Revenue divided by the number of orders that have at least one item, in BRL.
+	measure 'Average Order Value' = DIVIDE ( [Revenue], DISTINCTCOUNT ( 'Order Items'[order_id] ) )
+		formatString: "R$" #,0.00
+		displayFolder: Sales
+		lineageTag: 958dd294-ad75-4eaf-8d41-653b38635a45
+
+	/// Total amount paid by customers, in BRL. Includes freight and installment interest.
+	measure 'Payment Amount' = SUM ( Payments[payment_amount] )
+		formatString: "R$" #,0.00
+		displayFolder: Sales
+		lineageTag: 2fb8ed4e-a5f2-4919-b755-37c7d54862a0
+
+	/// Number of orders, in any status.
+	measure 'Order Count' = COUNTROWS ( Orders )
+		formatString: #,0
+		displayFolder: Orders
+		lineageTag: e4b3f64c-95f3-418a-8b53-bc77355c2561
+
+	/// Number of distinct customers who placed at least one order.
+	measure 'Customer Count' = DISTINCTCOUNT ( Orders[customer_key] )
+		formatString: #,0
+		displayFolder: Orders
+		lineageTag: d8986894-64b7-4f86-80b4-1ffd378b2f58
+
+	/// Number of orders with a recorded delivery date.
+	measure 'Delivered Orders' = CALCULATE ( COUNTROWS ( Orders ), Orders[is_delivered] = TRUE () )
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: e4b5510f-737c-49ef-8690-ea08ad923a2d
+
+	/// Average number of days between purchase and delivery, for delivered orders.
+	measure 'Average Delivery Days' = AVERAGE ( Orders[days_to_deliver] )
+		formatString: #,0.0
+		displayFolder: Delivery
+		lineageTag: a971a70a-ac64-4b80-865a-a374c0886618
+
+	/// Number of orders delivered after the estimated delivery date.
+	measure 'Late Orders' = CALCULATE ( COUNTROWS ( Orders ), Orders[is_late] = TRUE () )
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: 60bd8f81-f72a-45ae-85d9-86e2384b1d6a
+
+	/// Share of delivered orders that arrived after the estimated delivery date.
+	measure 'Late Delivery Rate' = DIVIDE ( [Late Orders], [Delivered Orders] )
+		formatString: 0.0%
+		displayFolder: Delivery
+		lineageTag: c7a49c4f-a433-4c6c-a348-da66b22b2126
+
+	/// Number of customer reviews.
+	measure 'Review Count' = COUNTROWS ( Reviews )
+		formatString: #,0
+		displayFolder: Reviews
+		lineageTag: 4213fe06-c578-41fb-a865-64fe5cefb334
+
+	/// Average review score, from 1 to 5.
+	measure 'Average Review Score' = AVERAGE ( Reviews[review_score] )
+		formatString: 0.00
+		displayFolder: Reviews
+		lineageTag: 4c2c585c-2f0a-4a67-bb36-13972d09ee50
+
+	column Placeholder
+		isHidden
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+	partition 'Key Measures' = calculated
+		mode: import
+		source = ROW("Placeholder", BLANK())
+
