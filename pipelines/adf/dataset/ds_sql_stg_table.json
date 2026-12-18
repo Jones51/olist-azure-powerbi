@@ -1,0 +1,24 @@
+{
+    "name": "ds_sql_stg_table",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "ls_sqldb_olist",
+            "type": "LinkedServiceReference"
+        },
+        "parameters": {
+            "table": {
+                "type": "string"
+            }
+        },
+        "annotations": [],
+        "type": "AzureSqlTable",
+        "schema": [],
+        "typeProperties": {
+            "schema": "stg",
+            "table": {
+                "value": "@dataset().table",
+                "type": "Expression"
+            }
+        }
+    }
+}

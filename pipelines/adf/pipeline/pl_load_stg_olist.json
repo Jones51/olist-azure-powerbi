@@ -1,0 +1,145 @@
+{
+    "name": "pl_load_stg_olist",
+    "properties": {
+        "description": "Copies the 9 Olist CSV files of one load_date folder from the data lake into the stg tables (story A-05).",
+        "activities": [
+            {
+                "name": "ForEach_file",
+                "type": "ForEach",
+                "dependsOn": [],
+                "userProperties": [],
+                "typeProperties": {
+                    "items": {
+                        "value": "@pipeline().parameters.files",
+                        "type": "Expression"
+                    },
+                    "isSequential": true,
+                    "activities": [
+                        {
+                            "name": "Copy_csv_to_stg",
+                            "type": "Copy",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.12:00:00",
+                                "retry": 0,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "DelimitedTextSource",
+                                    "additionalColumns": [
+                                        {
+                                            "name": "_source_file",
+                                            "value": {
+                                                "value": "@concat('landing/olist/load_date=', pipeline().parameters.load_date, '/', item().file)",
+                                                "type": "Expression"
+                                            }
+                                        }
+                                    ],
+                                    "storeSettings": {
+                                        "type": "AzureBlobFSReadSettings",
+                                        "recursive": true,
+                                        "enablePartitionDiscovery": false
+                                    },
+                                    "formatSettings": {
+                                        "type": "DelimitedTextReadSettings"
+                                    }
+                                },
+                                "sink": {
+                                    "type": "AzureSqlSink",
+                                    "preCopyScript": {
+                                        "value": "@concat('TRUNCATE TABLE stg.', item().table)",
+                                        "type": "Expression"
+                                    },
+                                    "writeBehavior": "insert",
+                                    "sqlWriterUseTableLock": false
+                                },
+                                "enableStaging": false,
+                                "dataIntegrationUnits": 4
+                            },
+                            "inputs": [
+                                {
+                                    "referenceName": "ds_adls_landing_csv",
+                                    "type": "DatasetReference",
+                                    "parameters": {
+                                        "folder": {
+                                            "value": "@concat('olist/load_date=', pipeline().parameters.load_date)",
+                                            "type": "Expression"
+                                        },
+                                        "file": {
+                                            "value": "@item().file",
+                                            "type": "Expression"
+                                        }
+                                    }
+                                }
+                            ],
+                            "outputs": [
+                                {
+                                    "referenceName": "ds_sql_stg_table",
+                                    "type": "DatasetReference",
+                                    "parameters": {
+                                        "table": {
+                                            "value": "@item().table",
+                                            "type": "Expression"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        ],
+        "parameters": {
+            "load_date": {
+                "type": "string",
+                "defaultValue": "2026-12-16"
+            },
+            "files": {
+                "type": "array",
+                "defaultValue": [
+                    {
+                        "file": "olist_customers_dataset.csv",
+                        "table": "olist_customers"
+                    },
+                    {
+                        "file": "olist_geolocation_dataset.csv",
+                        "table": "olist_geolocation"
+                    },
+                    {
+                        "file": "olist_order_items_dataset.csv",
+                        "table": "olist_order_items"
+                    },
+                    {
+                        "file": "olist_order_payments_dataset.csv",
+                        "table": "olist_order_payments"
+                    },
+                    {
+                        "file": "olist_order_reviews_dataset.csv",
+                        "table": "olist_order_reviews"
+                    },
+                    {
+                        "file": "olist_orders_dataset.csv",
+                        "table": "olist_orders"
+                    },
+                    {
+                        "file": "olist_products_dataset.csv",
+                        "table": "olist_products"
+                    },
+                    {
+                        "file": "olist_sellers_dataset.csv",
+                        "table": "olist_sellers"
+                    },
+                    {
+                        "file": "product_category_name_translation.csv",
+                        "table": "olist_category_translation"
+                    }
+                ]
+            }
+        },
+        "annotations": []
+    }
+}

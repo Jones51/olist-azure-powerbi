@@ -1,0 +1,87 @@
+{
+    "name": "pl_ingest_bcb_sgs",
+    "properties": {
+        "description": "Downloads one Central Bank of Brazil SGS series as JSON into the landing zone of the data lake (story A-03).",
+        "activities": [
+            {
+                "name": "Copy_sgs_to_landing",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "BinarySource",
+                        "storeSettings": {
+                            "type": "HttpReadSettings",
+                            "requestMethod": "GET"
+                        },
+                        "formatSettings": {
+                            "type": "BinaryReadSettings"
+                        }
+                    },
+                    "sink": {
+                        "type": "BinarySink",
+                        "storeSettings": {
+                            "type": "AzureBlobFSWriteSettings"
+                        }
+                    },
+                    "enableStaging": false
+                },
+                "inputs": [
+                    {
+                        "referenceName": "ds_http_bcb_sgs",
+                        "type": "DatasetReference",
+                        "parameters": {
+                            "relative_url": {
+                                "value": "@concat('dados/serie/bcdata.sgs.', pipeline().parameters.series_code, '/dados?formato=json&dataInicial=', pipeline().parameters.start_date, '&dataFinal=', pipeline().parameters.end_date)",
+                                "type": "Expression"
+                            }
+                        }
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "ds_adls_landing_binary",
+                        "type": "DatasetReference",
+                        "parameters": {
+                            "folder": {
+                                "value": "@concat('bcb/', pipeline().parameters.series_folder, '/load_date=', formatDateTime(convertFromUtc(utcnow(), 'E. South America Standard Time'), 'yyyy-MM-dd'))",
+                                "type": "Expression"
+                            },
+                            "file": {
+                                "value": "@concat('sgs_', pipeline().parameters.series_code, '.json')",
+                                "type": "Expression"
+                            }
+                        }
+                    }
+                ]
+            }
+        ],
+        "parameters": {
+            "series_code": {
+                "type": "string",
+                "defaultValue": "433"
+            },
+            "series_folder": {
+                "type": "string",
+                "defaultValue": "sgs_433_ipca"
+            },
+            "start_date": {
+                "type": "string",
+                "defaultValue": "01/01/2016"
+            },
+            "end_date": {
+                "type": "string",
+                "defaultValue": "31/12/2018"
+            }
+        },
+        "annotations": []
+    }
+}

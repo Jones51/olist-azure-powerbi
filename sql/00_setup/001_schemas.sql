@@ -1,5 +1,5 @@
 -- 001_schemas.sql
--- Cria os schemas do projeto (história F-03). Reexecutável.
+-- Creates the project schemas (story F-03). Re-runnable.
 
 IF NOT EXISTS (SELECT 1 FROM sys.schemas WHERE name = 'stg')
     EXEC('CREATE SCHEMA stg AUTHORIZATION dbo');

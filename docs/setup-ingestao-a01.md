@@ -19,7 +19,7 @@ landing/
 │   ├── sgs_433_ipca/
 │   │   └── load_date=2026-12-16/
 │   │       └── sgs_433.json
-│   └── sgs_1_dolar/
+│   └── sgs_1_usd/
 │       └── load_date=2026-12-16/
 │           └── sgs_1.json
 └── poc/
@@ -42,14 +42,14 @@ No portal: `stolistdev0001` > **Contêineres** > `landing`.
 
 1. **+ Adicionar diretório** > `olist` > Salvar.
 2. **+ Adicionar diretório** > `bcb` > Salvar.
-3. Entre em `bcb` e crie `sgs_433_ipca` e `sgs_1_dolar`.
+3. Entre em `bcb` e crie `sgs_433_ipca` e `sgs_1_usd`.
 
 As pastas `load_date=...` não precisam ser criadas à mão: o upload da A-02 e os pipelines criam cada uma na hora da carga.
 
 Alternativa pela linha de comando (Cloud Shell), se preferir:
 
 ```bash
-for d in olist bcb/sgs_433_ipca bcb/sgs_1_dolar; do
+for d in olist bcb/sgs_433_ipca bcb/sgs_1_usd; do
   az storage fs directory create --name "$d" --file-system landing \
     --account-name stolistdev0001 --auth-mode login
 done
@@ -64,7 +64,7 @@ No contêiner `landing` devem aparecer três pastas: `bcb`, `olist` e `poc`. Den
 ## Critério de aceite
 
 - [ ] `landing/olist/` criada.
-- [ ] `landing/bcb/sgs_433_ipca/` e `landing/bcb/sgs_1_dolar/` criadas.
+- [ ] `landing/bcb/sgs_433_ipca/` e `landing/bcb/sgs_1_usd/` criadas.
 - [ ] Convenção documentada (este arquivo).
 - [ ] Print do contêiner salvo em `img\`.
 

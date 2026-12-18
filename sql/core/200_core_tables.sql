@@ -1,9 +1,9 @@
--- 200_core_tabelas.sql
--- Tabelas do schema core (história T-01). Reexecutável.
--- Regra do schema core: os mesmos dados da stg, com tipos corretos, textos
--- limpos, chave primária e sem duplicidade. Os nomes seguem a fonte, com as
--- correções listadas em docs/setup-transformacao-t01.md.
--- As tabelas são preenchidas pelos procedimentos de 210_core_procedimentos.sql.
+-- 200_core_tables.sql
+-- Tables of the core schema (story T-01). Re-runnable.
+-- Rule of the core schema: the same data as stg, with proper types, clean text,
+-- a primary key and no duplicates. Names follow the source, with the fixes
+-- listed in docs/setup-transformacao-t01.md.
+-- The tables are filled by the procedures in 210_core_procedures.sql.
 
 IF OBJECT_ID('core.customers', 'U') IS NULL
 BEGIN
@@ -30,7 +30,7 @@ GO
 
 IF OBJECT_ID('core.geolocation', 'U') IS NULL
 BEGIN
-    -- Uma linha por prefixo de CEP (a fonte tem cerca de 1 milhão de pontos).
+    -- One row per zip code prefix (the source has about 1 million points).
     CREATE TABLE core.geolocation (
         zip_code_prefix             CHAR(5)        NOT NULL CONSTRAINT PK_core_geolocation PRIMARY KEY,
         latitude                    DECIMAL(9,6)   NULL,
@@ -113,7 +113,7 @@ GO
 
 IF OBJECT_ID('core.order_reviews', 'U') IS NULL
 BEGIN
-    -- Na fonte, review_id se repete em pedidos diferentes. A chave é o par.
+    -- In the source, review_id repeats across orders. The key is the pair.
     CREATE TABLE core.order_reviews (
         review_id                   CHAR(32)        NOT NULL,
         order_id                    CHAR(32)        NOT NULL,
@@ -129,25 +129,25 @@ GO
 
 IF OBJECT_ID('core.bcb_sgs', 'U') IS NULL
 BEGIN
-    -- Séries do Banco Central: 433 = IPCA mensal (%), 1 = dólar de venda diário (R$).
+    -- Central Bank of Brazil series: 433 = monthly IPCA inflation (%), 1 = daily US dollar selling rate (BRL).
     CREATE TABLE core.bcb_sgs (
-        serie_codigo                INT            NOT NULL,
-        data_referencia             DATE           NOT NULL,
-        valor                       DECIMAL(18,6)  NOT NULL,
-        CONSTRAINT PK_core_bcb_sgs PRIMARY KEY (serie_codigo, data_referencia)
+        series_code                 INT            NOT NULL,
+        reference_date              DATE           NOT NULL,
+        series_value                DECIMAL(18,6)  NOT NULL,
+        CONSTRAINT PK_core_bcb_sgs PRIMARY KEY (series_code, reference_date)
     );
 END
 GO
 
-IF OBJECT_ID('core.carga_log', 'U') IS NULL
+IF OBJECT_ID('core.load_log', 'U') IS NULL
 BEGIN
-    -- Registro de cada carga: quantas linhas havia na stg e quantas ficaram no core.
-    CREATE TABLE core.carga_log (
-        carga_log_id                INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_core_carga_log PRIMARY KEY,
-        tabela                      VARCHAR(60)    NOT NULL,
-        linhas_stg                  INT            NOT NULL,
-        linhas_core                 INT            NOT NULL,
-        executado_em                DATETIME2(0)   NOT NULL CONSTRAINT DF_core_carga_log_em DEFAULT (SYSUTCDATETIME())
+    -- Log of every load: how many rows were in stg and how many ended up in core.
+    CREATE TABLE core.load_log (
+        load_log_id                 INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_core_load_log PRIMARY KEY,
+        table_name                  VARCHAR(60)    NOT NULL,
+        stg_rows                    INT            NOT NULL,
+        core_rows                   INT            NOT NULL,
+        executed_at                 DATETIME2(0)   NOT NULL CONSTRAINT DF_core_load_log_at DEFAULT (SYSUTCDATETIME())
     );
 END
 GO

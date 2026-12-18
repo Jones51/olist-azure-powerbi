@@ -1,13 +1,14 @@
 # sql
 
-Scripts do Azure SQL Database, executados em ordem numérica. Todos devem ser reexecutáveis.
+Azure SQL Database scripts, run in numeric order. Every script can be run again safely.
 
-| Pasta | Conteúdo |
+| Folder | Content |
 |---|---|
-| `00_setup/` | Schemas, usuários e permissões |
-| `stg/` | Tabelas de staging, uma por arquivo de origem, com `_load_date` e `_source_file` |
-| `core/` | Procedures que tipam, limpam e deduplicam (T-01) |
-| `gold/` | Dimensões, fatos e indicadores econômicos do modelo estrela (T-03 a T-05) |
-| `quality/` | Verificações de qualidade que interrompem o pipeline em caso de falha (T-02) |
+| `00_setup/` | Schemas, users and permissions |
+| `stg/` | Staging tables, one per source file, with `_load_date` and `_source_file` |
+| `core/` | Typed, cleaned and deduplicated tables, loaded by `core.usp_load_all` (T-01) |
+| `gold/` | Star schema: dimensions, facts and monthly indicators, loaded by `gold.usp_load_all` (T-03 to T-05) |
+| `quality/` | Checks that compare each layer with the expected numbers (`900_check_stg`, `910_check_core`, `920_check_gold`) |
+| `migrations/` | One-off scripts that change objects already deployed |
 
-Padrão de nomes: `NNN_descricao.sql`, por exemplo `gold/310_dim_cliente.sql`.
+File names follow `NNN_description.sql`, for example `gold/300_gold_tables.sql`. Object names follow [docs/naming-conventions.md](../docs/naming-conventions.md).

@@ -1,0 +1,25 @@
+{
+    "name": "ds_http_bcb_sgs",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "ls_http_bcb",
+            "type": "LinkedServiceReference"
+        },
+        "parameters": {
+            "relative_url": {
+                "type": "string"
+            }
+        },
+        "annotations": [],
+        "type": "Binary",
+        "typeProperties": {
+            "location": {
+                "type": "HttpServerLocation",
+                "relativeUrl": {
+                    "value": "@dataset().relative_url",
+                    "type": "Expression"
+                }
+            }
+        }
+    }
+}

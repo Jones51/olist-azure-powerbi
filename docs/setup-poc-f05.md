@@ -9,7 +9,7 @@ Esta história valida o caminho inteiro com um arquivo pequeno antes de investir
 Arquivos de apoio já no projeto:
 
 - `data\poc\poc_pedidos.csv`: 5 linhas de teste.
-- `sql\00_setup\002_usuario_adf.sql`: acesso do Data Factory ao banco.
+- `sql\00_setup\002_adf_user.sql`: acesso do Data Factory ao banco.
 - `sql\stg\100_stg_poc_pedidos.sql`: tabela de destino.
 
 ---
@@ -44,7 +44,7 @@ O caminho final é `landing/poc/poc_pedidos.csv`.
 
 O Data Factory parado não custa nada. Ele só cobra por execução.
 
-> Se você usar outro nome para o Data Factory, troque `adf-olist-dev-01` dentro de `sql\00_setup\002_usuario_adf.sql`.
+> Se você usar outro nome para o Data Factory, troque `adf-olist-dev-01` dentro de `sql\00_setup\002_adf_user.sql`.
 
 ## Passo 4. Dar permissões à identidade gerenciada do Data Factory
 
@@ -60,7 +60,7 @@ O Data Factory tem uma identidade própria no Microsoft Entra, com o mesmo nome 
 **No banco:**
 
 1. No VS Code, conecte em `sqldb-olist` com a sua conta **Microsoft Entra** (não com o login SQL, senão o comando falha).
-2. Rode `sql\00_setup\002_usuario_adf.sql`.
+2. Rode `sql\00_setup\002_adf_user.sql`.
 3. Rode `sql\stg\100_stg_poc_pedidos.sql`.
 4. Desconecte.
 
@@ -123,7 +123,7 @@ Opcional, para juntar com a F-04: peça ao Claude para conectar a esse arquivo e
 | Sintoma | Causa provável | O que fazer |
 |---|---|---|
 | Teste do linked service do storage falha com 403 | Função IAM ainda propagando ou atribuída na identidade errada | Aguarde 5 minutos e confira a atribuição no IAM do storage |
-| `Login failed for user '<token-identified principal>'` | Usuário do ADF não criado no banco | Rode `002_usuario_adf.sql` conectado com Entra |
+| `Login failed for user '<token-identified principal>'` | Usuário do ADF não criado no banco | Rode `002_adf_user.sql` conectado com Entra |
 | `CREATE USER ... FROM EXTERNAL PROVIDER` falha | Você está conectado com o login SQL | Reconecte com a conta Microsoft Entra |
 | Erro de firewall no ADF | Exceção de serviços do Azure desmarcada | Servidor SQL > Rede > marque a exceção |
 | Tempo esgotado na primeira tentativa | Banco pausado, acordando | Tente de novo após um minuto |

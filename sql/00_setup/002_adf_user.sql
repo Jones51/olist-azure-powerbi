@@ -1,7 +1,7 @@
--- 002_usuario_adf.sql
--- Dá acesso ao banco para a identidade gerenciada do Data Factory (história F-05). Reexecutável.
--- IMPORTANTE: rode conectado com a sua conta Microsoft Entra (não com o login SQL),
--- no banco sqldb-olist. O nome entre colchetes é o nome do Data Factory.
+-- 002_adf_user.sql
+-- Grants database access to the Data Factory managed identity (story F-05). Re-runnable.
+-- IMPORTANT: run it connected with a Microsoft Entra account (not the SQL login),
+-- on the sqldb-olist database. The name in brackets is the Data Factory name.
 
 IF NOT EXISTS (SELECT 1 FROM sys.database_principals WHERE name = 'adf-olist-dev-01')
     CREATE USER [adf-olist-dev-01] FROM EXTERNAL PROVIDER;

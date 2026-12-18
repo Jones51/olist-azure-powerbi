@@ -1,0 +1,149 @@
+{
+    "name": "pl_load_stg_bcb",
+    "properties": {
+        "description": "Copies the Central Bank of Brazil JSON series of one load_date folder from the data lake into stg.bcb_sgs (story A-05).",
+        "activities": [
+            {
+                "name": "Truncate_stg_bcb",
+                "type": "Script",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "linkedServiceName": {
+                    "referenceName": "ls_sqldb_olist",
+                    "type": "LinkedServiceReference"
+                },
+                "typeProperties": {
+                    "scripts": [
+                        {
+                            "type": "NonQuery",
+                            "text": "TRUNCATE TABLE stg.bcb_sgs"
+                        }
+                    ],
+                    "scriptBlockExecutionTimeout": "02:00:00"
+                }
+            },
+            {
+                "name": "ForEach_series",
+                "type": "ForEach",
+                "dependsOn": [
+                    {
+                        "activity": "Truncate_stg_bcb",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "items": {
+                        "value": "@pipeline().parameters.series",
+                        "type": "Expression"
+                    },
+                    "isSequential": true,
+                    "activities": [
+                        {
+                            "name": "Copy_json_to_stg",
+                            "type": "Copy",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.12:00:00",
+                                "retry": 0,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "JsonSource",
+                                    "additionalColumns": [
+                                        {
+                                            "name": "series_code",
+                                            "value": {
+                                                "value": "@item().code",
+                                                "type": "Expression"
+                                            }
+                                        },
+                                        {
+                                            "name": "_source_file",
+                                            "value": {
+                                                "value": "@concat('landing/bcb/', item().folder, '/load_date=', pipeline().parameters.load_date, '/sgs_', item().code, '.json')",
+                                                "type": "Expression"
+                                            }
+                                        }
+                                    ],
+                                    "storeSettings": {
+                                        "type": "AzureBlobFSReadSettings",
+                                        "recursive": true,
+                                        "enablePartitionDiscovery": false
+                                    },
+                                    "formatSettings": {
+                                        "type": "JsonReadSettings"
+                                    }
+                                },
+                                "sink": {
+                                    "type": "AzureSqlSink",
+                                    "writeBehavior": "insert",
+                                    "sqlWriterUseTableLock": false
+                                },
+                                "enableStaging": false
+                            },
+                            "inputs": [
+                                {
+                                    "referenceName": "ds_adls_landing_json",
+                                    "type": "DatasetReference",
+                                    "parameters": {
+                                        "folder": {
+                                            "value": "@concat('bcb/', item().folder, '/load_date=', pipeline().parameters.load_date)",
+                                            "type": "Expression"
+                                        },
+                                        "file": {
+                                            "value": "@concat('sgs_', item().code, '.json')",
+                                            "type": "Expression"
+                                        }
+                                    }
+                                }
+                            ],
+                            "outputs": [
+                                {
+                                    "referenceName": "ds_sql_stg_table",
+                                    "type": "DatasetReference",
+                                    "parameters": {
+                                        "table": "bcb_sgs"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        ],
+        "parameters": {
+            "load_date": {
+                "type": "string",
+                "defaultValue": "2026-12-16"
+            },
+            "series": {
+                "type": "array",
+                "defaultValue": [
+                    {
+                        "code": "433",
+                        "folder": "sgs_433_ipca"
+                    },
+                    {
+                        "code": "1",
+                        "folder": "sgs_1_usd"
+                    }
+                ]
+            }
+        },
+        "annotations": []
+    }
+}

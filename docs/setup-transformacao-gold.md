@@ -6,75 +6,76 @@ Objetivo: montar, a partir do `core`, as tabelas que o Power BI vai importar. S�
 
 **Tempo estimado:** 15 minutos.
 
-**Aviso:** o desenho é uma proposta do Claude e, pelo backlog, **a decisão é sua**. Os pontos que merecem a sua opinião estão na seção "Decisões de desenho". O SQL não foi executado pelo Claude no seu banco. Os números esperados vêm dos arquivos CSV e a conferência do passo 3 é o que valida.
+**Aviso:** a versão com nomes em português foi executada e conferida em 17/12/2026. Esta versão, com nomes em inglês, tem a mesma lógica e os mesmos números esperados, mas ainda não foi executada. A conferência do passo 3 é o que valida.
 
 ## O modelo
 
-![Modelo estrela da camada gold: fato de itens de pedido ao centro, com as dimensões de data, cliente, produto, vendedor e geografia, e os indicadores mensais ligados à data](img/modelo-estrela-gold.png)
+![Star schema of the gold layer: the order items fact at the center, with the date, customer, product, seller and geography dimensions, and the monthly indicators joined to the date](img/gold-star-schema.png)
 
-O diagrama mostra a estrela principal, a de vendas. Ele foi feito com a skill `diagram-design`, no visual padrão dela. A origem editável é [`img/modelo-estrela-gold.html`](img/modelo-estrela-gold.html) e há também a versão vetorial em [`img/modelo-estrela-gold.svg`](img/modelo-estrela-gold.svg).
+O diagrama mostra a estrela principal, a de vendas. Ele foi feito com a skill `diagram-design`, no visual padrão dela. A origem editável é [`img/gold-star-schema.html`](img/gold-star-schema.html) e há também a versão vetorial em [`img/gold-star-schema.svg`](img/gold-star-schema.svg).
 
 O modelo completo tem quatro fatos. Para não virar um emaranhado de linhas, as outras três ficam nesta matriz, que mostra quais dimensões cada fato usa:
 
-| Fato | Data | Cliente | Geografia | Produto | Vendedor |
+| Fato | `dim_date` | `dim_customer` | `dim_geography` | `dim_product` | `dim_seller` |
 |---|:---:|:---:|:---:|:---:|:---:|
-| `fato_itens_pedido` | Sim | Sim | Sim | Sim | Sim |
-| `fato_pedidos` | Sim | Sim | Sim | | |
-| `fato_pagamentos` | Sim | Sim | Sim | | |
-| `fato_avaliacoes` | Sim | Sim | Sim | | |
+| `fact_order_items` | Sim | Sim | Sim | Sim | Sim |
+| `fact_orders` | Sim | Sim | Sim | | |
+| `fact_payments` | Sim | Sim | Sim | | |
+| `fact_reviews` | Sim | Sim | Sim | | |
 
-Em todas, a data é a da compra e a geografia é a do cliente. A `indicadores_mensais` não liga em fato nenhum: ela liga na `dim_data` pelo mês (`ano_mes`).
+Em todas, a data é a da compra e a geografia é a do cliente. A `monthly_indicators` não liga em fato nenhum: ela liga na `dim_date` pelo mês (`year_month`).
 
 | Tabela | Uma linha por | Linhas |
 |---|---|---:|
-| `gold.dim_data` | dia, de 01/01/2016 a 31/12/2018 | 1.096 |
-| `gold.dim_cliente` | cliente único | 96.096 |
-| `gold.dim_produto` | produto | 32.951 |
-| `gold.dim_vendedor` | vendedor | 3.095 |
-| `gold.dim_geografia` | prefixo de CEP | 19.177 |
-| `gold.fato_pedidos` | pedido | 99.441 |
-| `gold.fato_itens_pedido` | item de pedido | 112.650 |
-| `gold.fato_pagamentos` | pagamento de um pedido | 103.886 |
-| `gold.fato_avaliacoes` | avaliação de um pedido | 99.224 |
-| `gold.indicadores_mensais` | mês, de jan/2016 a dez/2018 | 36 |
+| `gold.dim_date` | dia, de 01/01/2016 a 31/12/2018 | 1.096 |
+| `gold.dim_customer` | cliente único | 96.096 |
+| `gold.dim_product` | produto | 32.951 |
+| `gold.dim_seller` | vendedor | 3.095 |
+| `gold.dim_geography` | prefixo de CEP | 19.177 |
+| `gold.fact_orders` | pedido | 99.441 |
+| `gold.fact_order_items` | item de pedido | 112.650 |
+| `gold.fact_payments` | pagamento de um pedido | 103.886 |
+| `gold.fact_reviews` | avaliação de um pedido | 99.224 |
+| `gold.monthly_indicators` | mês, de jan/2016 a dez/2018 | 36 |
 
-Os nomes estão em português porque são os que aparecem no Power BI. As colunas terminadas em `_key` são chaves inteiras, usadas só para os relacionamentos. Elas ficam ocultas no relatório.
+Tabelas, colunas e valores estão em inglês, seguindo o padrão do projeto em [`naming-conventions.md`](naming-conventions.md), porque são os nomes que aparecem no Power BI e o portfólio é internacional. As colunas terminadas em `_key` são chaves inteiras, usadas só para os relacionamentos. Elas ficam ocultas no relatório.
 
 ## Decisões de desenho
 
-Estas são as escolhas que eu fiz e que você pode mudar. Se concordar com todas, é só seguir para o passo 1.
+Estas são as escolhas do desenho. Elas foram aceitas na primeira execução da camada, em 17/12/2026, e podem ser revistas.
 
-1. **Cliente é o cliente único, não o cadastro por pedido.** Na fonte, cada pedido gera um `customer_id` novo. A `dim_cliente` usa o `customer_unique_id`, que identifica a pessoa. Assim dá para medir recompra: são 96.096 clientes para 99.441 pedidos. O endereço do cliente na dimensão é o do pedido mais recente.
-2. **Uma fato a mais do que o backlog pedia: `fato_pedidos`.** O backlog lista itens, pagamentos e avaliações. Acrescentei uma tabela com uma linha por pedido porque prazo de entrega, atraso e status são do pedido, não do item. Colocar isso na tabela de itens faria um pedido com 3 itens contar 3 vezes na média de dias de entrega. Ela também guarda os 775 pedidos sem itens, que sumiriam da contagem.
-3. **A geografia dos fatos é a do cliente.** A `dim_geografia` liga nos fatos pelo local de entrega. O local do vendedor fica dentro da própria `dim_vendedor` (cidade, UF, região e coordenada). Isso evita dois relacionamentos entre a mesma dimensão e a mesma fato, que no Power BI obrigam a deixar um inativo.
-4. **Data principal é a da compra.** Todas as fatos ligam na `dim_data` pela data da compra. A `fato_avaliacoes` tem também `data_avaliacao_key`, que pode virar um relacionamento inativo mais adiante, se você quiser analisar por data da avaliação.
-5. **A receita inclui todos os status.** A `fato_itens_pedido` traz `status_pedido`, e o filtro de cancelados fica para as medidas DAX, onde a regra de negócio fica visível.
-6. **Produto sem categoria vira "sem categoria".** São 610 produtos. As categorias perdem o sublinhado: `cama_mesa_banho` vira `cama mesa banho`.
-7. **Prefixos de CEP sem geolocalização entram na dimensão sem coordenada.** São 162. Eles levam cidade e UF do cadastro do cliente ou do vendedor, e assim nenhum fato fica sem chave.
-8. **O texto dos comentários das avaliações não vem para o `gold`.** Fica só a nota e o indicador de que houve comentário. O texto continua no `core`, caso você queira uma análise de sentimento com IA mais adiante.
-9. **Indicadores:** o IPCA vem como variação do mês e como índice acumulado com base 100 em dezembro de 2015, que permite corrigir valores pela inflação. O dólar vem como média do mês e como valor do último dia útil.
+1. **Cliente é o cliente único, não o cadastro por pedido.** Na fonte, cada pedido gera um `customer_id` novo. A `dim_customer` usa o `customer_unique_id`, que identifica a pessoa. Assim dá para medir recompra: são 96.096 clientes para 99.441 pedidos. O endereço do cliente na dimensão é o do pedido mais recente.
+2. **Uma fato a mais do que o backlog pedia: `fact_orders`.** O backlog lista itens, pagamentos e avaliações. Há uma tabela com uma linha por pedido porque prazo de entrega, atraso e status são do pedido, não do item. Colocar isso na tabela de itens faria um pedido com 3 itens contar 3 vezes na média de dias de entrega. Ela também guarda os 775 pedidos sem itens, que sumiriam da contagem.
+3. **A geografia dos fatos é a do cliente.** A `dim_geography` liga nos fatos pelo local de entrega. O local do vendedor fica dentro da própria `dim_seller` (cidade, estado, região e coordenada). Isso evita dois relacionamentos entre a mesma dimensão e a mesma fato, que no Power BI obrigam a deixar um inativo.
+4. **Data principal é a da compra.** Todas as fatos ligam na `dim_date` por `purchase_date_key`. A `fact_reviews` tem também `review_date_key`, que pode virar um relacionamento inativo mais adiante.
+5. **A receita inclui todos os status.** A `fact_order_items` traz `order_status`, e o filtro de cancelados fica para as medidas DAX, onde a regra de negócio fica visível.
+6. **Categoria em inglês, com a original ao lado.** A `dim_product` tem `category`, com a tradução que vem da própria Olist, e `category_pt`, com o nome original. Os 610 produtos sem categoria ficam como `no category`. O sublinhado vira espaço: `bed_bath_table` vira `bed bath table`.
+7. **Valores descritivos em inglês.** Nomes de mês e de dia da semana, as cinco regiões (`North`, `Northeast`, `Central-West`, `Southeast`, `South`) e os tipos de pagamento (`credit card`, `debit card`, `boleto`, `voucher`, `not defined`). `boleto` fica como está, porque é um meio de pagamento brasileiro sem tradução exata.
+8. **Prefixos de CEP sem geolocalização entram na dimensão sem coordenada.** São 162. Eles levam cidade e estado do cadastro do cliente ou do vendedor, e assim nenhum fato fica sem chave.
+9. **O texto dos comentários das avaliações não vem para o `gold`.** Fica só a nota e o indicador de que houve comentário. O texto continua no `core`.
+10. **Indicadores:** o IPCA vem como variação do mês (`ipca_monthly_pct`) e como índice acumulado com base 100 em dezembro de 2015 (`ipca_index`). O dólar vem como média do mês (`usd_avg`) e como valor do último dia útil (`usd_month_end`).
 
 ## Passo 1. Criar as tabelas e os procedimentos
 
 No VS Code, conectado ao banco **`sqldb-olist`**, execute nesta ordem:
 
-1. `sql\gold\300_gold_tabelas.sql`
-2. `sql\gold\310_gold_procedimentos.sql`
+1. `sql\gold\300_gold_tables.sql`
+2. `sql\gold\310_gold_procedures.sql`
 
 ## Passo 2. Carregar
 
 ```sql
-EXEC gold.usp_carrega_tudo;
+EXEC gold.usp_load_all;
 ```
 
 Deve levar menos de um minuto. O resultado lista as 10 tabelas com a quantidade de linhas, que deve bater com a tabela da seção "O modelo".
 
 ## Passo 3. Conferir
 
-Execute `sql\quality\920_confere_gold.sql`. Ele devolve três resultados:
+Execute `sql\quality\920_check_gold.sql`. Ele devolve três resultados:
 
-1. Uma lista de verificações. **A coluna `diferenca` deve estar toda zerada.** Role até o fim. Ela cobre a quantidade de linhas, a reconciliação de receita, frete e pagamentos com o `core`, os números de entrega e a garantia de que todo fato encontra a sua dimensão.
-2. Os indicadores de três meses, para olhar. O índice do IPCA começa em 101,27 e deve terminar perto de 113,5.
+1. Uma lista de verificações. **A coluna `difference` deve estar toda zerada.** Role até o fim. Ela cobre a quantidade de linhas, a reconciliação de receita, frete e pagamentos com o `core`, os números de entrega e a garantia de que todo fato encontra a sua dimensão.
+2. Os indicadores de três meses, para olhar. O índice do IPCA começa em 101,27 e termina em 113,52.
 3. A receita por ano, lida do jeito que o Power BI vai ler.
 
 ## Passo 4. Fechar
@@ -89,12 +90,12 @@ Execute `sql\quality\920_confere_gold.sql`. Ele devolve três resultados:
 | Erro | Causa provável | O que fazer |
 |---|---|---|
 | `Invalid object name 'core...'` | Conexão no banco `master`, ou T-01 não executada | Trocar para `sqldb-olist` |
-| `Invalid object name 'gold.vw_pedido_chaves'` ou procedimento não encontrado | O script 310 parou no meio | Executar o 310 de novo, inteiro |
+| `Invalid object name 'gold.vw_order_keys'` ou procedimento não encontrado | O script 310 parou no meio | Executar o 310 de novo, inteiro |
 | `Cannot insert the value NULL into column ...` | Um fato não encontrou a dimensão | Me envie a mensagem completa |
 | Diferença diferente de zero na conferência | Regra ou dado diferente do previsto | Me envie o print da linha |
 
 ## Próximas histórias
 
-- **T-06:** o Data Factory chama `core.usp_carrega_tudo` e `gold.usp_carrega_tudo` depois da cópia, e uma execução atualiza tudo.
+- **T-06:** o Data Factory chama `core.usp_load_all` e `gold.usp_load_all` depois da cópia, e uma execução atualiza tudo.
 - **Épico 4 (M-01 em diante):** conectar o Power BI Desktop ao `gold` e montar o modelo semântico com o Claude via MCP.
 - **T-08 (P2):** dicionário de dados das tabelas `gold`.

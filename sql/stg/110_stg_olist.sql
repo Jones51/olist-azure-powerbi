@@ -1,8 +1,8 @@
 -- 110_stg_olist.sql
--- Tabelas de staging da Olist (história A-05). Reexecutável.
--- Regra do schema stg: uma tabela por arquivo, colunas com o mesmo nome do CSV
--- (inclusive os erros de grafia da fonte) e tudo como texto. A tipagem e a
--- limpeza acontecem no schema core (história T-01).
+-- Olist staging tables (story A-05). Re-runnable.
+-- Rule of the stg schema: one table per source file, columns named exactly as in
+-- the CSV (including the source's spelling mistakes) and everything as text.
+-- Typing and cleaning happen in the core schema (story T-01).
 
 IF OBJECT_ID('stg.olist_customers', 'U') IS NULL
 BEGIN

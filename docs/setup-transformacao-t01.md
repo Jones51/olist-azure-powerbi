@@ -18,7 +18,7 @@ Objetivo: transformar as tabelas `stg`, que guardam tudo como texto, em tabelas 
 | 1.000.163 pontos de geolocalização | 19.015 linhas, uma por prefixo de CEP |
 | 71 categorias traduzidas | 73, com as 2 que faltavam na fonte |
 
-A carga é feita por procedimentos armazenados, um por tabela, mais o `core.usp_carrega_tudo`, que chama todos. Na história T-06, o Data Factory vai chamar esse procedimento logo depois da cópia para a `stg`.
+A carga é feita por procedimentos armazenados, um por tabela, mais o `core.usp_load_all`, que chama todos. Na história T-06, o Data Factory vai chamar esse procedimento logo depois da cópia para a `stg`.
 
 ## Regras de limpeza
 
@@ -43,7 +43,7 @@ Regras específicas:
 | `core.order_items` | `order_id` + `order_item_id` | Preço e frete em `DECIMAL(10,2)`. |
 | `core.order_payments` | `order_id` + `payment_sequential` | Valor em `DECIMAL(10,2)`. |
 | `core.order_reviews` | `review_id` + `order_id` | `review_id` sozinho se repete (98.410 distintos em 99.224 linhas), por isso a chave é o par. |
-| `core.bcb_sgs` | `serie_codigo` + `data_referencia` | Data convertida de `DD/MM/AAAA`. Série 433 é o IPCA mensal em %, série 1 é o dólar de venda diário em R$. |
+| `core.bcb_sgs` | `series_code` + `reference_date` | Data convertida de `DD/MM/AAAA`. Série 433 é o IPCA mensal em %, série 1 é o dólar de venda diário em R$. |
 
 Nomes corrigidos em relação à fonte:
 
@@ -57,7 +57,8 @@ Nomes corrigidos em relação à fonte:
 | `shipping_limit_date` | `shipping_limit_at` |
 | `review_creation_date` | `review_created_date` |
 | `review_answer_timestamp` | `review_answered_at` |
-| `data` (Banco Central) | `data_referencia` |
+| `data` (Banco Central) | `reference_date` |
+| `valor` (Banco Central) | `series_value` |
 
 A convenção é: coluna com data e hora termina em `_at`, coluna só com data termina em `_date`.
 
@@ -67,8 +68,8 @@ A convenção é: coluna com data e hora termina em `_at`, coluna só com data t
 
 No VS Code, conectado ao banco **`sqldb-olist`** (confira no rodapé que não é o `master`), execute nesta ordem:
 
-1. `sql\core\200_core_tabelas.sql`
-2. `sql\core\210_core_procedimentos.sql`
+1. `sql\core\200_core_tables.sql`
+2. `sql\core\210_core_procedures.sql`
 
 Os dois devem terminar com "Commands completed successfully".
 
@@ -77,14 +78,14 @@ Os dois devem terminar com "Commands completed successfully".
 Em uma nova consulta, execute:
 
 ```sql
-EXEC core.usp_carrega_tudo;
+EXEC core.usp_load_all;
 ```
 
 Deve levar menos de um minuto. Se o banco estiver pausado, a primeira tentativa pode demorar ou falhar por tempo esgotado. Nesse caso, espere um minuto e rode de novo.
 
 O resultado é um resumo com 10 linhas. O esperado:
 
-| tabela | linhas_stg | linhas_core |
+| table_name | stg_rows | core_rows |
 |---|---:|---:|
 | customers | 99.441 | 99.441 |
 | sellers | 3.095 | 3.095 |
@@ -101,9 +102,9 @@ Só `geolocation` e `category_translation` têm diferença, e as duas são inten
 
 ## Passo 3. Conferir
 
-Execute `sql\quality\910_confere_core.sql`. Ele devolve três resultados:
+Execute `sql\quality\910_check_core.sql`. Ele devolve três resultados:
 
-1. Uma lista de verificações com `esperado`, `obtido` e `diferenca`. **A coluna `diferenca` deve estar toda zerada.** Ela cobre contagem de linhas, somas em dinheiro (preço R$ 13.591.643,70, frete R$ 2.251.909,54, pagamentos R$ 16.008.872,12), regras de limpeza e integridade entre tabelas.
+1. Uma lista de verificações com `esperado`, `obtido` e `difference`. **A coluna `difference` deve estar toda zerada.** Ela cobre contagem de linhas, somas em dinheiro (preço R$ 13.591.643,70, frete R$ 2.251.909,54, pagamentos R$ 16.008.872,12), regras de limpeza e integridade entre tabelas.
 2. O período dos pedidos: de 04/09/2016 a 17/10/2018.
 3. Quatro fatos conhecidos da fonte, que não são erro: 775 pedidos sem itens, 1 pedido sem pagamento, 157 prefixos de CEP de clientes e 7 de vendedores sem geolocalização.
 
@@ -126,5 +127,5 @@ Execute `sql\quality\910_confere_core.sql`. Ele devolve três resultados:
 ## Próximas histórias
 
 - **T-03 a T-05:** camada `gold`, com dimensões, fatos e indicadores econômicos mensais.
-- **T-06:** o Data Factory chama `core.usp_carrega_tudo` depois da cópia.
+- **T-06:** o Data Factory chama `core.usp_load_all` depois da cópia.
 - **T-02 (P2):** transformar parte dessa conferência em verificações que interrompem o pipeline.

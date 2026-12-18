@@ -29,3 +29,7 @@ Projeto de portfólio do Joao: dados da Olist no Azure, relatório no Power BI D
 - Use a skill `diagram-design` como padrão sempre que o projeto precisar de um diagrama (arquitetura, fluxo de dados, modelo estrela, linha do tempo).
 - Salve o HTML de origem e o SVG/PNG exportado em `docs/img/`, e referencie a imagem no Markdown.
 - A skill só propõe abrir issue no repositório dela com confirmação do Joao: não use `--submit` sem ele pedir.
+
+## Nomes
+- Todo nome técnico é em inglês: objetos do Data Factory, objetos do banco, pastas do Data Lake, nomes de arquivos de script e valores exibidos no relatório. O padrão está em `docs/naming-conventions.md`; siga-o ao criar qualquer objeto novo.
+- Comentários em SQL e JSON são em inglês. As conversas com o Joao continuam em português.

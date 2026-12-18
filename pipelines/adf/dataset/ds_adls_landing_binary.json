@@ -1,0 +1,33 @@
+{
+    "name": "ds_adls_landing_binary",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "ls_adls_olist",
+            "type": "LinkedServiceReference"
+        },
+        "parameters": {
+            "folder": {
+                "type": "string"
+            },
+            "file": {
+                "type": "string"
+            }
+        },
+        "annotations": [],
+        "type": "Binary",
+        "typeProperties": {
+            "location": {
+                "type": "AzureBlobFSLocation",
+                "fileName": {
+                    "value": "@dataset().file",
+                    "type": "Expression"
+                },
+                "folderPath": {
+                    "value": "@dataset().folder",
+                    "type": "Expression"
+                },
+                "fileSystem": "landing"
+            }
+        }
+    }
+}

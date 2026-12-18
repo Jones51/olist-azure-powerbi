@@ -10,10 +10,10 @@ Arquivos de apoio já no projeto:
 
 | Arquivo | O que faz |
 |---|---|
-| `sql\00_setup\003_permissao_adf_stg.sql` | Deixa o Data Factory limpar as tabelas `stg` |
+| `sql\00_setup\003_adf_stg_permission.sql` | Deixa o Data Factory limpar as tabelas `stg` |
 | `sql\stg\110_stg_olist.sql` | Cria as 9 tabelas da Olist |
 | `sql\stg\120_stg_bcb.sql` | Cria a tabela das séries do Banco Central |
-| `sql\quality\900_confere_stg.sql` | Confere as contagens depois da carga |
+| `sql\quality\900_check_stg.sql` | Confere as contagens depois da carga |
 
 ## Decisões de desenho
 
@@ -28,7 +28,7 @@ Arquivos de apoio já no projeto:
 
 No VS Code, conectado em `sqldb-olist` com o login SQL de administrador, rode nesta ordem:
 
-1. `sql\00_setup\003_permissao_adf_stg.sql`
+1. `sql\00_setup\003_adf_stg_permission.sql`
 2. `sql\stg\110_stg_olist.sql`
 3. `sql\stg\120_stg_bcb.sql`
 
@@ -52,21 +52,21 @@ No estúdio do Data Factory, crie três conjuntos de dados.
 **`ds_adls_landing_csv`** (Azure Data Lake Storage Gen2 > **DelimitedText**)
 
 - Linked service: `ls_adls_olist`. Marque **Primeira linha como cabeçalho**. Importar esquema: **Nenhum**.
-- Parâmetros: `pasta` e `arquivo` (Cadeia de caracteres).
-- Caminho: `landing` / `@dataset().pasta` / `@dataset().arquivo`
+- Parâmetros: `folder` e `file` (Cadeia de caracteres).
+- Caminho: `landing` / `@dataset().folder` / `@dataset().file`
 - Aba **Conexão**: delimitador de coluna **Vírgula**, caractere de aspas **Aspas duplas (")** e **caractere de escape: Aspas duplas (")**. O padrão do escape é a barra invertida, e com ele o arquivo de avaliações é lido errado.
 
 **`ds_adls_landing_json`** (Azure Data Lake Storage Gen2 > **JSON**)
 
 - Linked service: `ls_adls_olist`. Importar esquema: **Nenhum**.
-- Parâmetros: `pasta` e `arquivo`.
-- Caminho: `landing` / `@dataset().pasta` / `@dataset().arquivo`
+- Parâmetros: `folder` e `file`.
+- Caminho: `landing` / `@dataset().folder` / `@dataset().file`
 
-**`ds_sql_stg_tabela`** (Banco de Dados SQL do Azure)
+**`ds_sql_stg_table`** (Banco de Dados SQL do Azure)
 
 - Linked service: `ls_sqldb_olist`. Importar esquema: **Nenhum**.
-- Parâmetro: `tabela`.
-- Na aba **Conexão**, marque **Inserir manualmente** (ou **Editar**) no campo da tabela. Esquema: `stg`. Tabela: `@dataset().tabela`
+- Parâmetro: `table`.
+- Na aba **Conexão**, marque **Inserir manualmente** (ou **Editar**) no campo da tabela. Esquema: `stg`. Tabela: `@dataset().table`
 
 ## Passo 3. Pipeline da Olist
 
@@ -77,46 +77,46 @@ Crie o pipeline `pl_load_stg_olist`.
 | Nome | Tipo | Valor padrão |
 |---|---|---|
 | `load_date` | String | a data da pasta do upload, por exemplo `2026-12-16` |
-| `arquivos` | Array | a lista abaixo |
+| `files` | Array | a lista abaixo |
 
 ```json
 [
-  {"arquivo": "olist_customers_dataset.csv", "tabela": "olist_customers"},
-  {"arquivo": "olist_geolocation_dataset.csv", "tabela": "olist_geolocation"},
-  {"arquivo": "olist_order_items_dataset.csv", "tabela": "olist_order_items"},
-  {"arquivo": "olist_order_payments_dataset.csv", "tabela": "olist_order_payments"},
-  {"arquivo": "olist_order_reviews_dataset.csv", "tabela": "olist_order_reviews"},
-  {"arquivo": "olist_orders_dataset.csv", "tabela": "olist_orders"},
-  {"arquivo": "olist_products_dataset.csv", "tabela": "olist_products"},
-  {"arquivo": "olist_sellers_dataset.csv", "tabela": "olist_sellers"},
-  {"arquivo": "product_category_name_translation.csv", "tabela": "olist_category_translation"}
+  {"file": "olist_customers_dataset.csv", "table": "olist_customers"},
+  {"file": "olist_geolocation_dataset.csv", "table": "olist_geolocation"},
+  {"file": "olist_order_items_dataset.csv", "table": "olist_order_items"},
+  {"file": "olist_order_payments_dataset.csv", "table": "olist_order_payments"},
+  {"file": "olist_order_reviews_dataset.csv", "table": "olist_order_reviews"},
+  {"file": "olist_orders_dataset.csv", "table": "olist_orders"},
+  {"file": "olist_products_dataset.csv", "table": "olist_products"},
+  {"file": "olist_sellers_dataset.csv", "table": "olist_sellers"},
+  {"file": "product_category_name_translation.csv", "table": "olist_category_translation"}
 ]
 ```
 
-**Atividade ForEach** (em **Iteração e condicionais**). Nome: `ForEach_arquivo`.
+**Atividade ForEach** (em **Iteração e condicionais**). Nome: `ForEach_file`.
 
-- Aba **Configurações** > **Itens**: `@pipeline().parameters.arquivos`
+- Aba **Configurações** > **Itens**: `@pipeline().parameters.files`
 - Marque **Sequencial**. Uma cópia por vez é mais leve para o banco gratuito.
 - Clique no lápis dentro do ForEach para editar as atividades internas.
 
-**Dentro do ForEach: Copiar dados.** Nome: `Copy_csv_para_stg`.
+**Dentro do ForEach: Copiar dados.** Nome: `Copy_csv_to_stg`.
 
 Aba **Origem**:
 
 - Conjunto de dados: `ds_adls_landing_csv`
-- `pasta`: `@concat('olist/load_date=', pipeline().parameters.load_date)`
-- `arquivo`: `@item().arquivo`
+- `folder`: `@concat('olist/load_date=', pipeline().parameters.load_date)`
+- `file`: `@item().file`
 - Em **Colunas adicionais**, clique em **+ Novo**. Nome: `_source_file`. Valor (conteúdo dinâmico):
 
 ```
-@concat('landing/olist/load_date=', pipeline().parameters.load_date, '/', item().arquivo)
+@concat('landing/olist/load_date=', pipeline().parameters.load_date, '/', item().file)
 ```
 
 Aba **Coletor**:
 
-- Conjunto de dados: `ds_sql_stg_tabela`
-- `tabela`: `@item().tabela`
-- Script de pré-cópia: `@concat('TRUNCATE TABLE stg.', item().tabela)`
+- Conjunto de dados: `ds_sql_stg_table`
+- `table`: `@item().table`
+- Script de pré-cópia: `@concat('TRUNCATE TABLE stg.', item().table)`
 - Opção de tabela: **Nenhum**
 
 Aba **Mapeamento**: deixe vazia. Não clique em Importar esquemas. Sem mapeamento, as colunas são ligadas pelo nome.
@@ -136,35 +136,35 @@ Crie o pipeline `pl_load_stg_bcb`.
 
 ```json
 [
-  {"codigo": "433", "pasta": "sgs_433_ipca"},
-  {"codigo": "1", "pasta": "sgs_1_dolar"}
+  {"code": "433", "folder": "sgs_433_ipca"},
+  {"code": "1", "folder": "sgs_1_usd"}
 ]
 ```
 
-**Primeira atividade: Script** (em **Geral**). Nome: `Limpa_stg_bcb`.
+**Primeira atividade: Script** (em **Geral**). Nome: `Truncate_stg_bcb`.
 
 - Linked service: `ls_sqldb_olist`. Tipo: **NonQuery**. Script: `TRUNCATE TABLE stg.bcb_sgs`
 
 A limpeza fica fora do laço porque as duas séries vão para a mesma tabela.
 
-**Segunda atividade: ForEach**, ligada pela seta verde à atividade Script. Nome: `ForEach_serie`.
+**Segunda atividade: ForEach**, ligada pela seta verde à atividade Script. Nome: `ForEach_series`.
 
 - **Itens**: `@pipeline().parameters.series`. Marque **Sequencial**.
 
-**Dentro do ForEach: Copiar dados.** Nome: `Copy_json_para_stg`.
+**Dentro do ForEach: Copiar dados.** Nome: `Copy_json_to_stg`.
 
 Aba **Origem**:
 
 - Conjunto de dados: `ds_adls_landing_json`
-- `pasta`: `@concat('bcb/', item().pasta, '/load_date=', pipeline().parameters.load_date)`
-- `arquivo`: `@concat('sgs_', item().codigo, '.json')`
+- `folder`: `@concat('bcb/', item().folder, '/load_date=', pipeline().parameters.load_date)`
+- `file`: `@concat('sgs_', item().code, '.json')`
 - **Colunas adicionais**, duas linhas:
-  - `serie_codigo` = `@item().codigo`
-  - `_source_file` = `@concat('landing/bcb/', item().pasta, '/load_date=', pipeline().parameters.load_date, '/sgs_', item().codigo, '.json')`
+  - `series_code` = `@item().code`
+  - `_source_file` = `@concat('landing/bcb/', item().folder, '/load_date=', pipeline().parameters.load_date, '/sgs_', item().code, '.json')`
 
 Aba **Coletor**:
 
-- Conjunto de dados: `ds_sql_stg_tabela`, com `tabela` = `bcb_sgs`
+- Conjunto de dados: `ds_sql_stg_table`, com `table` = `bcb_sgs`
 - Script de pré-cópia: vazio
 
 Aba **Mapeamento**: deixe vazia. Os campos `data` e `valor` do JSON têm o mesmo nome das colunas da tabela.
@@ -180,7 +180,7 @@ Se uma cópia falhar no meio, corrija e rode de novo. O pipeline limpa cada tabe
 
 ## Passo 6. Conferir
 
-Rode `sql\quality\900_confere_stg.sql` no VS Code. A coluna `diferenca` deve estar zerada em todas as linhas:
+Rode `sql\quality\900_check_stg.sql` no VS Code. A coluna `difference` deve estar zerada em todas as linhas:
 
 | Tabela | Registros esperados |
 |---|---:|
@@ -204,7 +204,7 @@ Depois, no portal, veja em `sqldb-olist` > **Visão geral** quanto sobrou do sal
 | Sintoma | Causa provável | O que fazer |
 |---|---|---|
 | `olist_order_reviews` com mais de 99.224 linhas, ou erro de número de colunas | Caractere de escape errado no conjunto de dados CSV | Em `ds_adls_landing_csv`, coloque aspas duplas no caractere de escape |
-| `Cannot find the object ... or you do not have permissions` | Permissão de `TRUNCATE` não concedida | Rode `003_permissao_adf_stg.sql` |
+| `Cannot find the object ... or you do not have permissions` | Permissão de `TRUNCATE` não concedida | Rode `003_adf_stg_permission.sql` |
 | `Column ... does not exist in the sink` ou coluna inválida | Nome de coluna do CSV diferente da tabela | Confira se a tabela foi criada pelo script, sem alteração de nomes |
 | Coluna `product_category_name` não encontrada na tabela de tradução | Marca BOM no início do arquivo | Me mande o erro; a saída é mapear essa tabela manualmente |
 | Tempo esgotado na primeira cópia | Banco pausado, acordando | Rode de novo |
@@ -215,7 +215,7 @@ Como na A-03, este pipeline foi desenhado a partir da documentação e do que j�
 
 ## Critério de aceite
 
-- [ ] 10 tabelas `stg` carregadas, com `diferenca` zerada na conferência.
+- [ ] 10 tabelas `stg` carregadas, com `difference` zerada na conferência.
 - [ ] `_source_file` e `_load_date` preenchidos em todas.
 - [ ] Os dois pipelines publicados e executados sem etapa manual.
 - [ ] Prints em `img\`, custo anotado em `custos.md` e entrada no diário de IA.

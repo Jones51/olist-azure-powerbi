@@ -22,7 +22,7 @@ Pontos de atenção:
 - Séries diárias aceitam no máximo 10 anos por consulta. O nosso intervalo tem 3.
 - O IPCA vem como variação percentual do mês. O índice acumulado para deflacionar a receita será calculado no schema `gold` (história T-05).
 
-Os códigos batem com a convenção de pastas da A-01 (`sgs_433_ipca` e `sgs_1_dolar`).
+Os códigos batem com a convenção de pastas da A-01 (`sgs_433_ipca` e `sgs_1_usd`).
 
 ---
 
@@ -49,12 +49,12 @@ O formato Binário copia a resposta byte a byte, sem interpretar o JSON. É o qu
 
 **+ Novo conjunto de dados** > **Azure Data Lake Storage Gen2** > formato **Binário**.
 
-- Nome: `ds_adls_landing_binario`. Linked service: `ls_adls_olist`.
-- Aba **Parâmetros**: crie `pasta` e `arquivo` (ambos Cadeia de caracteres).
+- Nome: `ds_adls_landing_binary`. Linked service: `ls_adls_olist`.
+- Aba **Parâmetros**: crie `folder` e `file` (ambos Cadeia de caracteres).
 - Aba **Conexão**, caminho do arquivo:
   - Sistema de arquivos: `landing`
-  - Diretório: `@dataset().pasta`
-  - Nome do arquivo: `@dataset().arquivo`
+  - Diretório: `@dataset().folder`
+  - Nome do arquivo: `@dataset().file`
 
 Este conjunto de dados é genérico e será reaproveitado por outras ingestões.
 
@@ -66,12 +66,12 @@ Este conjunto de dados é genérico e será reaproveitado por outras ingestões.
 
 | Nome | Tipo | Valor padrão |
 |---|---|---|
-| `serie_codigo` | String | `433` |
-| `serie_pasta` | String | `sgs_433_ipca` |
-| `data_inicial` | String | `01/01/2016` |
-| `data_final` | String | `31/12/2018` |
+| `series_code` | String | `433` |
+| `series_folder` | String | `sgs_433_ipca` |
+| `start_date` | String | `01/01/2016` |
+| `end_date` | String | `31/12/2018` |
 
-**Atividade:** arraste **Copiar dados** e dê o nome `Copy_sgs_para_landing`.
+**Atividade:** arraste **Copiar dados** e dê o nome `Copy_sgs_to_landing`.
 
 Aba **Origem**:
 
@@ -79,24 +79,24 @@ Aba **Origem**:
 - Parâmetro `relative_url` (conteúdo dinâmico):
 
 ```
-@concat('dados/serie/bcdata.sgs.', pipeline().parameters.serie_codigo, '/dados?formato=json&dataInicial=', pipeline().parameters.data_inicial, '&dataFinal=', pipeline().parameters.data_final)
+@concat('dados/serie/bcdata.sgs.', pipeline().parameters.series_code, '/dados?formato=json&dataInicial=', pipeline().parameters.start_date, '&dataFinal=', pipeline().parameters.end_date)
 ```
 
 - Método de solicitação: **GET**
 
 Aba **Coletor**:
 
-- Conjunto de dados: `ds_adls_landing_binario`
-- Parâmetro `pasta`:
+- Conjunto de dados: `ds_adls_landing_binary`
+- Parâmetro `folder`:
 
 ```
-@concat('bcb/', pipeline().parameters.serie_pasta, '/load_date=', formatDateTime(convertFromUtc(utcnow(), 'E. South America Standard Time'), 'yyyy-MM-dd'))
+@concat('bcb/', pipeline().parameters.series_folder, '/load_date=', formatDateTime(convertFromUtc(utcnow(), 'E. South America Standard Time'), 'yyyy-MM-dd'))
 ```
 
-- Parâmetro `arquivo`:
+- Parâmetro `file`:
 
 ```
-@concat('sgs_', pipeline().parameters.serie_codigo, '.json')
+@concat('sgs_', pipeline().parameters.series_code, '.json')
 ```
 
 A expressão da pasta usa a data de Brasília, e não a UTC, para a pasta não virar o dia às 21h.
@@ -104,7 +104,7 @@ A expressão da pasta usa a data de Brasília, e não a UTC, para a pasta não v
 ## Passo 5. Executar as duas séries
 
 1. Clique em **Depurar**. O painel mostra os parâmetros com os valores padrão (IPCA). Confirme com **OK**.
-2. Clique em **Depurar** de novo e troque: `serie_codigo` = `1` e `serie_pasta` = `sgs_1_dolar`.
+2. Clique em **Depurar** de novo e troque: `series_code` = `1` e `series_folder` = `sgs_1_usd`.
 3. As duas execuções devem terminar como **Bem-sucedido**.
 4. **Publicar tudo.**
 
@@ -115,7 +115,7 @@ No portal, em `landing/bcb/`:
 | Caminho | Tamanho esperado |
 |---|---|
 | `sgs_433_ipca/load_date=AAAA-MM-DD/sgs_433.json` | cerca de 1,4 KB |
-| `sgs_1_dolar/load_date=AAAA-MM-DD/sgs_1.json` | cerca de 29 KB |
+| `sgs_1_usd/load_date=AAAA-MM-DD/sgs_1.json` | cerca de 29 KB |
 
 Abra cada arquivo (clique nele > **Editar**) e confira:
 
@@ -130,7 +130,7 @@ Abra cada arquivo (clique nele > **Editar**) e confira:
 | Erro 403 ou 406 | A API recusou a chamada sem cabeçalho | Na aba Origem, em **Cabeçalhos adicionais**, coloque `Accept: application/json` |
 | Arquivo gravado com HTML dentro | A API devolveu página de erro | Rode de novo após alguns minutos; a API do Banco Central tem instabilidades |
 | Erro 403 no coletor | Permissão do Data Factory no storage | Confira a função Colaborador de Dados do Storage Blob (F-05, passo 4) |
-| Pasta criada em lugar errado | Barra a mais na expressão de `pasta` | A expressão não deve começar nem terminar com `/` |
+| Pasta criada em lugar errado | Barra a mais na expressão de `folder` | A expressão não deve começar nem terminar com `/` |
 
 Este guia foi escrito a partir da documentação e do formato real da API, mas o pipeline não foi executado antes de chegar a você. Se alguma tela ou expressão se comportar diferente, mande o print.
 
