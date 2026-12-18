@@ -10,7 +10,7 @@ Case de portfólio: pipeline de dados 100% Azure com o dataset público da Olist
 |---|---|
 | Fundação (repositório, Azure, MCP, prova de ponta a ponta) | Concluído |
 | Ingestão no Azure | Concluído no essencial (A-01, A-02, A-03, A-05) |
-| Transformação no Azure SQL | Em andamento (T-01) |
+| Transformação no Azure SQL | Em andamento (core concluído, gold em execução) |
 | Modelo semântico com Claude via MCP | A fazer |
 | Relatório | A fazer |
 | Controle de acesso | A fazer |
