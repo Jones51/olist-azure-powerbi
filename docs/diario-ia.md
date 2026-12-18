@@ -59,3 +59,5 @@ Copie o bloco abaixo para cada uso. Seja honesto no "ajuste humano": é a parte 
 - **Ajuste humano:** nome do storage trocado (o sugerido já existia); redundância corrigida de GRS para LRS; login Entra falhou no VS Code e os scripts foram rodados no editor de consultas do portal; linha vazia removida do mapeamento
 - **Erro da IA?** sim. O guia mandava usar `TRUNCATE TABLE` no script de pré-cópia, mas a permissão dada ao Data Factory (`db_datawriter`) não permite `TRUNCATE`. O pipeline falhou com erro 2200 e a correção foi trocar por `DELETE FROM`. O guia também não previu a linha vazia de `_load_date` no mapeamento
 - **Tempo estimado poupado:** _preencher_
+
+Padronização dos nomes dos projetos e estrutura em inglês, uma vez que a ideia é ter um projeto no portfólio internacional. Então, refizemos o mapeamento dos pipelines e conjuntos de dados para inglês. 
