@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1000" height="472" viewBox="0 0 1000 472" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="orq-title orq-desc" id="pipeline-orquestracao-root">
+        <title id="orq-title">Olist · pipeline de orquestração</title>
+        <desc id="orq-desc">Fluxo do pipeline pl_orquestra_carga no Data Factory: carga da Olist para stg, carga do Banco Central para stg, procedimento do core e procedimento do gold, em sequência.</desc>
+        <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #pipeline-orquestracao-root { --color-paper:#f5f5f5; --color-paper-2:#ececec; --color-ink:#2d3142; --color-muted:#4f5d75; --color-soft:#5a6580; --color-rule:rgba(45,49,66,0.12); --color-accent:#bf4520; --color-link:#2e5aa8; --font-sans:'Geist',system-ui,sans-serif; --font-serif:'Instrument Serif',serif; --font-mono:'Geist Mono',ui-monospace,monospace; }
+      #pipeline-orquestracao-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #pipeline-orquestracao-root .container { max-width: 1200px; margin: 0 auto; }
+      #pipeline-orquestracao-root .header-eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.75rem; }
+      #pipeline-orquestracao-root .subtitle { font-size: 1rem; line-height: 1.55; color: var(--color-muted); max-width: 62ch; }
+      #pipeline-orquestracao-root .diagram-container { background: var(--color-paper-2); border-radius: 8px; border: 1px solid var(--color-rule); padding: 1.5rem; overflow-x: auto; }
+      #pipeline-orquestracao-root .card-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.875rem; padding-bottom: 0.875rem; border-bottom: 1px solid rgba(45,49,66,0.08); }
+      #pipeline-orquestracao-root .card-dot { width: 7px; height: 7px; border-radius: 50%; }
+      #pipeline-orquestracao-root .card-dot.ink { background: var(--color-ink); }
+      #pipeline-orquestracao-root .card-dot.muted { background: var(--color-muted); }
+      #pipeline-orquestracao-root .card-dot.coral { background: var(--color-accent); }</style>
+          <pattern id="pipeline-orquestracao-orq-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="pipeline-orquestracao-orq-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#pipeline-orquestracao-orq-dots)" opacity="0.55"/>
+
+        <rect x="32" y="88" width="936" height="176" rx="8" fill="none" stroke="rgba(45,49,66,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="48" y="112" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">DATA FACTORY · PL_ORQUESTRA_CARGA · PARÂMETRO LOAD_DATE</text>
+        <line x1="248" y1="192" x2="286" y2="192" stroke="#4f5d75" stroke-width="1" marker-end="url(#pipeline-orquestracao-orq-arrow)"/>
+        <line x1="480" y1="192" x2="518" y2="192" stroke="#4f5d75" stroke-width="1" marker-end="url(#pipeline-orquestracao-orq-arrow)"/>
+        <line x1="712" y1="192" x2="750" y2="192" stroke="#4f5d75" stroke-width="1" marker-end="url(#pipeline-orquestracao-orq-arrow)"/>
+        <line x1="152" y1="240" x2="152" y2="302" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#pipeline-orquestracao-orq-arrow)"/>
+        <line x1="384" y1="240" x2="384" y2="302" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#pipeline-orquestracao-orq-arrow)"/>
+        <line x1="616" y1="240" x2="616" y2="302" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#pipeline-orquestracao-orq-arrow)"/>
+        <line x1="848" y1="240" x2="848" y2="302" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#pipeline-orquestracao-orq-arrow)"/>
+        <rect x="56" y="144" width="192" height="96" rx="6" fill="#f5f5f5"/>
+        <rect x="56" y="144" width="192" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="64" y="152" width="73" height="12" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.4" stroke-width="0.8"/>
+        <text x="100.5" y="161" fill="#2d3142" fill-opacity="0.85" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">01 · PIPELINE</text>
+        <text x="152" y="188" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">pl_load_stg_olist</text>
+        <text x="152" y="206" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">9 arquivos CSV</text>
+        <text x="152" y="220" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">para stg.olist_*</text>
+        <rect x="288" y="144" width="192" height="96" rx="6" fill="#f5f5f5"/>
+        <rect x="288" y="144" width="192" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="296" y="152" width="73" height="12" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.4" stroke-width="0.8"/>
+        <text x="332.5" y="161" fill="#2d3142" fill-opacity="0.85" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">02 · PIPELINE</text>
+        <text x="384" y="188" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">pl_load_stg_bcb</text>
+        <text x="384" y="206" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">2 séries JSON</text>
+        <text x="384" y="220" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">para stg.bcb_sgs</text>
+        <rect x="520" y="144" width="192" height="96" rx="6" fill="#f5f5f5"/>
+        <rect x="520" y="144" width="192" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="528" y="152" width="93" height="12" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.4" stroke-width="0.8"/>
+        <text x="574.5" y="161" fill="#2d3142" fill-opacity="0.85" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">03 · PROCEDIMENTO</text>
+        <text x="616" y="188" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">core.usp_carrega_tudo</text>
+        <text x="616" y="206" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">tipa, limpa</text>
+        <text x="616" y="220" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">e deduplica</text>
+        <rect x="752" y="144" width="192" height="96" rx="6" fill="#f5f5f5"/>
+        <rect x="752" y="144" width="192" height="96" rx="6" fill="rgba(191,69,32,0.06)" stroke="#bf4520" stroke-width="1"/>
+        <rect x="760" y="152" width="93" height="12" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.4" stroke-width="0.8"/>
+        <text x="806.5" y="161" fill="#bf4520" fill-opacity="0.85" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">04 · PROCEDIMENTO</text>
+        <text x="848" y="188" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">gold.usp_carrega_tudo</text>
+        <text x="848" y="206" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">dimensões, fatos</text>
+        <text x="848" y="220" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">e indicadores</text>
+        <rect x="56" y="304" width="424" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="56" y="304" width="424" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <rect x="64" y="312" width="83" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.4" stroke-width="0.8"/>
+        <text x="105.5" y="321" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AZURE SQL · STG</text>
+        <text x="268" y="348" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">schema stg · dados brutos</text>
+        <rect x="520" y="304" width="192" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="520" y="304" width="192" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <rect x="528" y="312" width="88" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.4" stroke-width="0.8"/>
+        <text x="572" y="321" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AZURE SQL · CORE</text>
+        <text x="616" y="348" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">dados limpos e tipados</text>
+        <rect x="752" y="304" width="192" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="752" y="304" width="192" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <rect x="760" y="312" width="88" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.4" stroke-width="0.8"/>
+        <text x="804" y="321" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AZURE SQL · GOLD</text>
+        <text x="848" y="348" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">modelo estrela</text>
+        <line x1="40" y1="408" x2="960" y2="408" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="424" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGENDA</text>
+        <rect x="40" y="440" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="60" y="448" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Atividade do pipeline</text>
+        <rect x="180" y="440" width="14" height="10" rx="2" fill="rgba(191,69,32,0.06)" stroke="#bf4520" stroke-width="1"/>
+        <text x="200" y="448" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Entrega final, lida pelo Power BI</text>
+        <rect x="372" y="440" width="14" height="10" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <text x="392" y="448" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Camada do banco</text>
+        <line x1="500" y1="445" x2="528" y2="445" stroke="#4f5d75" stroke-width="1" marker-end="url(#pipeline-orquestracao-orq-arrow)"/>
+        <text x="538" y="448" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Ordem de execução</text>
+        <line x1="652" y1="445" x2="680" y2="445" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#pipeline-orquestracao-orq-arrow)"/>
+        <text x="690" y="448" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Grava em</text>
+      </svg>
