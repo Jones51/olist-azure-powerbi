@@ -1,0 +1,156 @@
+table Orders
+	lineageTag: b7a3b2ef-c932-4d0c-b188-105142bbebd1
+
+	column order_id
+		dataType: string
+		lineageTag: 420724ac-8a4a-4e86-86cd-12220e07d925
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c9a1309b-4a27-47b4-8082-7c6f60426dfe
+		summarizeBy: sum
+		sourceColumn: purchase_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b012302a-af6f-4f9a-a7f3-b639300282f6
+		summarizeBy: sum
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e620ec0-1f02-4bde-830e-74dd50af72a5
+		summarizeBy: sum
+		sourceColumn: geography_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 6b4c33b7-2706-4649-bd5a-0bdcfa7be649
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_delivered
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b5237953-e482-4c2d-bd71-8ae092b01b15
+		summarizeBy: none
+		sourceColumn: is_delivered
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: abdede30-3454-40c1-bb39-c61aa6e5f6f8
+		summarizeBy: none
+		sourceColumn: delivered_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column estimated_delivery_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f2f4a3f3-9b0d-4170-a968-f62aeb9c60ac
+		summarizeBy: none
+		sourceColumn: estimated_delivery_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column days_to_deliver
+		dataType: int64
+		formatString: 0
+		lineageTag: 107fe3cc-8ca2-48ad-a507-1205bf710aa8
+		summarizeBy: sum
+		sourceColumn: days_to_deliver
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_late
+		dataType: int64
+		formatString: 0
+		lineageTag: abf069c7-a6a0-4780-a6dc-04465b836634
+		summarizeBy: sum
+		sourceColumn: days_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2414881a-cd8c-4ab3-a5de-c31a379cb9cc
+		summarizeBy: none
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_count
+		dataType: int64
+		formatString: 0
+		lineageTag: a117f438-f3a8-432c-8f62-d418d204cc50
+		summarizeBy: sum
+		sourceColumn: item_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_amount
+		dataType: double
+		lineageTag: 3159ecdc-33bb-4245-9496-3929de29b8d6
+		summarizeBy: sum
+		sourceColumn: product_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_amount
+		dataType: double
+		lineageTag: 829b3714-e86e-45ec-ba6a-f788d05181fe
+		summarizeBy: sum
+		sourceColumn: freight_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column paid_amount
+		dataType: double
+		lineageTag: 5acca82e-8493-4093-9983-d1b7065eb1a1
+		summarizeBy: sum
+		sourceColumn: paid_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("sql-olist-dev-01.database.windows.net", "sqldb-olist"),
+				    gold_fact_orders = Fonte{[Schema="gold",Item="fact_orders"]}[Data]
+				in
+				    gold_fact_orders
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

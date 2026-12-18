@@ -1,0 +1,73 @@
+table 'Monthly Indicators'
+	lineageTag: 4dc37a63-78c7-41a8-b559-73117aa08994
+
+	column year_month
+		dataType: string
+		lineageTag: 19a6acb5-4178-4b7a-8abf-5fde374a87c5
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c21f163a-3516-43bb-950d-098001d0865d
+		summarizeBy: sum
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column ipca_monthly_pct
+		dataType: double
+		lineageTag: 5258d228-357c-4e3b-a8cf-4ab4e5588bf2
+		summarizeBy: sum
+		sourceColumn: ipca_monthly_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ipca_index
+		dataType: double
+		lineageTag: 264d3106-5f11-4668-92a0-84e7d138e2d9
+		summarizeBy: sum
+		sourceColumn: ipca_index
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column usd_avg
+		dataType: double
+		lineageTag: 83f494cf-0cdf-4409-b772-757283526584
+		summarizeBy: sum
+		sourceColumn: usd_avg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column usd_month_end
+		dataType: double
+		lineageTag: e69db3fd-2cfe-43cc-ad59-1ecd1d5edfbf
+		summarizeBy: sum
+		sourceColumn: usd_month_end
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Monthly Indicators' = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("sql-olist-dev-01.database.windows.net", "sqldb-olist"),
+				    gold_monthly_indicators = Fonte{[Schema="gold",Item="monthly_indicators"]}[Data]
+				in
+				    gold_monthly_indicators
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

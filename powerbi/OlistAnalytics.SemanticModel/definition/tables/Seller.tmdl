@@ -1,0 +1,85 @@
+table Seller
+	lineageTag: fb29420c-cbc0-4315-b48b-d0624520b687
+
+	column seller_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f236087-47cb-42a3-bcd2-755eee970441
+		summarizeBy: sum
+		sourceColumn: seller_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: 1dbb6a90-11c5-42c2-8641-894b17c0b8a3
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column zip_code_prefix
+		dataType: string
+		lineageTag: ceadf287-71a2-4adc-a76d-0c472e0bc6bd
+		summarizeBy: none
+		sourceColumn: zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 828057c1-c9db-43f8-a0e2-bc2ad92857f8
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 769b2c98-9d26-482b-b4d5-17bfc0297e06
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: ec2a01d5-0c25-444b-9c9d-c90308c6d545
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: eb10c6be-320f-4890-9a1d-afe6d4829e8d
+		summarizeBy: sum
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: a864721b-d485-4aaa-a3cd-a50a918ae7a0
+		summarizeBy: sum
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Seller = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("sql-olist-dev-01.database.windows.net", "sqldb-olist"),
+				    gold_dim_seller = Fonte{[Schema="gold",Item="dim_seller"]}[Data]
+				in
+				    gold_dim_seller
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

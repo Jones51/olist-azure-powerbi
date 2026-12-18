@@ -1,0 +1,87 @@
+table Payments
+	lineageTag: ca3e00d6-5464-4732-a382-cc38d1dae50e
+
+	column order_id
+		dataType: string
+		lineageTag: dde52641-a67f-47c1-94dc-fc28efc64482
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_sequence
+		dataType: int64
+		formatString: 0
+		lineageTag: 625f0b60-8031-4af1-aa8d-bf3f99fa9d3c
+		summarizeBy: sum
+		sourceColumn: payment_sequence
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 7442926e-3191-4df0-b12e-8d131aaf8206
+		summarizeBy: sum
+		sourceColumn: purchase_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b9fb94f4-0c3e-448b-9be7-2c39f7f0a3a9
+		summarizeBy: sum
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 62c73ea1-97f8-42ce-843d-9dcc47a369f4
+		summarizeBy: sum
+		sourceColumn: geography_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_type
+		dataType: string
+		lineageTag: 1430f7ba-1c32-436e-b599-c6c866dbe954
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column installments
+		dataType: int64
+		formatString: 0
+		lineageTag: 299603ec-ccaa-41ec-8c4b-928904568e0d
+		summarizeBy: sum
+		sourceColumn: installments
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_amount
+		dataType: double
+		lineageTag: cb837130-3d4f-4bda-a465-a67a34679a39
+		summarizeBy: sum
+		sourceColumn: payment_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Payments = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("sql-olist-dev-01.database.windows.net", "sqldb-olist"),
+				    gold_fact_payments = Fonte{[Schema="gold",Item="fact_payments"]}[Data]
+				in
+				    gold_fact_payments
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

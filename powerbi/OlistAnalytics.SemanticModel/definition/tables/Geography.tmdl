@@ -1,0 +1,77 @@
+table Geography
+	lineageTag: 70d77cf1-730a-4f99-a173-c1ac6ede00cb
+
+	column geography_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a212e52-add6-42c5-9ea2-8a9d2822379b
+		summarizeBy: sum
+		sourceColumn: geography_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column zip_code_prefix
+		dataType: string
+		lineageTag: 0db1e412-b85a-4c37-aba5-27949fc60c67
+		summarizeBy: none
+		sourceColumn: zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: cb51113a-49f5-49ab-adc2-4dd671ee4432
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: cb1c2bc4-0e4e-4c3c-b3b0-10bf5e2bef16
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 1576c550-5400-436e-a947-db103d33c623
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: cfb974d9-4147-438c-8283-54112eb4f544
+		summarizeBy: sum
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: 2f77cb68-9b55-4fbd-838d-fe2ffc44ae50
+		summarizeBy: sum
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Geography = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("sql-olist-dev-01.database.windows.net", "sqldb-olist"),
+				    gold_dim_geography = Fonte{[Schema="gold",Item="dim_geography"]}[Data]
+				in
+				    gold_dim_geography
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

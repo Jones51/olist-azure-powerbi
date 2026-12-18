@@ -1,0 +1,106 @@
+table 'Order Items'
+	lineageTag: db3b3231-8556-4650-83a7-859ce5e5736e
+
+	column order_id
+		dataType: string
+		lineageTag: b0dc50ab-21b3-4cf6-929f-e88f5a510415
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c05d710-223b-4c6a-a8cd-7a456b8eee33
+		summarizeBy: sum
+		sourceColumn: order_item_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 82237e7c-ce31-4270-8057-be6076d9a443
+		summarizeBy: sum
+		sourceColumn: purchase_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e159d047-ca02-40d6-8184-4acac15225dd
+		summarizeBy: sum
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0555d68c-63d1-4951-bf7a-90ec3bd0f688
+		summarizeBy: sum
+		sourceColumn: geography_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: fb3abc3a-1c00-48f9-9756-9d2c3d358674
+		summarizeBy: sum
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_key
+		dataType: int64
+		formatString: 0
+		lineageTag: cedad0a0-3298-4b01-92fd-43d14c5ce876
+		summarizeBy: sum
+		sourceColumn: seller_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 4b343c8d-b562-4448-bd3c-f9586299301f
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_amount
+		dataType: double
+		lineageTag: 608d16b8-f253-4cca-8446-2ac492b92616
+		summarizeBy: sum
+		sourceColumn: product_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_amount
+		dataType: double
+		lineageTag: 2ebc86d2-a43d-4762-83b7-2ee7e8d10079
+		summarizeBy: sum
+		sourceColumn: freight_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Order Items' = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("sql-olist-dev-01.database.windows.net", "sqldb-olist"),
+				    gold_fact_order_items = Fonte{[Schema="gold",Item="fact_order_items"]}[Data]
+				in
+				    gold_fact_order_items
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

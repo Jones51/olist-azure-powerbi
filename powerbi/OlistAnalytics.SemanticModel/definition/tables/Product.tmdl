@@ -1,0 +1,103 @@
+table Product
+	lineageTag: e31b9498-5ac8-4d9d-92df-64ed53358076
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5156dc62-c7cd-45c4-aeb1-cc405aee3936
+		summarizeBy: sum
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: e6e7a56b-d881-43e5-986d-1215e151a6ec
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: f3f861e7-a0c4-4940-b1c2-76115109aef4
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_pt
+		dataType: string
+		lineageTag: 1d4098be-4ede-4ec4-b9d9-2b92eb6fb9b7
+		summarizeBy: none
+		sourceColumn: category_pt
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_g
+		dataType: int64
+		formatString: 0
+		lineageTag: d9223019-1ddc-4f33-80f5-180a79ab33b2
+		summarizeBy: sum
+		sourceColumn: weight_g
+
+		annotation SummarizationSetBy = Automatic
+
+	column length_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 6361b8bb-6b52-48eb-84d6-98c3a3f69511
+		summarizeBy: sum
+		sourceColumn: length_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column height_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 0db45390-3201-4c10-9fef-0b53fd754ae6
+		summarizeBy: sum
+		sourceColumn: height_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column width_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ae410ae-2c12-4247-84d5-f536a62018c7
+		summarizeBy: sum
+		sourceColumn: width_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume_cm3
+		dataType: int64
+		formatString: 0
+		lineageTag: 13ca86f5-e234-4b9c-8869-d9b0fe6b09dc
+		summarizeBy: sum
+		sourceColumn: volume_cm3
+
+		annotation SummarizationSetBy = Automatic
+
+	column photo_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 52a9b214-4872-4248-ad6a-e90b804cb99a
+		summarizeBy: sum
+		sourceColumn: photo_count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("sql-olist-dev-01.database.windows.net", "sqldb-olist"),
+				    gold_dim_product = Fonte{[Schema="gold",Item="dim_product"]}[Data]
+				in
+				    gold_dim_product
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
