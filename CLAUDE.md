@@ -13,7 +13,7 @@ Projeto de portfólio do Joao: dados da Olist no Azure, relatório no Power BI D
 ## Regras
 - Nunca escreva segredos (senhas, chaves, connection strings) em arquivos do repositório.
 - Scripts SQL devem ser reexecutáveis (`CREATE OR ALTER`, `IF NOT EXISTS`) e numerados na ordem de execução.
-- Toda medida DAX nova precisa de descrição em português, pasta de exibição e formato.
+- Toda medida DAX nova tem nome e descrição em inglês, pasta de exibição e formato.
 - Toda medida deve ser validada contra o schema `gold` antes de ser aceita.
 - Ao fechar uma tarefa com ajuda de IA, registre uma entrada em `docs/diario-ia.md`.
 - O Power BI Service acessa o Azure SQL com um login SQL contido, só leitura no `gold`; a senha fica só na credencial da fonte de dados do Service.
@@ -31,5 +31,5 @@ Projeto de portfólio do Joao: dados da Olist no Azure, relatório no Power BI D
 - A skill só propõe abrir issue no repositório dela com confirmação do Joao: não use `--submit` sem ele pedir.
 
 ## Nomes
-- Todo nome técnico é em inglês: objetos do Data Factory, objetos do banco, pastas do Data Lake, nomes de arquivos de script e valores exibidos no relatório. O padrão está em `docs/naming-conventions.md`; siga-o ao criar qualquer objeto novo.
+- Todo nome técnico é em inglês: objetos do Data Factory, objetos do banco, tabelas e medidas do modelo semântico, pastas do Data Lake, nomes de arquivos de script e valores exibidos no relatório. O padrão está em `docs/naming-conventions.md`; siga-o ao criar qualquer objeto novo.
 - Comentários em SQL e JSON são em inglês. As conversas com o Joao continuam em português.
