@@ -112,6 +112,7 @@ Devem voltar 10 linhas com horário de agora. O horário está em UTC, 3 horas �
 | Erro | Causa provável | O que fazer |
 |---|---|---|
 | "BadRequest" sem mensagem ao depurar | Expressão sem `@` em algum campo | Confira os dois campos `load_date` das atividades Executar Pipeline |
+| `ForEach_file` ou `ForEach_series` falha com `the result of the evaluation of 'foreach' expression ... is of type 'String'` | A atividade Executar Pipeline entrega o parâmetro do tipo Matriz como texto | Nos pipelines filhos, use `@json(string(pipeline().parameters.files))` e `@json(string(pipeline().parameters.series))` no campo Itens, e deixe `files` e `series` fora da chamada. Aconteceu na primeira execução, em 17/12/2026 |
 | `Load_stg_olist` falha logo no começo, com erro de conexão ou tempo esgotado | Banco pausado, acordando | Espere um minuto e depure de novo |
 | `The EXECUTE permission was denied on the object 'usp_load_all'` | Passo 1 não foi executado no banco certo | Rodar o script 004 no `sqldb-olist` |
 | `Could not find stored procedure` | Nome digitado sem o schema | Usar `core.usp_load_all` e `gold.usp_load_all` |

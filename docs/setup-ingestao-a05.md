@@ -95,7 +95,7 @@ Crie o pipeline `pl_load_stg_olist`.
 
 **Atividade ForEach** (em **Iteração e condicionais**). Nome: `ForEach_file`.
 
-- Aba **Configurações** > **Itens**: `@pipeline().parameters.files`
+- Aba **Configurações** > **Itens**: `@json(string(pipeline().parameters.files))`. O `json(string(...))` faz o ForEach aceitar a lista também quando ela chega como texto, o que acontece quando este pipeline é chamado pelo `pl_orchestrate_load`
 - Marque **Sequencial**. Uma cópia por vez é mais leve para o banco gratuito.
 - Clique no lápis dentro do ForEach para editar as atividades internas.
 
@@ -149,7 +149,7 @@ A limpeza fica fora do laço porque as duas séries vão para a mesma tabela.
 
 **Segunda atividade: ForEach**, ligada pela seta verde à atividade Script. Nome: `ForEach_series`.
 
-- **Itens**: `@pipeline().parameters.series`. Marque **Sequencial**.
+- **Itens**: `@json(string(pipeline().parameters.series))`. Marque **Sequencial**.
 
 **Dentro do ForEach: Copiar dados.** Nome: `Copy_json_to_stg`.
 

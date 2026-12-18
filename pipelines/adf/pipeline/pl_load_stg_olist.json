@@ -10,7 +10,7 @@
                 "userProperties": [],
                 "typeProperties": {
                     "items": {
-                        "value": "@pipeline().parameters.files",
+                        "value": "@json(string(pipeline().parameters.files))",
                         "type": "Expression"
                     },
                     "isSequential": true,

@@ -43,7 +43,7 @@
                 "userProperties": [],
                 "typeProperties": {
                     "items": {
-                        "value": "@pipeline().parameters.series",
+                        "value": "@json(string(pipeline().parameters.series))",
                         "type": "Expression"
                     },
                     "isSequential": true,
