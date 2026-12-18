@@ -140,8 +140,8 @@
         },
         {
           "location": {
-            "x": 1444,
-            "y": 470
+            "x": 1500,
+            "y": 0
           },
           "nodeIndex": "Key Measures",
           "nodeLineageTag": "d9713da7-c2f9-4548-bfb6-80b379279278",
@@ -158,6 +158,313 @@
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,
       "tablesLocked": false
+    },
+    {
+      "ordinal": 1,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "name": "Sales",
+      "zoomValue": 70,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false,
+      "nodes": [
+        {
+          "location": {
+            "x": 500,
+            "y": 400
+          },
+          "nodeIndex": "Order Items",
+          "nodeLineageTag": "db3b3231-8556-4650-83a7-859ce5e5736e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 500,
+            "y": 0
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "758eef7a-21e1-4f75-bb28-7cb4a94eed75",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 100,
+            "y": 0
+          },
+          "nodeIndex": "Monthly Indicators",
+          "nodeLineageTag": "4dc37a63-78c7-41a8-b559-73117aa08994",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 100,
+            "y": 400
+          },
+          "nodeIndex": "Customer",
+          "nodeLineageTag": "89248885-92ea-464e-9d6c-b57e70d789bb",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 900,
+            "y": 400
+          },
+          "nodeIndex": "Product",
+          "nodeLineageTag": "e31b9498-5ac8-4d9d-92df-64ed53358076",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 300,
+            "y": 800
+          },
+          "nodeIndex": "Geography",
+          "nodeLineageTag": "70d77cf1-730a-4f99-a173-c1ac6ede00cb",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 700,
+            "y": 800
+          },
+          "nodeIndex": "Seller",
+          "nodeLineageTag": "fb29420c-cbc0-4315-b48b-d0624520b687",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 6
+        }
+      ]
+    },
+    {
+      "ordinal": 2,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "name": "Orders",
+      "zoomValue": 70,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false,
+      "nodes": [
+        {
+          "location": {
+            "x": 500,
+            "y": 400
+          },
+          "nodeIndex": "Orders",
+          "nodeLineageTag": "b7a3b2ef-c932-4d0c-b188-105142bbebd1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 500,
+            "y": 0
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "758eef7a-21e1-4f75-bb28-7cb4a94eed75",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 100,
+            "y": 400
+          },
+          "nodeIndex": "Customer",
+          "nodeLineageTag": "89248885-92ea-464e-9d6c-b57e70d789bb",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 900,
+            "y": 400
+          },
+          "nodeIndex": "Geography",
+          "nodeLineageTag": "70d77cf1-730a-4f99-a173-c1ac6ede00cb",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 3
+        }
+      ]
+    },
+    {
+      "ordinal": 3,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "name": "Payments",
+      "zoomValue": 70,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false,
+      "nodes": [
+        {
+          "location": {
+            "x": 500,
+            "y": 400
+          },
+          "nodeIndex": "Payments",
+          "nodeLineageTag": "ca3e00d6-5464-4732-a382-cc38d1dae50e",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 500,
+            "y": 0
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "758eef7a-21e1-4f75-bb28-7cb4a94eed75",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 100,
+            "y": 400
+          },
+          "nodeIndex": "Customer",
+          "nodeLineageTag": "89248885-92ea-464e-9d6c-b57e70d789bb",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 900,
+            "y": 400
+          },
+          "nodeIndex": "Geography",
+          "nodeLineageTag": "70d77cf1-730a-4f99-a173-c1ac6ede00cb",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 3
+        }
+      ]
+    },
+    {
+      "ordinal": 4,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "name": "Reviews",
+      "zoomValue": 70,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false,
+      "nodes": [
+        {
+          "location": {
+            "x": 500,
+            "y": 400
+          },
+          "nodeIndex": "Reviews",
+          "nodeLineageTag": "7195437d-3f18-464a-8234-540fad1f8dee",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 500,
+            "y": 0
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "758eef7a-21e1-4f75-bb28-7cb4a94eed75",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 100,
+            "y": 400
+          },
+          "nodeIndex": "Customer",
+          "nodeLineageTag": "89248885-92ea-464e-9d6c-b57e70d789bb",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 900,
+            "y": 400
+          },
+          "nodeIndex": "Geography",
+          "nodeLineageTag": "70d77cf1-730a-4f99-a173-c1ac6ede00cb",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 3
+        }
+      ]
     }
   ],
   "selectedDiagram": "Todas as tabelas",
