@@ -10,24 +10,20 @@ Objetivo: montar, a partir do `core`, as tabelas que o Power BI vai importar. S�
 
 ## O modelo
 
-```mermaid
-erDiagram
-    dim_data ||--o{ fato_pedidos : "data da compra"
-    dim_cliente ||--o{ fato_pedidos : ""
-    dim_geografia ||--o{ fato_pedidos : "local do cliente"
-    dim_data ||--o{ fato_itens_pedido : "data da compra"
-    dim_cliente ||--o{ fato_itens_pedido : ""
-    dim_geografia ||--o{ fato_itens_pedido : "local do cliente"
-    dim_produto ||--o{ fato_itens_pedido : ""
-    dim_vendedor ||--o{ fato_itens_pedido : ""
-    dim_data ||--o{ fato_pagamentos : "data da compra"
-    dim_cliente ||--o{ fato_pagamentos : ""
-    dim_geografia ||--o{ fato_pagamentos : "local do cliente"
-    dim_data ||--o{ fato_avaliacoes : "data da compra"
-    dim_cliente ||--o{ fato_avaliacoes : ""
-    dim_geografia ||--o{ fato_avaliacoes : "local do cliente"
-    dim_data }o--|| indicadores_mensais : "ano_mes"
-```
+![Modelo estrela da camada gold: fato de itens de pedido ao centro, com as dimensões de data, cliente, produto, vendedor e geografia, e os indicadores mensais ligados à data](img/modelo-estrela-gold.png)
+
+O diagrama mostra a estrela principal, a de vendas. Ele foi feito com a skill `diagram-design`, no visual padrão dela. A origem editável é [`img/modelo-estrela-gold.html`](img/modelo-estrela-gold.html) e há também a versão vetorial em [`img/modelo-estrela-gold.svg`](img/modelo-estrela-gold.svg).
+
+O modelo completo tem quatro fatos. Para não virar um emaranhado de linhas, as outras três ficam nesta matriz, que mostra quais dimensões cada fato usa:
+
+| Fato | Data | Cliente | Geografia | Produto | Vendedor |
+|---|:---:|:---:|:---:|:---:|:---:|
+| `fato_itens_pedido` | Sim | Sim | Sim | Sim | Sim |
+| `fato_pedidos` | Sim | Sim | Sim | | |
+| `fato_pagamentos` | Sim | Sim | Sim | | |
+| `fato_avaliacoes` | Sim | Sim | Sim | | |
+
+Em todas, a data é a da compra e a geografia é a do cliente. A `indicadores_mensais` não liga em fato nenhum: ela liga na `dim_data` pelo mês (`ano_mes`).
 
 | Tabela | Uma linha por | Linhas |
 |---|---|---:|
