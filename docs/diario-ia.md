@@ -61,3 +61,11 @@ Copie o bloco abaixo para cada uso. Seja honesto no "ajuste humano": é a parte 
 - **Tempo estimado poupado:** _preencher_
 
 Padronização dos nomes dos projetos e estrutura em inglês, uma vez que a ideia é ter um projeto no portfólio internacional. Então, refizemos o mapeamento dos pipelines e conjuntos de dados para inglês. 
+
+### 2026-12-18 · M-02 · Relações do modelo e tabela de datas
+- **Ferramenta:** Claude (projeto no claude.ai) com o servidor MCP de modelagem do Power BI, atuando nos arquivos TMDL com o Desktop fechado
+- **Prompt (resumo):** criar as relações do modelo estrela e marcar a tabela de datas
+- **Resultado:** 16 relações muitos para um em direção única (uma inativa, pela data da avaliação), `Date` marcada como tabela de datas, diagrama em `docs/img/model-relationships.png` e posição das tabelas reorganizada na exibição de modelo
+- **Ajuste humano:** conferência no Power BI Desktop (relações, tabela de datas e receita por ano batendo com o banco) e pedido para reorganizar a disposição das tabelas
+- **Erro da IA?** não
+- **Tempo estimado poupado:** _preencher_

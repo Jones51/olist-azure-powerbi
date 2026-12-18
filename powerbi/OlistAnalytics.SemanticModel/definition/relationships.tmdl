@@ -1,0 +1,65 @@
+relationship Orders_Date
+	fromColumn: Orders.purchase_date_key
+	toColumn: Date.date_key
+
+relationship Orders_Customer
+	fromColumn: Orders.customer_key
+	toColumn: Customer.customer_key
+
+relationship Orders_Geography
+	fromColumn: Orders.geography_key
+	toColumn: Geography.geography_key
+
+relationship OrderItems_Date
+	fromColumn: 'Order Items'.purchase_date_key
+	toColumn: Date.date_key
+
+relationship OrderItems_Customer
+	fromColumn: 'Order Items'.customer_key
+	toColumn: Customer.customer_key
+
+relationship OrderItems_Geography
+	fromColumn: 'Order Items'.geography_key
+	toColumn: Geography.geography_key
+
+relationship OrderItems_Product
+	fromColumn: 'Order Items'.product_key
+	toColumn: Product.product_key
+
+relationship OrderItems_Seller
+	fromColumn: 'Order Items'.seller_key
+	toColumn: Seller.seller_key
+
+relationship Payments_Date
+	fromColumn: Payments.purchase_date_key
+	toColumn: Date.date_key
+
+relationship Payments_Customer
+	fromColumn: Payments.customer_key
+	toColumn: Customer.customer_key
+
+relationship Payments_Geography
+	fromColumn: Payments.geography_key
+	toColumn: Geography.geography_key
+
+relationship Reviews_Date
+	fromColumn: Reviews.purchase_date_key
+	toColumn: Date.date_key
+
+relationship Reviews_ReviewDate
+	isActive: false
+	fromColumn: Reviews.review_date_key
+	toColumn: Date.date_key
+
+relationship Reviews_Customer
+	fromColumn: Reviews.customer_key
+	toColumn: Customer.customer_key
+
+relationship Reviews_Geography
+	fromColumn: Reviews.geography_key
+	toColumn: Geography.geography_key
+
+relationship MonthlyIndicators_Date
+	fromColumn: 'Monthly Indicators'.date_key
+	toColumn: Date.date_key
+

@@ -10,8 +10,8 @@
       "nodes": [
         {
           "location": {
-            "x": 0,
-            "y": 14
+            "x": 800,
+            "y": 0
           },
           "nodeIndex": "Customer",
           "nodeLineageTag": "89248885-92ea-464e-9d6c-b57e70d789bb",
@@ -19,11 +19,11 @@
             "height": 272,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 1
         },
         {
           "location": {
-            "x": 284,
+            "x": 480,
             "y": 0
           },
           "nodeIndex": "Date",
@@ -32,12 +32,12 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 10
         },
         {
           "location": {
-            "x": 568,
-            "y": 26
+            "x": 1120,
+            "y": 0
           },
           "nodeIndex": "Geography",
           "nodeLineageTag": "70d77cf1-730a-4f99-a173-c1ac6ede00cb",
@@ -45,12 +45,12 @@
             "height": 248,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 2
         },
         {
           "location": {
-            "x": 852,
-            "y": 38
+            "x": 120,
+            "y": 0
           },
           "nodeIndex": "Monthly Indicators",
           "nodeLineageTag": "4dc37a63-78c7-41a8-b559-73117aa08994",
@@ -58,12 +58,12 @@
             "height": 224,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 3
         },
         {
           "location": {
-            "x": 1136,
-            "y": 0
+            "x": 960,
+            "y": 420
           },
           "nodeIndex": "Order Items",
           "nodeLineageTag": "db3b3231-8556-4650-83a7-859ce5e5736e",
@@ -71,12 +71,12 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 4
         },
         {
           "location": {
-            "x": 1420,
-            "y": 0
+            "x": 640,
+            "y": 420
           },
           "nodeIndex": "Orders",
           "nodeLineageTag": "b7a3b2ef-c932-4d0c-b188-105142bbebd1",
@@ -84,12 +84,12 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 5
         },
         {
           "location": {
-            "x": 1704,
-            "y": 14
+            "x": 1280,
+            "y": 420
           },
           "nodeIndex": "Payments",
           "nodeLineageTag": "ca3e00d6-5464-4732-a382-cc38d1dae50e",
@@ -97,12 +97,12 @@
             "height": 272,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 6
         },
         {
           "location": {
-            "x": 1988,
-            "y": 0
+            "x": 820,
+            "y": 840
           },
           "nodeIndex": "Product",
           "nodeLineageTag": "e31b9498-5ac8-4d9d-92df-64ed53358076",
@@ -110,12 +110,12 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 7
         },
         {
           "location": {
-            "x": 2272,
-            "y": 2
+            "x": 320,
+            "y": 420
           },
           "nodeIndex": "Reviews",
           "nodeLineageTag": "7195437d-3f18-464a-8234-540fad1f8dee",
@@ -123,12 +123,12 @@
             "height": 296,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 8
         },
         {
           "location": {
-            "x": 2556,
-            "y": 14
+            "x": 1140,
+            "y": 840
           },
           "nodeIndex": "Seller",
           "nodeLineageTag": "fb29420c-cbc0-4315-b48b-d0624520b687",
@@ -136,11 +136,11 @@
             "height": 272,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 9
         }
       ],
       "name": "Todas as tabelas",
-      "zoomValue": 79.553182037699813,
+      "zoomValue": 56.447393005377755,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

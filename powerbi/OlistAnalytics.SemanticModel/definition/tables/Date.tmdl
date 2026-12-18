@@ -1,5 +1,6 @@
 table Date
 	lineageTag: 758eef7a-21e1-4f75-bb28-7cb4a94eed75
+	dataCategory: Time
 
 	column date_key
 		dataType: int64
@@ -12,6 +13,8 @@ table Date
 
 	column full_date
 		dataType: dateTime
+		isUnique
+		isKey
 		formatString: Long Date
 		lineageTag: 4cec3e19-874b-4628-8b67-0860b483b01a
 		summarizeBy: none
