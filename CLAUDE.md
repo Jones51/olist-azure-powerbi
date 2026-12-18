@@ -23,3 +23,9 @@ Projeto de portfólio do Joao: dados da Olist no Azure, relatório no Power BI D
 - `pbi-requirements-gathering`: levantamento de requisitos.
 - `pbir-report-builder`: cria páginas e visuais escrevendo PBIR JSON num PBIP já salvo pelo Desktop.
 - `pbip-dependency-analyzer`: medidas e colunas não usadas, análise de impacto.
+- `diagram-design`: diagramas em HTML/SVG com exportação para SVG e PNG. Instalada com `scripts\instalar-skill-diagramas.ps1`.
+
+## Diagramas
+- Use a skill `diagram-design` como padrão sempre que o projeto precisar de um diagrama (arquitetura, fluxo de dados, modelo estrela, linha do tempo).
+- Salve o HTML de origem e o SVG/PNG exportado em `docs/img/`, e referencie a imagem no Markdown.
+- A skill só propõe abrir issue no repositório dela com confirmação do Joao: não use `--submit` sem ele pedir.
