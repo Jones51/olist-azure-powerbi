@@ -117,3 +117,11 @@ Padronização dos nomes dos projetos e estrutura em inglês, uma vez que a idei
 - **Ajuste humano:** tema importado e aprovado no Desktop; pedido de uma camada de IA generativa no relatório, que virou a história R-08
 - **Erro da IA?** sim, de instrução. O caminho indicado para importar o tema (guia Exibição) não existe na versão atual do Desktop
 - **Tempo estimado poupado:** _preencher_
+
+### 2026-12-19 · R-02 · Página Executive Overview
+- **Ferramenta:** Claude (projeto no claude.ai) com o servidor MCP de modelagem e arquivos PBIR gerados por script (`scripts/build_report_overview.py`); diretrizes de design das skills `powerbi-report-cli` (microsoft/skills-for-fabric) e `power-bi-report-design-consultation` (github/awesome-copilot)
+- **Prompt (resumo):** montar a página executiva; depois, refazer com visual mais profissional a partir de um esboço aprovado
+- **Resultado:** página com 26 visuais (faixa de cabeçalho com título dinâmico, cinco indicadores com variação e minigráfico, texto de insight, cinco análises), tema revisado e 30 medidas de apoio (período comparável, meta, rank, cores e textos)
+- **Ajuste humano:** a primeira versão foi considerada simples demais; a segunda voltou com título invisível, valores cortados e minigráficos que não renderizavam, corrigidos na terceira rodada a partir dos prints
+- **Erro da IA?** sim. A comparação inicial com 2017 inteiro (+20%) enganava, porque 2018 só tem dados até agosto; o correto, no mesmo período, é +137%. Também houve erros de formatação que só apareceram no Desktop
+- **Tempo estimado poupado:** _preencher_

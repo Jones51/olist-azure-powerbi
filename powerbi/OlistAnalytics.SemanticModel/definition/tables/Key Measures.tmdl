@@ -267,7 +267,7 @@ table 'Key Measures'
 			    IF (
 			        ISBLANK ( v ),
 			        "no comparable period",
-			        IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ), "0.0%" ) & " vs same period last year"
+			        IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ), "0.0%" ) & " vs prior year"
 			    )
 		displayFolder: Report Formatting
 		lineageTag: aee9ef6e-3995-43e1-80e0-b301e63f555d
@@ -279,7 +279,7 @@ table 'Key Measures'
 			    IF (
 			        ISBLANK ( v ),
 			        "no comparable period",
-			        IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ), "0.0%" ) & " vs same period last year"
+			        IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ), "0.0%" ) & " vs prior year"
 			    )
 		displayFolder: Report Formatting
 		lineageTag: a32e852a-831f-42d4-bc79-b8dea843b3d3
@@ -291,7 +291,7 @@ table 'Key Measures'
 			    IF (
 			        ISBLANK ( v ),
 			        "no comparable period",
-			        IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ), "0.0%" ) & " vs same period last year"
+			        IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ), "0.0%" ) & " vs prior year"
 			    )
 		displayFolder: Report Formatting
 		lineageTag: 43020bec-53b2-42b8-93c8-0e9b6ebcf14f
@@ -303,7 +303,7 @@ table 'Key Measures'
 			    IF (
 			        ISBLANK ( v ),
 			        "no comparable period",
-			        IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ) * 100, "0.0" ) & " pp vs same period last year"
+			        IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ) * 100, "0.0" ) & " pp vs prior year"
 			    )
 		displayFolder: Report Formatting
 		lineageTag: 54c352f3-bdf1-4450-bbbf-a9463a8ec87e
@@ -315,7 +315,7 @@ table 'Key Measures'
 			    IF (
 			        ISBLANK ( v ),
 			        "no comparable period",
-			        IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ), "0.00" ) & " pts vs same period last year"
+			        IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ), "0.00" ) & " pts vs prior year"
 			    )
 		displayFolder: Report Formatting
 		lineageTag: cdceac52-bdbd-44ca-96e9-0ac78e0d656b
@@ -430,6 +430,15 @@ table 'Key Measures'
 		formatString: 0
 		displayFolder: Report Formatting
 		lineageTag: 97eb7506-d0d3-451e-befe-bb8afc4b56c2
+
+	/// Revenue up to the data cutoff date. Blank for the residual months after August 2018, so trend lines stop at the last complete month.
+	measure 'Revenue Complete Months' =
+			VAR Cutoff = [Data Cutoff Date]
+			RETURN
+			    CALCULATE ( [Revenue], KEEPFILTERS ( 'Date'[Date] <= Cutoff ) )
+		formatString: "R$" #,0.00
+		displayFolder: Time Comparison
+		lineageTag: 8e7f6b81-7bc0-476f-93c9-b5f4478ae042
 
 	column Placeholder
 		isHidden
