@@ -18,12 +18,12 @@ Uma tabela `Key Measures`, sem dados, que serve só de casa para as medidas (a c
 | Sales | `Payment Amount` | `SUM ( Payments[payment_amount] )` | R$ |
 | Orders | `Order Count` | `COUNTROWS ( Orders )` | inteiro |
 | Orders | `Customer Count` | `DISTINCTCOUNT ( Orders[customer_key] )` | inteiro |
-| Delivery | `Delivered Orders` | `CALCULATE ( COUNTROWS ( Orders ), Orders[is_delivered] = TRUE () )` | inteiro |
-| Delivery | `Average Delivery Days` | `AVERAGE ( Orders[days_to_deliver] )` | 1 casa |
-| Delivery | `Late Orders` | `CALCULATE ( COUNTROWS ( Orders ), Orders[is_late] = TRUE () )` | inteiro |
+| Delivery | `Delivered Orders` | `CALCULATE ( COUNTROWS ( Orders ), Orders[Is Delivered] = TRUE () )` | inteiro |
+| Delivery | `Average Delivery Days` | `AVERAGE ( Orders[Days to Deliver] )` | 1 casa |
+| Delivery | `Late Orders` | `CALCULATE ( COUNTROWS ( Orders ), Orders[Is Late] = TRUE () )` | inteiro |
 | Delivery | `Late Delivery Rate` | `DIVIDE ( [Late Orders], [Delivered Orders] )` | % |
 | Reviews | `Review Count` | `COUNTROWS ( Reviews )` | inteiro |
-| Reviews | `Average Review Score` | `AVERAGE ( Reviews[review_score] )` | 2 casas |
+| Reviews | `Average Review Score` | `AVERAGE ( Reviews[Review Score] )` | 2 casas |
 
 ## Validação
 
@@ -54,7 +54,7 @@ Ressalva: para a nota média não havia um número esperado calculado fora do mo
 
 1. **`Revenue` não inclui frete.** É o valor dos produtos. O frete tem medida própria, e o que o cliente pagou de fato está em `Payment Amount`, que inclui frete e juros de parcelamento.
 2. **`Average Order Value` usa os pedidos que têm item.** São 98.666 dos 99.441 pedidos. Os 775 sem item (cancelados ou indisponíveis) distorceriam o ticket para baixo.
-3. **`Delivered Orders` conta pedidos com data de entrega registrada** (96.476), que é a definição da coluna `is_delivered` da gold. Atraso e prazo só fazem sentido para eles.
+3. **`Delivered Orders` conta pedidos com data de entrega registrada** (96.476), que é a definição da coluna `is_delivered` da gold (`Is Delivered` no modelo). Atraso e prazo só fazem sentido para eles.
 4. **Moeda fixa em R$ no formato**, para o relatório mostrar reais mesmo em um computador configurado em outro idioma.
 5. **Medidas em tabela própria**, e não espalhadas pelos fatos. Fica mais fácil de achar, e mover uma medida de pasta não muda nenhuma fórmula.
 

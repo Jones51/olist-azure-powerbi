@@ -1,7 +1,7 @@
 table 'Monthly Indicators'
 	lineageTag: 4dc37a63-78c7-41a8-b559-73117aa08994
 
-	column year_month
+	column 'Year Month'
 		dataType: string
 		lineageTag: 19a6acb5-4178-4b7a-8abf-5fde374a87c5
 		summarizeBy: none
@@ -11,47 +11,52 @@ table 'Monthly Indicators'
 
 	column date_key
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: c21f163a-3516-43bb-950d-098001d0865d
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: date_key
 
 		annotation SummarizationSetBy = Automatic
 
-	column ipca_monthly_pct
+	column 'IPCA Monthly %'
 		dataType: double
+		formatString: 0.00
 		lineageTag: 5258d228-357c-4e3b-a8cf-4ab4e5588bf2
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ipca_monthly_pct
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column ipca_index
+	column 'IPCA Index'
 		dataType: double
+		formatString: 0.000
 		lineageTag: 264d3106-5f11-4668-92a0-84e7d138e2d9
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ipca_index
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column usd_avg
+	column 'USD Average'
 		dataType: double
+		formatString: 0.0000
 		lineageTag: 83f494cf-0cdf-4409-b772-757283526584
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: usd_avg
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column usd_month_end
+	column 'USD Month End'
 		dataType: double
+		formatString: 0.0000
 		lineageTag: e69db3fd-2cfe-43cc-ad59-1ecd1d5edfbf
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: usd_month_end
 
 		annotation SummarizationSetBy = Automatic

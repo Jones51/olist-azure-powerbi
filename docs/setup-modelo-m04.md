@@ -21,25 +21,25 @@ R$ 100 vendidos em janeiro de 2017 valiam mais do que R$ 100 vendidos em agosto 
 receita real do mês = receita do mês × índice do mês de referência ÷ índice do mês
 ```
 
-O índice vem de `Monthly Indicators[ipca_index]`, que acumula o IPCA mensal do Banco Central com base 100 em dezembro de 2015. O mês de referência é o último da série, dezembro de 2018, com índice 113,519070.
+O índice vem de `Monthly Indicators[IPCA Index]`, que acumula o IPCA mensal do Banco Central com base 100 em dezembro de 2015. O mês de referência é o último da série, dezembro de 2018, com índice 113,519070.
 
 ## A fórmula
 
 ```dax
 Real Revenue =
 VAR RefMonth =
-    CALCULATE ( MAX ( 'Monthly Indicators'[year_month] ), REMOVEFILTERS () )
+    CALCULATE ( MAX ( 'Monthly Indicators'[Year Month] ), REMOVEFILTERS () )
 VAR RefIndex =
     CALCULATE (
-        MAX ( 'Monthly Indicators'[ipca_index] ),
+        MAX ( 'Monthly Indicators'[IPCA Index] ),
         REMOVEFILTERS (),
-        'Monthly Indicators'[year_month] = RefMonth
+        'Monthly Indicators'[Year Month] = RefMonth
     )
 RETURN
     SUMX (
-        VALUES ( 'Date'[year_month] ),
+        VALUES ( 'Date'[Year Month] ),
         VAR MonthIndex =
-            CALCULATE ( MAX ( 'Monthly Indicators'[ipca_index] ) )
+            CALCULATE ( MAX ( 'Monthly Indicators'[IPCA Index] ) )
         RETURN
             DIVIDE ( [Revenue] * RefIndex, MonthIndex )
     )
@@ -92,7 +92,7 @@ A soma dos três anos fecha com o total (14.061.920,65), e o `Inflation Effect` 
 
 ## Como conferir
 
-1. No Power BI Desktop, monte uma tabela com `Date[year_month]`, `Revenue` e `Real Revenue`.
+1. No Power BI Desktop, monte uma tabela com `Date[Year Month]`, `Revenue` e `Real Revenue`.
 2. Confira a linha `2017-11` com a tabela de conferência acima.
 3. Veja que em todo mês a receita real é maior ou igual à nominal, e que a diferença diminui conforme o mês se aproxima de dezembro de 2018.
 4. Apague o visual de teste e salve o projeto (Ctrl+S).

@@ -3,14 +3,15 @@ table Geography
 
 	column geography_key
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 4a212e52-add6-42c5-9ea2-8a9d2822379b
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: geography_key
 
 		annotation SummarizationSetBy = Automatic
 
-	column zip_code_prefix
+	column 'Zip Code Prefix'
 		dataType: string
 		lineageTag: 0db1e412-b85a-4c37-aba5-27949fc60c67
 		summarizeBy: none
@@ -18,23 +19,25 @@ table Geography
 
 		annotation SummarizationSetBy = Automatic
 
-	column city
+	column City
 		dataType: string
 		lineageTag: cb51113a-49f5-49ab-adc2-4dd671ee4432
+		dataCategory: City
 		summarizeBy: none
 		sourceColumn: city
 
 		annotation SummarizationSetBy = Automatic
 
-	column state
+	column State
 		dataType: string
 		lineageTag: cb1c2bc4-0e4e-4c3c-b3b0-10bf5e2bef16
+		dataCategory: StateOrProvince
 		summarizeBy: none
 		sourceColumn: state
 
 		annotation SummarizationSetBy = Automatic
 
-	column region
+	column Region
 		dataType: string
 		lineageTag: 1576c550-5400-436e-a947-db103d33c623
 		summarizeBy: none
@@ -42,20 +45,22 @@ table Geography
 
 		annotation SummarizationSetBy = Automatic
 
-	column latitude
+	column Latitude
 		dataType: double
 		lineageTag: cfb974d9-4147-438c-8283-54112eb4f544
-		summarizeBy: sum
+		dataCategory: Latitude
+		summarizeBy: none
 		sourceColumn: latitude
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column longitude
+	column Longitude
 		dataType: double
 		lineageTag: 2f77cb68-9b55-4fbd-838d-fe2ffc44ae50
-		summarizeBy: sum
+		dataCategory: Longitude
+		summarizeBy: none
 		sourceColumn: longitude
 
 		annotation SummarizationSetBy = Automatic

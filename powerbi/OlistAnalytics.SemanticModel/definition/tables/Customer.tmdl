@@ -3,22 +3,24 @@ table Customer
 
 	column customer_key
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: bf7f5b39-ac4b-418b-8837-93d8b78d03e5
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: customer_key
 
 		annotation SummarizationSetBy = Automatic
 
 	column customer_unique_id
 		dataType: string
+		isHidden
 		lineageTag: 42b1fc58-6495-4309-8c76-91b29c57c8a4
 		summarizeBy: none
 		sourceColumn: customer_unique_id
 
 		annotation SummarizationSetBy = Automatic
 
-	column zip_code_prefix
+	column 'Zip Code Prefix'
 		dataType: string
 		lineageTag: d0414253-5c0b-4121-8ac8-8fb905548ee5
 		summarizeBy: none
@@ -26,23 +28,25 @@ table Customer
 
 		annotation SummarizationSetBy = Automatic
 
-	column city
+	column City
 		dataType: string
 		lineageTag: 2ccd6548-c263-48f8-a685-e1ea69b7af62
+		dataCategory: City
 		summarizeBy: none
 		sourceColumn: city
 
 		annotation SummarizationSetBy = Automatic
 
-	column state
+	column State
 		dataType: string
 		lineageTag: fba81a63-d066-47ce-9849-f713188a7e17
+		dataCategory: StateOrProvince
 		summarizeBy: none
 		sourceColumn: state
 
 		annotation SummarizationSetBy = Automatic
 
-	column region
+	column Region
 		dataType: string
 		lineageTag: ef612c26-61c7-4ae0-b1a6-a3bb6eb85d5f
 		summarizeBy: none
@@ -50,9 +54,9 @@ table Customer
 
 		annotation SummarizationSetBy = Automatic
 
-	column first_purchase_date
+	column 'First Purchase Date'
 		dataType: dateTime
-		formatString: Long Date
+		formatString: Short Date
 		lineageTag: 943b9f4f-7449-41dd-b75f-6cb68107dece
 		summarizeBy: none
 		sourceColumn: first_purchase_date
@@ -61,11 +65,11 @@ table Customer
 
 		annotation UnderlyingDateTimeDataType = Date
 
-	column order_count
+	column 'Lifetime Orders'
 		dataType: int64
 		formatString: 0
 		lineageTag: 44e4fe7a-1a8d-4d0d-ac6d-f86a71421150
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: order_count
 
 		annotation SummarizationSetBy = Automatic

@@ -85,3 +85,11 @@ Padronização dos nomes dos projetos e estrutura em inglês, uma vez que a idei
 - **Ajuste humano:** conferência manual do mês e dos totais no Desktop
 - **Erro da IA?** não
 - **Tempo estimado poupado:** _preencher_
+
+### 2026-12-19 · M-07 · Organização do modelo
+- **Ferramenta:** Claude (projeto no claude.ai) com o servidor MCP de modelagem do Power BI
+- **Prompt (resumo):** organizar o modelo em lote e renomear as colunas visíveis para nomes de negócio
+- **Resultado:** 75 ajustes de coluna (chaves, identificadores e valores ocultos, agregação padrão, ordenação, categorias de mapa, formatos) e 55 colunas renomeadas; as 16 medidas mantiveram os mesmos valores
+- **Ajuste humano:** conferência no Desktop e aprovação da renomeação
+- **Erro da IA?** não
+- **Tempo estimado poupado:** _preencher_
