@@ -86,8 +86,37 @@ table 'Key Measures'
 		displayFolder: Reviews
 		lineageTag: 4c2c585c-2f0a-4a67-bb36-13972d09ee50
 
+	/// Revenue adjusted for inflation with the IPCA index, expressed in prices of the last month of the index series (December 2018). Each month's revenue is multiplied by the reference index and divided by that month's index.
+	measure 'Real Revenue' =
+			VAR RefMonth =
+			    CALCULATE ( MAX ( 'Monthly Indicators'[year_month] ), REMOVEFILTERS () )
+			VAR RefIndex =
+			    CALCULATE (
+			        MAX ( 'Monthly Indicators'[ipca_index] ),
+			        REMOVEFILTERS (),
+			        'Monthly Indicators'[year_month] = RefMonth
+			    )
+			RETURN
+			    SUMX (
+			        VALUES ( 'Date'[year_month] ),
+			        VAR MonthIndex =
+			            CALCULATE ( MAX ( 'Monthly Indicators'[ipca_index] ) )
+			        RETURN
+			            DIVIDE ( [Revenue] * RefIndex, MonthIndex )
+			    )
+		formatString: "R$" #,0.00
+		displayFolder: Inflation
+		lineageTag: 0b2ee487-f001-4874-a113-231625aafcff
+
+	/// Difference between real revenue and nominal revenue, in BRL: how much the inflation adjustment adds.
+	measure 'Inflation Effect' = [Real Revenue] - [Revenue]
+		formatString: "R$" #,0.00
+		displayFolder: Inflation
+		lineageTag: 7126cb04-b3c2-4f53-81c4-9a982f46283a
+
 	column Placeholder
 		isHidden
+		lineageTag: 5ea0d26c-6a01-4786-aa0c-748a1a4aac18
 		isNameInferred
 		sourceColumn: [Placeholder]
 

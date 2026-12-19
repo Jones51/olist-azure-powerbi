@@ -77,3 +77,11 @@ Padronização dos nomes dos projetos e estrutura em inglês, uma vez que a idei
 - **Ajuste humano:** revisão das medidas no Desktop e salvamento do projeto
 - **Erro da IA?** pequeno. A primeira tentativa usou o nome `Measures` para a tabela, que é reservado pelo Power BI; a tabela ficou como `Key Measures`
 - **Tempo estimado poupado:** _preencher_
+
+### 2026-12-18 · M-04 · Receita real corrigida pelo IPCA
+- **Ferramenta:** Claude (projeto no claude.ai) com o servidor MCP de modelagem do Power BI, conectado ao modelo aberto no Desktop
+- **Prompt (resumo):** propor e criar a medida de receita corrigida pela inflação
+- **Resultado:** medidas `Real Revenue` (a preços de dezembro de 2018) e `Inflation Effect`; conta de novembro de 2017 aberta em `docs/setup-modelo-m04.md`
+- **Ajuste humano:** conferência manual do mês e dos totais no Desktop
+- **Erro da IA?** não
+- **Tempo estimado poupado:** _preencher_

@@ -165,12 +165,6 @@
         "x": 0,
         "y": 0
       },
-      "name": "Sales",
-      "zoomValue": 70,
-      "pinKeyFieldsToTop": false,
-      "showExtraHeaderInfo": false,
-      "hideKeyFieldsWhenCollapsed": false,
-      "tablesLocked": false,
       "nodes": [
         {
           "location": {
@@ -263,7 +257,13 @@
           },
           "zIndex": 6
         }
-      ]
+      ],
+      "name": "Sales",
+      "zoomValue": 70,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
     },
     {
       "ordinal": 2,
@@ -271,12 +271,6 @@
         "x": 0,
         "y": 0
       },
-      "name": "Orders",
-      "zoomValue": 70,
-      "pinKeyFieldsToTop": false,
-      "showExtraHeaderInfo": false,
-      "hideKeyFieldsWhenCollapsed": false,
-      "tablesLocked": false,
       "nodes": [
         {
           "location": {
@@ -330,7 +324,13 @@
           },
           "zIndex": 3
         }
-      ]
+      ],
+      "name": "Orders",
+      "zoomValue": 70,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
     },
     {
       "ordinal": 3,
@@ -338,12 +338,6 @@
         "x": 0,
         "y": 0
       },
-      "name": "Payments",
-      "zoomValue": 70,
-      "pinKeyFieldsToTop": false,
-      "showExtraHeaderInfo": false,
-      "hideKeyFieldsWhenCollapsed": false,
-      "tablesLocked": false,
       "nodes": [
         {
           "location": {
@@ -397,7 +391,13 @@
           },
           "zIndex": 3
         }
-      ]
+      ],
+      "name": "Payments",
+      "zoomValue": 70,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
     },
     {
       "ordinal": 4,
@@ -405,12 +405,6 @@
         "x": 0,
         "y": 0
       },
-      "name": "Reviews",
-      "zoomValue": 70,
-      "pinKeyFieldsToTop": false,
-      "showExtraHeaderInfo": false,
-      "hideKeyFieldsWhenCollapsed": false,
-      "tablesLocked": false,
       "nodes": [
         {
           "location": {
@@ -464,7 +458,13 @@
           },
           "zIndex": 3
         }
-      ]
+      ],
+      "name": "Reviews",
+      "zoomValue": 70,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
     }
   ],
   "selectedDiagram": "Todas as tabelas",
