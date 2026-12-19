@@ -164,6 +164,23 @@ table Orders
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Sort order of the delay band: 0 not delivered, 1 on time, 2 to 4 late bands.
+	column 'Delay Band Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 01ddeb2a-246b-458e-9a0b-82fb3cf6e288
+		summarizeBy: none
+		sourceColumn: delay_band_order
+
+	/// Delay band of the order against the estimated delivery date: Not delivered, On time, 1 to 3 days late, 4 to 7 days late, More than 7 days late.
+	column 'Delay Band'
+		dataType: string
+		lineageTag: 40034ab8-e4e8-4f34-b479-23a7fe8f753b
+		summarizeBy: none
+		sourceColumn: delay_band
+		sortByColumn: 'Delay Band Order'
+
 	partition Orders = m
 		mode: import
 		source =

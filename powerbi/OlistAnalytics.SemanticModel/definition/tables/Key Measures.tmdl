@@ -483,6 +483,111 @@ table 'Key Measures'
 		displayFolder: Report Formatting
 		lineageTag: e3655800-10e4-4a3c-b2de-9d024bb6a7d4
 
+	/// Average review score of the orders in the current selection of the Orders table. Carries filters on order attributes, such as the delay band, to the reviews through the order id.
+	measure 'Review Score by Delivery' =
+			CALCULATE (
+			    [Average Review Score],
+			    TREATAS ( VALUES ( Orders[order_id] ), Reviews[order_id] )
+			)
+		formatString: 0.00
+		displayFolder: Reviews
+		lineageTag: acffce64-7894-40a6-b062-bd0909350873
+
+	/// Average review score of orders delivered on or before the estimated date.
+	measure 'Review Score On Time' = CALCULATE ( [Review Score by Delivery], Orders[Delay Band Order] = 1 )
+		formatString: 0.00
+		displayFolder: Reviews
+		lineageTag: f0428715-46a3-4538-ab9c-7b14d5ceb273
+
+	/// Average review score of orders delivered after the estimated date.
+	measure 'Review Score Late' = CALCULATE ( [Review Score by Delivery], Orders[Is Late] = TRUE () )
+		formatString: 0.00
+		displayFolder: Reviews
+		lineageTag: 8e1bea09-690e-4b48-af90-09f02ee7e431
+
+	/// Share of orders in each delay band among the orders in the current selection.
+	measure 'Order Share by Delay Band' =
+			DIVIDE (
+			    [Order Count],
+			    CALCULATE ( [Order Count], ALLSELECTED ( Orders[Delay Band], Orders[Delay Band Order] ) )
+			)
+		formatString: 0.0%
+		displayFolder: Delivery
+		lineageTag: 9ea53468-5adb-4fe0-ae51-ed17dddd29d3
+
+	/// Bar color by delay band: blue for on time, red for the late bands, gray for orders not delivered.
+	measure 'Delay Band Color' =
+			SWITCH (
+			    SELECTEDVALUE ( Orders[Delay Band] ),
+			    "On time", "#257DE0",
+			    "Not delivered", "#CBD5E1",
+			    "#DC3C3D"
+			)
+		displayFolder: Report Formatting
+		lineageTag: af93598c-d4e5-427a-97ba-b1bb3640be14
+
+	/// Rank of the customer state by late delivery rate, highest first, among states with at least 100 delivered orders in the current selection. Used to show the states that need attention.
+	measure 'State Late Rate Rank' =
+			IF (
+			    [Delivered Orders] >= 100,
+			    RANKX (
+			        FILTER ( ALLSELECTED ( Geography[State] ), [Delivered Orders] >= 100 ),
+			        [Late Delivery Rate],, DESC
+			    )
+			)
+		formatString: 0
+		displayFolder: Report Formatting
+		lineageTag: 67a6bff7-29aa-4869-8734-339ebbb94014
+
+	/// Dynamic title of the Delivery & Satisfaction page: average review score of late orders against orders delivered on time.
+	measure 'Delivery Headline' =
+			VAR LateScore = [Review Score Late]
+			VAR OnTimeScore = [Review Score On Time]
+			RETURN
+			    IF (
+			        ISBLANK ( LateScore ) || ISBLANK ( OnTimeScore ),
+			        "Delivery and customer satisfaction",
+			        "Late orders are rated " & FORMAT ( LateScore, "0.0" ) & ", against " & FORMAT ( OnTimeScore, "0.0" ) & " when delivered on time"
+			    )
+		displayFolder: Narrative
+		lineageTag: 31ec7ed5-21e0-4554-9f59-67617ac6047d
+
+	/// Rule-based summary for the Delivery & Satisfaction page: late delivery rate, average delivery time and the state with the highest late rate (at least 100 delivered orders). Placeholder until the AI-generated text of story R-08 replaces it.
+	measure 'Delivery Insight' =
+			VAR States =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Geography[State] ), "@Rate", [Late Delivery Rate], "@Delivered", [Delivered Orders] ),
+			        [@Delivered] >= 100
+			    )
+			VAR Worst = TOPN ( 1, States, [@Rate], DESC )
+			RETURN
+			    IF (
+			        ISBLANK ( [Delivered Orders] ),
+			        "No delivered orders in the selected period.",
+			        FORMAT ( [Late Delivery Rate], "0.0%" ) & " of delivered orders arrived late; delivery takes "
+			            & FORMAT ( [Average Delivery Days], "0.0" ) & " days on average."
+			            & IF (
+			                ISEMPTY ( Worst ),
+			                "",
+			                " Highest late rate: " & MAXX ( Worst, Geography[State] ) & " (" & FORMAT ( MAXX ( Worst, [@Rate] ), "0.0%" ) & ")."
+			            )
+			    )
+		displayFolder: Narrative
+		lineageTag: af18e521-94c5-4e60-98d2-14345a7b4eb5
+
+	/// Returns 1 for the five states with the highest late delivery rate (at least 100 delivered orders). Used as a visual filter.
+	measure 'State Late Rate Top 5' =
+			VAR r = [State Late Rate Rank]
+			RETURN IF ( NOT ISBLANK ( r ) && r <= 5, 1 )
+		formatString: 0
+		displayFolder: Report Formatting
+		lineageTag: e8d275f1-17e2-4723-894f-5b00d5714671
+
+	/// Bar color by region: red for the region with the longest average delivery time, gray for the others.
+	measure 'Region Delivery Days Color' = IF ( RANKX ( ALLSELECTED ( Geography[Region] ), [Average Delivery Days],, DESC ) = 1, "#DC3C3D", "#CBD5E1" )
+		displayFolder: Report Formatting
+		lineageTag: fe0cf67b-1f37-4586-9137-3fd27be5b4fd
+
 	column Placeholder
 		isHidden
 		lineageTag: 5ea0d26c-6a01-4786-aa0c-748a1a4aac18

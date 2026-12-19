@@ -31,6 +31,8 @@ FROM (
     -- 4. Delivery.
     UNION ALL SELECT 'orders with a delivery date', 96476, (SELECT COUNT(*) FROM gold.fact_orders WHERE is_delivered = 1)
     UNION ALL SELECT 'orders delivered late', 6535, (SELECT COUNT(*) FROM gold.fact_orders WHERE is_late = 1)
+    UNION ALL SELECT 'orders in the late delay bands', 6535, (SELECT COUNT(*) FROM gold.fact_orders WHERE delay_band_order >= 2)
+    UNION ALL SELECT 'orders in the not delivered band', 2965, (SELECT COUNT(*) FROM gold.fact_orders WHERE delay_band_order = 0)
     UNION ALL SELECT 'sum of days to deliver', 1205693, (SELECT SUM(days_to_deliver) FROM gold.fact_orders)
     UNION ALL SELECT 'orders without items', 775, (SELECT COUNT(*) FROM gold.fact_orders WHERE item_count = 0)
     UNION ALL SELECT 'reviews with score 5', 57328, (SELECT COUNT(*) FROM gold.fact_reviews WHERE review_score = 5)

@@ -108,7 +108,13 @@ BEGIN
         item_count              INT           NOT NULL,
         product_amount          DECIMAL(12,2) NOT NULL,
         freight_amount          DECIMAL(12,2) NOT NULL,
-        paid_amount             DECIMAL(12,2) NOT NULL
+        paid_amount             DECIMAL(12,2) NOT NULL,
+        -- Delay band, computed from days_late (see migrations/002_add_delay_band.sql).
+        delay_band AS CAST(CASE WHEN days_late IS NULL THEN 'Not delivered' WHEN days_late <= 0 THEN 'On time'
+                                WHEN days_late <= 3 THEN '1 to 3 days late' WHEN days_late <= 7 THEN '4 to 7 days late'
+                                ELSE 'More than 7 days late' END AS VARCHAR(25)) PERSISTED,
+        delay_band_order AS CAST(CASE WHEN days_late IS NULL THEN 0 WHEN days_late <= 0 THEN 1 WHEN days_late <= 3 THEN 2
+                                      WHEN days_late <= 7 THEN 3 ELSE 4 END AS TINYINT) PERSISTED
     );
 END
 GO

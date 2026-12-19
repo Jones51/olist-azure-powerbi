@@ -1,4 +1,4 @@
-"""Generate the PBIR files of the report pages (stories R-02 and R-03).
+"""Generate the PBIR files of the report pages (stories R-02, R-03 and R-04).
 
 Usage: python build_report.py <pages folder>
        e.g. python build_report.py powerbi/OlistAnalytics.Report/definition/pages
@@ -16,6 +16,7 @@ PAGES_SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/
 PAGES = [
     ("pg01ExecutiveOverview", "Executive Overview", "Overview", 88),
     ("pg02Sales", "Sales", "Sales", 64),
+    ("pg03DeliverySatisfaction", "Delivery & Satisfaction", "Delivery & Satisfaction", 168),
 ]
 M = "Key Measures"
 INK, MUTED, ACCENT, GRAY, PREVIOUS = "#0F172A", "#64748B", "#257DE0", "#CBD5E1", "#94A3B8"
@@ -288,7 +289,8 @@ def header(page_name, headline_measure):
     ]
     x = 146
     for i, (name, _, label, width) in enumerate(PAGES):
-        visuals += nav_button(label.replace(" ", ""), x, width, 600 + i, label, name, name == page_name)
+        key = "".join(ch for ch in label if ch.isalnum())
+        visuals += nav_button(key, x, width, 600 + i * 30, label, name, name == page_name)
         x += width + 8
     return visuals
 
@@ -451,7 +453,82 @@ def build_sales():
     return page_json("pg02Sales", "Sales"), visuals
 
 
-BUILDERS = {"pg01ExecutiveOverview": build_overview, "pg02Sales": build_sales}
+def build_delivery():
+    red = "#DC3C3D"
+    visuals = header("pg03DeliverySatisfaction", "Delivery Headline") + [
+        slicer("v03SlicerYear", 852, 100, 500, "Date", "Year", "2018L", sync="Year"),
+        slicer("v04SlicerMonth", 960, 124, 501, "Date", "Month", sync="Month"),
+        slicer("v05SlicerRegion", 1092, 164, 502, "Geography", "Region"),
+    ]
+    visuals += kpi(0, 24, "Late delivery rate", "Late Delivery Rate",
+                   change=("Late Delivery Rate YoY Label", "Late Delivery Rate YoY Color"), spark_color=red, w=298)
+    visuals += kpi(1, 335, "Average delivery days", "Average Delivery Days",
+                   caption="From purchase to delivery", spark_color=MUTED, w=298)
+    visuals += kpi(2, 646, "Average review score", "Average Review Score",
+                   change=("Average Review Score YoY Label", "Average Review Score YoY Color"), w=298)
+    visuals += kpi(3, 957, "Review score when late", "Review Score Late",
+                   caption="Orders delivered after the estimate", spark_color=red, w=298)
+    visuals.append(text_card("v30Insight", 24, 248, 1232, 34, 1500, 70, "Delivery Insight", 10,
+                             color("#1E293B"), flat=False, accent=True, pad=(4, 4, 14, 14)))
+
+    month = column("Date", "Month")
+    visuals.append(container("v31LineLateRateByMonth", 24, 290, 800, 196, 2000, 80, {
+        "visualType": "lineChart",
+        "query": {"queryState": {"Category": {"projections": [month]},
+                                 "Y": {"projections": [measure("Late Delivery Rate", "Selected year"),
+                                                       measure("Late Delivery Rate PY", "Previous year")]}},
+                  "sortDefinition": sort_by(month, "Ascending")},
+        "objects": {
+            "dataPoint": [
+                {"properties": {"fill": color(red)}, "selector": {"metadata": f"{M}.Late Delivery Rate"}},
+                {"properties": {"fill": color(PREVIOUS)}, "selector": {"metadata": f"{M}.Late Delivery Rate PY"}},
+            ],
+            "lineStyles": [
+                {"properties": {"strokeWidth": lit("3D")}, "selector": {"metadata": f"{M}.Late Delivery Rate"}},
+                {"properties": {"lineStyle": lit("'dashed'"), "strokeWidth": lit("2D")},
+                 "selector": {"metadata": f"{M}.Late Delivery Rate PY"}},
+            ],
+            "categoryAxis": [{"properties": {"fontSize": lit("8D")}}],
+        },
+        "visualContainerObjects": chrome("Late delivery rate by month",
+                                         "Share of delivered orders that arrived after the estimated date"),
+        "drillFilterOtherVisuals": True,
+    }, [measure_filter("FilterCompleteMonths002", "Revenue Complete Months", 1, "0D")]))
+    band = column("Orders", "Delay Band")
+    visuals.append(bar("v32BarScoreByDelay", "clusteredBarChart", 836, 290, 420, 196, 1,
+                       "Review score by delivery delay", "Average score, from 1 to 5, of the orders in each band",
+                       band, measure("Review Score by Delivery"), "Delay Band Color", sort_by(band, "Ascending")))
+    visuals.append(bar("v33BarOrdersByDelay", "clusteredBarChart", 24, 496, 402, 196, 2,
+                       "Orders by delivery delay", "Share of orders in each band",
+                       band, measure("Order Share by Delay Band"), "Delay Band Color", sort_by(band, "Ascending")))
+    days = measure("Average Delivery Days")
+    visuals.append(bar("v34BarDeliveryDaysByRegion", "clusteredBarChart", 439, 496, 402, 196, 3,
+                       "Delivery time by region", "Average days from purchase to delivery, longest first",
+                       column("Geography", "Region"), days, "Region Delivery Days Color", sort_by(days, "Descending")))
+    late = measure("Late Delivery Rate", "Late rate")
+    visuals.append(container("v35TableStatesAttention", 854, 496, 402, 196, 2004, 84, {
+        "visualType": "tableEx",
+        "query": {"queryState": {"Values": {"projections": [
+            column("Geography", "State"), measure("Delivered Orders", "Delivered"), late,
+            measure("Average Delivery Days", "Days"), measure("Average Review Score", "Score")]}},
+            "sortDefinition": sort_by(late, "Descending")},
+        "objects": {"values": [
+            {"properties": {"fontColor": measure_color("Late Rate Alert Color")},
+             "selector": {"data": WILDCARD, "metadata": f"{M}.Late Delivery Rate"}},
+            {"properties": {"fontColor": measure_color("Review Score Alert Color")},
+             "selector": {"data": WILDCARD, "metadata": f"{M}.Average Review Score"}},
+        ]},
+        "visualContainerObjects": chrome("States that need attention", "Five highest late rates, 100+ delivered orders"),
+        "drillFilterOtherVisuals": True,
+    }, [measure_filter("FilterStatesLateRate0001", "State Late Rate Top 5", 1, "0L")]))
+    visuals.append(textbox("v36Footer", 24, 698, 1232, 16, 100,
+                           "Source: Olist public dataset, Azure SQL gold layer  ·  Late means delivered after the estimated "
+                           "date  ·  Review score by delay links each review to its order", "9px", PREVIOUS))
+    return page_json("pg03DeliverySatisfaction", "Delivery & Satisfaction"), visuals
+
+
+BUILDERS = {"pg01ExecutiveOverview": build_overview, "pg02Sales": build_sales,
+            "pg03DeliverySatisfaction": build_delivery}
 
 
 def write_page(out, page, visuals):

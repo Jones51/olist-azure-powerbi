@@ -133,3 +133,11 @@ Padronização dos nomes dos projetos e estrutura em inglês, uma vez que a idei
 - **Ajuste humano:** três rodadas a partir dos prints: botões desalinhados, itens dos fatiadores cortados (fatiador de categoria mais largo e com pesquisa) e a posição final do texto dos botões, medida à mão no Desktop
 - **Erro da IA?** sim, de formatação. O botão nativo foi criado com altura menor que a mínima para centralizar o texto e precisou ser trocado por forma, texto e botão transparente. O título e a lista de sete estados não couberam no espaço previsto
 - **Tempo estimado poupado:** _preencher_
+
+### 2026-12-19 · R-04 · Página Delivery & Satisfaction e faixa de atraso na gold
+- **Ferramenta:** Claude (projeto no claude.ai) com o servidor MCP de modelagem (modelo aberto no Desktop para validar por DAX) e arquivos PBIR gerados por `scripts/build_report.py`
+- **Prompt (resumo):** criar a faixa de atraso dos pedidos na camada gold e montar a página de entrega e satisfação
+- **Resultado:** `sql/migrations/002_add_delay_band.sql` (colunas calculadas `delay_band` e `delay_band_order`), duas conferências novas no `920_check_gold.sql`, 11 medidas (nota por faixa de atraso, participação por faixa, rank de estados, cores e textos) e a página com 33 visuais; botão da terceira página nas três páginas. Guia em `docs/setup-relatorio-r04.md`
+- **Ajuste humano:** execução do script no banco, conferência do 920, atualização do modelo e revisão dos prints
+- **Erro da IA?** sim, dois, corrigidos antes da entrega ou no primeiro print. A medida da nota "no prazo" usava `Is Late = FALSE`, que em DAX também aceita valores em branco e incluía pedidos não entregues (4,24 em vez de 4,30). E o gráfico de nota por faixa saiu 6 px mais baixo que o necessário, escondendo a quinta barra
+- **Tempo estimado poupado:** _preencher_
