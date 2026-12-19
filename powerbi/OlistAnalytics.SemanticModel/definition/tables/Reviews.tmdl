@@ -1,6 +1,8 @@
+/// One row per customer review of an order, with a score from 1 to 5.
 table Reviews
 	lineageTag: 7195437d-3f18-464a-8234-540fad1f8dee
 
+	/// Review identifier in the source system.
 	column review_id
 		dataType: string
 		isHidden
@@ -10,6 +12,7 @@ table Reviews
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Order identifier in the source system.
 	column order_id
 		dataType: string
 		isHidden
@@ -19,6 +22,7 @@ table Reviews
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Date key of the review. Used by the inactive relationship to Date.
 	column review_date_key
 		dataType: int64
 		isHidden
@@ -59,6 +63,7 @@ table Reviews
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Score given by the customer, from 1 (worst) to 5 (best).
 	column 'Review Score'
 		dataType: int64
 		formatString: 0
@@ -68,6 +73,7 @@ table Reviews
 
 		annotation SummarizationSetBy = Automatic
 
+	/// True when the customer wrote a comment with the review.
 	column 'Has Comment'
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
@@ -77,6 +83,7 @@ table Reviews
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Hours between the review request being sent and the customer answering it.
 	column 'Hours to Answer'
 		dataType: int64
 		formatString: 0

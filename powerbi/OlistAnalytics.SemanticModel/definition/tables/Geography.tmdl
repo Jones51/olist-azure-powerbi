@@ -1,6 +1,8 @@
+/// One row per zip code prefix of the customer's delivery address, with city, state, region and coordinates.
 table Geography
 	lineageTag: 70d77cf1-730a-4f99-a173-c1ac6ede00cb
 
+	/// Surrogate key. Used only for relationships.
 	column geography_key
 		dataType: int64
 		isHidden
@@ -11,6 +13,7 @@ table Geography
 
 		annotation SummarizationSetBy = Automatic
 
+	/// First five digits of the delivery zip code.
 	column 'Zip Code Prefix'
 		dataType: string
 		lineageTag: 0db1e412-b85a-4c37-aba5-27949fc60c67
@@ -19,6 +22,7 @@ table Geography
 
 		annotation SummarizationSetBy = Automatic
 
+	/// City of the delivery address.
 	column City
 		dataType: string
 		lineageTag: cb51113a-49f5-49ab-adc2-4dd671ee4432
@@ -28,6 +32,7 @@ table Geography
 
 		annotation SummarizationSetBy = Automatic
 
+	/// State of the delivery address, as a two-letter Brazilian state code.
 	column State
 		dataType: string
 		lineageTag: cb1c2bc4-0e4e-4c3c-b3b0-10bf5e2bef16
@@ -37,6 +42,7 @@ table Geography
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Brazilian region of the delivery address: North, Northeast, Central-West, Southeast or South.
 	column Region
 		dataType: string
 		lineageTag: 1576c550-5400-436e-a947-db103d33c623
@@ -45,6 +51,7 @@ table Geography
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Average latitude of the zip code prefix.
 	column Latitude
 		dataType: double
 		lineageTag: cfb974d9-4147-438c-8283-54112eb4f544
@@ -56,6 +63,7 @@ table Geography
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Average longitude of the zip code prefix.
 	column Longitude
 		dataType: double
 		lineageTag: 2f77cb68-9b55-4fbd-838d-fe2ffc44ae50

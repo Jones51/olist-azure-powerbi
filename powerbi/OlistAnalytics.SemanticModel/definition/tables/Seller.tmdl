@@ -1,6 +1,8 @@
+/// One row per seller (marketplace merchant), with its own location.
 table Seller
 	lineageTag: fb29420c-cbc0-4315-b48b-d0624520b687
 
+	/// Surrogate key. Used only for relationships.
 	column seller_key
 		dataType: int64
 		isHidden
@@ -11,6 +13,7 @@ table Seller
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Seller identifier in the source system.
 	column seller_id
 		dataType: string
 		isHidden
@@ -20,6 +23,7 @@ table Seller
 
 		annotation SummarizationSetBy = Automatic
 
+	/// First five digits of the seller's zip code.
 	column 'Zip Code Prefix'
 		dataType: string
 		lineageTag: ceadf287-71a2-4adc-a76d-0c472e0bc6bd
@@ -28,6 +32,7 @@ table Seller
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Seller's city.
 	column City
 		dataType: string
 		lineageTag: 828057c1-c9db-43f8-a0e2-bc2ad92857f8
@@ -37,6 +42,7 @@ table Seller
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Seller's state, as a two-letter Brazilian state code.
 	column State
 		dataType: string
 		lineageTag: 769b2c98-9d26-482b-b4d5-17bfc0297e06
@@ -46,6 +52,7 @@ table Seller
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Brazilian region of the seller's state.
 	column Region
 		dataType: string
 		lineageTag: ec2a01d5-0c25-444b-9c9d-c90308c6d545
@@ -54,6 +61,7 @@ table Seller
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Average latitude of the seller's zip code prefix.
 	column Latitude
 		dataType: double
 		lineageTag: eb10c6be-320f-4890-9a1d-afe6d4829e8d
@@ -65,6 +73,7 @@ table Seller
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Average longitude of the seller's zip code prefix.
 	column Longitude
 		dataType: double
 		lineageTag: a864721b-d485-4aaa-a3cd-a50a918ae7a0

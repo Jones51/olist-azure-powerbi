@@ -1,6 +1,8 @@
+/// One row per person who bought on Olist. A person can place several orders.
 table Customer
 	lineageTag: 89248885-92ea-464e-9d6c-b57e70d789bb
 
+	/// Surrogate key. Used only for relationships.
 	column customer_key
 		dataType: int64
 		isHidden
@@ -11,6 +13,7 @@ table Customer
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Identifier of the person in the source system.
 	column customer_unique_id
 		dataType: string
 		isHidden
@@ -20,6 +23,7 @@ table Customer
 
 		annotation SummarizationSetBy = Automatic
 
+	/// First five digits of the customer's zip code.
 	column 'Zip Code Prefix'
 		dataType: string
 		lineageTag: d0414253-5c0b-4121-8ac8-8fb905548ee5
@@ -28,6 +32,7 @@ table Customer
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Customer's city.
 	column City
 		dataType: string
 		lineageTag: 2ccd6548-c263-48f8-a685-e1ea69b7af62
@@ -37,6 +42,7 @@ table Customer
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Customer's state, as a two-letter Brazilian state code.
 	column State
 		dataType: string
 		lineageTag: fba81a63-d066-47ce-9849-f713188a7e17
@@ -46,6 +52,7 @@ table Customer
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Brazilian region of the customer's state: North, Northeast, Central-West, Southeast or South.
 	column Region
 		dataType: string
 		lineageTag: ef612c26-61c7-4ae0-b1a6-a3bb6eb85d5f
@@ -54,6 +61,7 @@ table Customer
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Date of the customer's first order.
 	column 'First Purchase Date'
 		dataType: dateTime
 		formatString: Short Date
@@ -65,6 +73,7 @@ table Customer
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Number of orders the customer placed in the whole period.
 	column 'Lifetime Orders'
 		dataType: int64
 		formatString: 0

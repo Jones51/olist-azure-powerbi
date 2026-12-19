@@ -93,3 +93,11 @@ Padronização dos nomes dos projetos e estrutura em inglês, uma vez que a idei
 - **Ajuste humano:** conferência no Desktop e aprovação da renomeação
 - **Erro da IA?** não
 - **Tempo estimado poupado:** _preencher_
+
+### 2026-12-19 · M-08 · Descrições do modelo
+- **Ferramenta:** Claude (projeto no claude.ai) com o servidor MCP de modelagem do Power BI, nos arquivos TMDL com o Desktop fechado
+- **Prompt (resumo):** descrever tabelas, colunas e medidas em inglês
+- **Resultado:** descrição nas 10 tabelas de dados, nas 16 medidas e em todas as colunas visíveis, mais chaves e identificadores principais (78 colunas)
+- **Ajuste humano:** _preencher após a revisão dos textos_
+- **Erro da IA?** não
+- **Tempo estimado poupado:** _preencher_

@@ -1,6 +1,8 @@
+/// One row per product sold, with its category and physical dimensions.
 table Product
 	lineageTag: e31b9498-5ac8-4d9d-92df-64ed53358076
 
+	/// Surrogate key. Used only for relationships.
 	column product_key
 		dataType: int64
 		isHidden
@@ -11,6 +13,7 @@ table Product
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Product identifier in the source system.
 	column product_id
 		dataType: string
 		isHidden
@@ -20,6 +23,7 @@ table Product
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Product category in English.
 	column Category
 		dataType: string
 		lineageTag: f3f861e7-a0c4-4940-b1c2-76115109aef4
@@ -28,6 +32,7 @@ table Product
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Product category in Portuguese, as it comes from the source.
 	column 'Category (PT)'
 		dataType: string
 		lineageTag: 1d4098be-4ede-4ec4-b9d9-2b92eb6fb9b7
@@ -36,6 +41,7 @@ table Product
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Product weight in grams.
 	column 'Weight (g)'
 		dataType: int64
 		formatString: 0
@@ -45,6 +51,7 @@ table Product
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Package length in centimeters.
 	column 'Length (cm)'
 		dataType: int64
 		formatString: 0
@@ -54,6 +61,7 @@ table Product
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Package height in centimeters.
 	column 'Height (cm)'
 		dataType: int64
 		formatString: 0
@@ -63,6 +71,7 @@ table Product
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Package width in centimeters.
 	column 'Width (cm)'
 		dataType: int64
 		formatString: 0
@@ -72,6 +81,7 @@ table Product
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Package volume in cubic centimeters: length x height x width.
 	column 'Volume (cm3)'
 		dataType: int64
 		formatString: 0
@@ -81,6 +91,7 @@ table Product
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Number of photos in the product listing.
 	column 'Photo Count'
 		dataType: int64
 		formatString: 0

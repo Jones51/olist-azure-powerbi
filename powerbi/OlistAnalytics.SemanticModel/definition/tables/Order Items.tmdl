@@ -1,6 +1,8 @@
+/// One row per item in an order. Source of revenue and freight.
 table 'Order Items'
 	lineageTag: db3b3231-8556-4650-83a7-859ce5e5736e
 
+	/// Order identifier in the source system.
 	column order_id
 		dataType: string
 		isHidden
@@ -10,6 +12,7 @@ table 'Order Items'
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Sequence of the item inside the order.
 	column order_item_number
 		dataType: int64
 		isHidden
@@ -70,6 +73,7 @@ table 'Order Items'
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Status of the order the item belongs to.
 	column 'Order Status'
 		dataType: string
 		lineageTag: 4b343c8d-b562-4448-bd3c-f9586299301f
@@ -78,6 +82,7 @@ table 'Order Items'
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Item price, in BRL. Use the Revenue measure in reports.
 	column product_amount
 		dataType: double
 		isHidden
@@ -90,6 +95,7 @@ table 'Order Items'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Item freight, in BRL. Use the Freight measure in reports.
 	column freight_amount
 		dataType: double
 		isHidden

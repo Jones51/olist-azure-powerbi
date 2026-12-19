@@ -1,6 +1,8 @@
+/// One row per month with the Brazilian inflation index (IPCA) and the US dollar exchange rate, from the Central Bank of Brazil.
 table 'Monthly Indicators'
 	lineageTag: 4dc37a63-78c7-41a8-b559-73117aa08994
 
+	/// Year and month as text, in the format YYYY-MM.
 	column 'Year Month'
 		dataType: string
 		lineageTag: 19a6acb5-4178-4b7a-8abf-5fde374a87c5
@@ -9,6 +11,7 @@ table 'Monthly Indicators'
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Key of the first day of the month. Used only for the relationship to Date.
 	column date_key
 		dataType: int64
 		isHidden
@@ -19,6 +22,7 @@ table 'Monthly Indicators'
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Monthly change of the IPCA, the Brazilian consumer price index, in percent.
 	column 'IPCA Monthly %'
 		dataType: double
 		formatString: 0.00
@@ -30,6 +34,7 @@ table 'Monthly Indicators'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Accumulated IPCA index, with base 100 in December 2015.
 	column 'IPCA Index'
 		dataType: double
 		formatString: 0.000
@@ -41,6 +46,7 @@ table 'Monthly Indicators'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Average selling rate of the US dollar in the month, in BRL.
 	column 'USD Average'
 		dataType: double
 		formatString: 0.0000
@@ -52,6 +58,7 @@ table 'Monthly Indicators'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Selling rate of the US dollar on the last business day of the month, in BRL.
 	column 'USD Month End'
 		dataType: double
 		formatString: 0.0000

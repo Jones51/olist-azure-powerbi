@@ -1,6 +1,8 @@
+/// One row per order, with status, delivery dates and delivery performance.
 table Orders
 	lineageTag: b7a3b2ef-c932-4d0c-b188-105142bbebd1
 
+	/// Order identifier in the source system.
 	column order_id
 		dataType: string
 		isHidden
@@ -40,6 +42,7 @@ table Orders
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Current status of the order in the source system, for example delivered, shipped or canceled.
 	column 'Order Status'
 		dataType: string
 		lineageTag: 6b4c33b7-2706-4649-bd5a-0bdcfa7be649
@@ -48,6 +51,7 @@ table Orders
 
 		annotation SummarizationSetBy = Automatic
 
+	/// True when the order has a recorded delivery date.
 	column 'Is Delivered'
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
@@ -57,6 +61,7 @@ table Orders
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Date the order was delivered to the customer.
 	column 'Delivered Date'
 		dataType: dateTime
 		formatString: Short Date
@@ -68,6 +73,7 @@ table Orders
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Delivery date promised to the customer at purchase.
 	column 'Estimated Delivery Date'
 		dataType: dateTime
 		formatString: Short Date
@@ -79,6 +85,7 @@ table Orders
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Days between purchase and delivery. Blank when the order was not delivered.
 	column 'Days to Deliver'
 		dataType: int64
 		formatString: 0
@@ -88,6 +95,7 @@ table Orders
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Days between the estimated and the actual delivery date. Negative when the order arrived early.
 	column 'Days Late'
 		dataType: int64
 		formatString: 0
@@ -97,6 +105,7 @@ table Orders
 
 		annotation SummarizationSetBy = Automatic
 
+	/// True when the order was delivered after the estimated date. Blank when it was not delivered.
 	column 'Is Late'
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
@@ -106,6 +115,7 @@ table Orders
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Number of items in the order.
 	column 'Item Count'
 		dataType: int64
 		formatString: 0
@@ -115,6 +125,7 @@ table Orders
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Total value of the order's products, in BRL. Use the Revenue measure in reports.
 	column product_amount
 		dataType: double
 		isHidden
@@ -127,6 +138,7 @@ table Orders
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Total freight of the order, in BRL. Use the Freight measure in reports.
 	column freight_amount
 		dataType: double
 		isHidden
@@ -139,6 +151,7 @@ table Orders
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Total paid for the order, in BRL. Use the Payment Amount measure in reports.
 	column paid_amount
 		dataType: double
 		isHidden
