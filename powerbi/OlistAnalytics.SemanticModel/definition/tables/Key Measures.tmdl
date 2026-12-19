@@ -120,8 +120,17 @@ table 'Key Measures'
 		displayFolder: Time Comparison
 		lineageTag: af2fa386-687c-4047-b4e3-c45c1f60170c
 
-	/// Percentage change in revenue against the same period one year earlier. Blank when either period has no data.
-	measure 'Revenue YoY %' = CALCULATE ( [Revenue], 'Time Intelligence'[Time Intelligence] = "YoY %" )
+	/// Percentage change in revenue against the same period one year earlier, limited to the months with data in both years.
+	measure 'Revenue YoY %' =
+			VAR Cutoff = [Data Cutoff Date]
+			VAR CurrentValue = CALCULATE ( [Revenue], KEEPFILTERS ( 'Date'[Date] <= Cutoff ) )
+			VAR PreviousValue =
+			    CALCULATE (
+			        [Revenue],
+			        SAMEPERIODLASTYEAR ( FILTER ( VALUES ( 'Date'[Date] ), 'Date'[Date] <= Cutoff ) )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( CurrentValue ) && NOT ISBLANK ( PreviousValue ), DIVIDE ( CurrentValue - PreviousValue, PreviousValue ) )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: Time Comparison
 		lineageTag: ea3ba88b-6af5-4d58-a1f5-55025c1e26eb
@@ -132,8 +141,17 @@ table 'Key Measures'
 		displayFolder: Time Comparison
 		lineageTag: 085623c2-5931-472b-b786-4b49a815c76d
 
-	/// Percentage change in the number of orders against the same period one year earlier.
-	measure 'Order Count YoY %' = CALCULATE ( [Order Count], 'Time Intelligence'[Time Intelligence] = "YoY %" )
+	/// Percentage change in the number of orders against the same period one year earlier, limited to the months with data in both years.
+	measure 'Order Count YoY %' =
+			VAR Cutoff = [Data Cutoff Date]
+			VAR CurrentValue = CALCULATE ( [Order Count], KEEPFILTERS ( 'Date'[Date] <= Cutoff ) )
+			VAR PreviousValue =
+			    CALCULATE (
+			        [Order Count],
+			        SAMEPERIODLASTYEAR ( FILTER ( VALUES ( 'Date'[Date] ), 'Date'[Date] <= Cutoff ) )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( CurrentValue ) && NOT ISBLANK ( PreviousValue ), DIVIDE ( CurrentValue - PreviousValue, PreviousValue ) )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: Time Comparison
 		lineageTag: e067ebc3-5810-4e17-838f-d06717e9a646
@@ -144,8 +162,17 @@ table 'Key Measures'
 		displayFolder: Time Comparison
 		lineageTag: 7f9943a8-eae6-4820-ae20-f7ab707225a3
 
-	/// Percentage change in average order value against the same period one year earlier.
-	measure 'Average Order Value YoY %' = CALCULATE ( [Average Order Value], 'Time Intelligence'[Time Intelligence] = "YoY %" )
+	/// Percentage change in average order value against the same period one year earlier, limited to the months with data in both years.
+	measure 'Average Order Value YoY %' =
+			VAR Cutoff = [Data Cutoff Date]
+			VAR CurrentValue = CALCULATE ( [Average Order Value], KEEPFILTERS ( 'Date'[Date] <= Cutoff ) )
+			VAR PreviousValue =
+			    CALCULATE (
+			        [Average Order Value],
+			        SAMEPERIODLASTYEAR ( FILTER ( VALUES ( 'Date'[Date] ), 'Date'[Date] <= Cutoff ) )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( CurrentValue ) && NOT ISBLANK ( PreviousValue ), DIVIDE ( CurrentValue - PreviousValue, PreviousValue ) )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: Time Comparison
 		lineageTag: 5632e458-4a6c-4840-9f0f-983dfe22051a
@@ -156,8 +183,17 @@ table 'Key Measures'
 		displayFolder: Time Comparison
 		lineageTag: a63ba400-1102-46c9-bb5d-d01aa155af0f
 
-	/// Change in the late delivery rate against the same period one year earlier, in percentage points. Positive means more late deliveries.
-	measure 'Late Delivery Rate YoY' = CALCULATE ( [Late Delivery Rate], 'Time Intelligence'[Time Intelligence] = "YoY" )
+	/// Change in the late delivery rate against the same period one year earlier, in percentage points, limited to the months with data in both years. Positive means more late deliveries.
+	measure 'Late Delivery Rate YoY' =
+			VAR Cutoff = [Data Cutoff Date]
+			VAR CurrentValue = CALCULATE ( [Late Delivery Rate], KEEPFILTERS ( 'Date'[Date] <= Cutoff ) )
+			VAR PreviousValue =
+			    CALCULATE (
+			        [Late Delivery Rate],
+			        SAMEPERIODLASTYEAR ( FILTER ( VALUES ( 'Date'[Date] ), 'Date'[Date] <= Cutoff ) )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( CurrentValue ) && NOT ISBLANK ( PreviousValue ), CurrentValue - PreviousValue )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: Time Comparison
 		lineageTag: 5d3161ae-efe5-4b4d-acd4-852e2d54edec
@@ -168,11 +204,232 @@ table 'Key Measures'
 		displayFolder: Time Comparison
 		lineageTag: ef0fd023-573a-4001-b86d-c05bca67d81f
 
-	/// Change in the average review score, in points, against the same period one year earlier.
-	measure 'Average Review Score YoY' = CALCULATE ( [Average Review Score], 'Time Intelligence'[Time Intelligence] = "YoY" )
+	/// Change in the average review score, in points, against the same period one year earlier, limited to the months with data in both years.
+	measure 'Average Review Score YoY' =
+			VAR Cutoff = [Data Cutoff Date]
+			VAR CurrentValue = CALCULATE ( [Average Review Score], KEEPFILTERS ( 'Date'[Date] <= Cutoff ) )
+			VAR PreviousValue =
+			    CALCULATE (
+			        [Average Review Score],
+			        SAMEPERIODLASTYEAR ( FILTER ( VALUES ( 'Date'[Date] ), 'Date'[Date] <= Cutoff ) )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( CurrentValue ) && NOT ISBLANK ( PreviousValue ), CurrentValue - PreviousValue )
 		formatString: +0.00;-0.00;0.00
 		displayFolder: Time Comparison
 		lineageTag: 8dd74c6c-a258-4ff6-8ea4-f956088119bd
+
+	/// Last day of the last complete month in the dataset. Orders after August 2018 are residual (20 orders), so year-over-year comparisons stop here. Fixed value because the Olist dataset is static.
+	measure 'Data Cutoff Date' = DATE ( 2018, 8, 31 )
+		formatString: Short Date
+		displayFolder: Time Comparison
+		lineageTag: 366c31cd-b314-436f-8bab-3119e72c3a9c
+
+	/// Revenue in the same period one year earlier, limited to the months that have data in both years (up to the data cutoff date).
+	measure 'Revenue PY Comparable' =
+			VAR Cutoff = [Data Cutoff Date]
+			RETURN
+			    CALCULATE (
+			        [Revenue],
+			        SAMEPERIODLASTYEAR ( FILTER ( VALUES ( 'Date'[Date] ), 'Date'[Date] <= Cutoff ) )
+			    )
+		formatString: "R$" #,0.00
+		displayFolder: Time Comparison
+		lineageTag: 7541c310-00fa-42fc-9471-9759cb4b64ae
+
+	/// Revenue target: the comparable period of the previous year plus 10%.
+	measure 'Revenue Target' = [Revenue PY Comparable] * 1.10
+		formatString: "R$" #,0.00
+		displayFolder: Target
+		lineageTag: 426305aa-d3de-455f-8eb9-4c764981cd03
+
+	/// How far revenue is above or below the target (previous year plus 10%), over the comparable period.
+	measure 'Revenue vs Target %' =
+			VAR Cutoff = [Data Cutoff Date]
+			VAR CurrentValue = CALCULATE ( [Revenue], KEEPFILTERS ( 'Date'[Date] <= Cutoff ) )
+			VAR TargetValue = [Revenue Target]
+			RETURN
+			    IF ( NOT ISBLANK ( CurrentValue ) && NOT ISBLANK ( TargetValue ), DIVIDE ( CurrentValue - TargetValue, TargetValue ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Target
+		lineageTag: 67c8f674-6636-412a-80cf-b47ea73f9475
+
+	/// Share of reviews with each score among the reviews in the current selection.
+	measure 'Review Share' = DIVIDE ( [Review Count], CALCULATE ( [Review Count], ALLSELECTED ( Reviews[Review Score] ) ) )
+		formatString: 0.0%
+		displayFolder: Reviews
+		lineageTag: 3445435a-bfbf-4e32-ae9e-7d009c7fbd6b
+
+	/// Text for the KPI card: direction arrow and size of the change in [Revenue YoY %] against the comparable period of the previous year.
+	measure 'Revenue YoY Label' =
+			VAR v = [Revenue YoY %]
+			RETURN
+			    IF (
+			        ISBLANK ( v ),
+			        "no comparable period",
+			        IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ), "0.0%" ) & " vs same period last year"
+			    )
+		displayFolder: Report Formatting
+		lineageTag: aee9ef6e-3995-43e1-80e0-b301e63f555d
+
+	/// Text for the KPI card: direction arrow and size of the change in [Order Count YoY %] against the comparable period of the previous year.
+	measure 'Order Count YoY Label' =
+			VAR v = [Order Count YoY %]
+			RETURN
+			    IF (
+			        ISBLANK ( v ),
+			        "no comparable period",
+			        IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ), "0.0%" ) & " vs same period last year"
+			    )
+		displayFolder: Report Formatting
+		lineageTag: a32e852a-831f-42d4-bc79-b8dea843b3d3
+
+	/// Text for the KPI card: direction arrow and size of the change in [Average Order Value YoY %] against the comparable period of the previous year.
+	measure 'Average Order Value YoY Label' =
+			VAR v = [Average Order Value YoY %]
+			RETURN
+			    IF (
+			        ISBLANK ( v ),
+			        "no comparable period",
+			        IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ), "0.0%" ) & " vs same period last year"
+			    )
+		displayFolder: Report Formatting
+		lineageTag: 43020bec-53b2-42b8-93c8-0e9b6ebcf14f
+
+	/// Text for the KPI card: direction arrow and size of the change in [Late Delivery Rate YoY] against the comparable period of the previous year.
+	measure 'Late Delivery Rate YoY Label' =
+			VAR v = [Late Delivery Rate YoY]
+			RETURN
+			    IF (
+			        ISBLANK ( v ),
+			        "no comparable period",
+			        IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ) * 100, "0.0" ) & " pp vs same period last year"
+			    )
+		displayFolder: Report Formatting
+		lineageTag: 54c352f3-bdf1-4450-bbbf-a9463a8ec87e
+
+	/// Text for the KPI card: direction arrow and size of the change in [Average Review Score YoY] against the comparable period of the previous year.
+	measure 'Average Review Score YoY Label' =
+			VAR v = [Average Review Score YoY]
+			RETURN
+			    IF (
+			        ISBLANK ( v ),
+			        "no comparable period",
+			        IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ), "0.00" ) & " pts vs same period last year"
+			    )
+		displayFolder: Report Formatting
+		lineageTag: cdceac52-bdbd-44ca-96e9-0ac78e0d656b
+
+	/// Color for the change in [Revenue YoY %]: green when it improves, red when it worsens, gray when the change is negligible or there is no comparison.
+	measure 'Revenue YoY Color' =
+			VAR v = [Revenue YoY %]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( v ), "#475569", ABS ( v ) < 0.01, "#475569", v > 0, "#166534", "#B91C1C" )
+		displayFolder: Report Formatting
+		lineageTag: 536d1b2c-020c-4c04-b7a8-bd934f428077
+
+	/// Color for the change in [Order Count YoY %]: green when it improves, red when it worsens, gray when the change is negligible or there is no comparison.
+	measure 'Order Count YoY Color' =
+			VAR v = [Order Count YoY %]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( v ), "#475569", ABS ( v ) < 0.01, "#475569", v > 0, "#166534", "#B91C1C" )
+		displayFolder: Report Formatting
+		lineageTag: 7f271a5a-d023-4c6e-a78a-f9cd2b514396
+
+	/// Color for the change in [Average Order Value YoY %]: green when it improves, red when it worsens, gray when the change is negligible or there is no comparison.
+	measure 'Average Order Value YoY Color' =
+			VAR v = [Average Order Value YoY %]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( v ), "#475569", ABS ( v ) < 0.01, "#475569", v > 0, "#166534", "#B91C1C" )
+		displayFolder: Report Formatting
+		lineageTag: 47484db5-e397-4dce-a311-a0bf7c8112bb
+
+	/// Color for the change in [Late Delivery Rate YoY]: green when it improves, red when it worsens, gray when the change is negligible or there is no comparison.
+	measure 'Late Delivery Rate YoY Color' =
+			VAR v = [Late Delivery Rate YoY]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( v ), "#475569", ABS ( v ) < 0.002, "#475569", v > 0, "#B91C1C", "#166534" )
+		displayFolder: Report Formatting
+		lineageTag: 2b877416-579a-433c-b666-f86078699782
+
+	/// Color for the change in [Average Review Score YoY]: green when it improves, red when it worsens, gray when the change is negligible or there is no comparison.
+	measure 'Average Review Score YoY Color' =
+			VAR v = [Average Review Score YoY]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( v ), "#475569", ABS ( v ) < 0.02, "#475569", v > 0, "#166534", "#B91C1C" )
+		displayFolder: Report Formatting
+		lineageTag: d89f7a72-fce8-4f46-8634-0522e7f3cd0e
+
+	/// Bar color by region: accent blue for the region with the highest revenue, gray for the others.
+	measure 'Region Highlight Color' = IF ( RANKX ( ALLSELECTED ( Geography[Region] ), [Revenue],, DESC ) = 1, "#257DE0", "#CBD5E1" )
+		displayFolder: Report Formatting
+		lineageTag: 555d6eb0-4fe0-432a-a807-2800a475a01f
+
+	/// Bar color by product category: accent blue for the category with the highest revenue, gray for the others.
+	measure 'Category Highlight Color' = IF ( RANKX ( ALLSELECTED ( Product[Category] ), [Revenue],, DESC ) = 1, "#257DE0", "#CBD5E1" )
+		displayFolder: Report Formatting
+		lineageTag: 16696ef0-fd9e-4e85-a6d9-f6671a1d820f
+
+	/// Bar color by review score: accent blue for 5 stars, red for 1 star, gray for the others.
+	measure 'Review Score Color' = SWITCH ( SELECTEDVALUE ( Reviews[Review Score] ), 5, "#257DE0", 1, "#DC3C3D", "#CBD5E1" )
+		displayFolder: Report Formatting
+		lineageTag: 0c8876dd-1209-4066-ae1d-e6881127aa49
+
+	/// Font color for the late delivery rate in tables: red above 10%, dark otherwise.
+	measure 'Late Rate Alert Color' = IF ( [Late Delivery Rate] > 0.10, "#B91C1C", "#1E293B" )
+		displayFolder: Report Formatting
+		lineageTag: 98f91dec-8c50-4a64-a47f-a72d5ce0114c
+
+	/// Font color for the average review score in tables: red below 4, dark otherwise.
+	measure 'Review Score Alert Color' = IF ( [Average Review Score] < 4, "#B91C1C", "#1E293B" )
+		displayFolder: Report Formatting
+		lineageTag: e1d95114-18d3-475c-9605-31ff0f3f51a8
+
+	/// Headline of the Executive Overview page: direction and size of the revenue change against the comparable period of the previous year.
+	measure 'Overview Headline' =
+			VAR g = [Revenue YoY %]
+			RETURN
+			    IF (
+			        ISBLANK ( g ),
+			        "Revenue: no comparable period in the previous year",
+			        "Revenue "
+			            & SWITCH ( TRUE (), g >= 1, "more than doubled: ", g >= 0, "grew: ", "fell: " )
+			            & FORMAT ( g, "+0%;-0%" ) & " vs the same period last year"
+			    )
+		displayFolder: Narrative
+		lineageTag: 49beb2fa-9fd0-4fb8-8e77-f0ade057548a
+
+	/// Rule-based summary for the Executive Overview page: revenue against the target, late deliveries and review score. Placeholder until the AI-generated text of story R-08 replaces it.
+	measure 'Overview Insight' =
+			VAR t = [Revenue vs Target %]
+			VAR l = [Late Delivery Rate YoY]
+			VAR s = [Average Review Score YoY]
+			RETURN
+			    IF (
+			        ISBLANK ( t ),
+			        "No comparable period in the previous year for this selection.",
+			        "Revenue is " & FORMAT ( ABS ( t ), "0%" ) & IF ( t >= 0, " above", " below" )
+			            & " the target (last year + 10%). Late deliveries are at "
+			            & FORMAT ( [Late Delivery Rate], "0.0%" )
+			            & IF ( ISBLANK ( l ), "", " (" & IF ( l >= 0, "up ", "down " ) & FORMAT ( ABS ( l ) * 100, "0.0" ) & " pp)" )
+			            & " and the average review score is " & FORMAT ( [Average Review Score], "0.00" )
+			            & IF ( ISBLANK ( s ), "", " (" & IF ( s >= 0, "up ", "down " ) & FORMAT ( ABS ( s ), "0.00" ) & ")" )
+			            & "."
+			    )
+		displayFolder: Narrative
+		lineageTag: ea43d0fe-98e4-4b77-883e-6e6c44c58dbe
+
+	/// Rank of the product category by revenue within the current selection. Used to show only the top categories in charts.
+	measure 'Category Revenue Rank' = IF ( NOT ISBLANK ( [Revenue] ), RANKX ( ALLSELECTED ( Product[Category] ), [Revenue],, DESC ) )
+		formatString: 0
+		displayFolder: Report Formatting
+		lineageTag: 7fa08f76-9e46-453a-8183-76d29dde3cd1
+
+	/// Rank of the customer state by revenue within the current selection. Used to show only the top states in tables.
+	measure 'State Revenue Rank' = IF ( NOT ISBLANK ( [Revenue] ), RANKX ( ALLSELECTED ( Geography[State] ), [Revenue],, DESC ) )
+		formatString: 0
+		displayFolder: Report Formatting
+		lineageTag: 97eb7506-d0d3-451e-befe-bb8afc4b56c2
 
 	column Placeholder
 		isHidden
