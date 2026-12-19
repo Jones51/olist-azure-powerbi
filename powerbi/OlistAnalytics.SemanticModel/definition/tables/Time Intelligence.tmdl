@@ -1,0 +1,46 @@
+table 'Time Intelligence'
+	lineageTag: d34ae1ff-a7dc-4464-9eeb-0827d9d9158b
+
+	/// Calculation group that applies time comparisons to any measure: year to date, previous year and year-over-year change.
+	calculationGroup
+		precedence: 10
+
+		/// The measure as it is, with no time calculation.
+		calculationItem Current = SELECTEDMEASURE ()
+
+		/// Year to date: accumulated from January 1st to the last date in the filter.
+		calculationItem YTD = CALCULATE ( SELECTEDMEASURE (), DATESYTD ( 'Date'[Date] ) )
+
+		/// Previous year: the same period one year earlier.
+		calculationItem PY = CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+		/// Year over year: difference between the current period and the same period one year earlier. Blank when either side has no data.
+		calculationItem YoY =
+				VAR CurrentValue = SELECTEDMEASURE ()
+				VAR PreviousValue =
+				    CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+				RETURN
+				    IF (
+				        NOT ISBLANK ( CurrentValue ) && NOT ISBLANK ( PreviousValue ),
+				        CurrentValue - PreviousValue
+				    )
+
+		/// Year over year in percent: change from the same period one year earlier.
+		calculationItem 'YoY %' =
+				VAR CurrentValue = SELECTEDMEASURE ()
+				VAR PreviousValue =
+				    CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+				RETURN
+				    IF (
+				        NOT ISBLANK ( CurrentValue ) && NOT ISBLANK ( PreviousValue ),
+				        DIVIDE ( CurrentValue - PreviousValue, PreviousValue )
+				    )
+
+			formatStringDefinition = "0.0%"
+
+	column 'Time Intelligence'
+		dataType: string
+		lineageTag: bd398505-2049-453c-b43d-94e9b5850c70
+
+	partition 'Partition_Time Intelligence' = calculationGroup
+

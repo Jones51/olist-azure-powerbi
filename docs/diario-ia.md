@@ -101,3 +101,11 @@ Padronização dos nomes dos projetos e estrutura em inglês, uma vez que a idei
 - **Ajuste humano:** _preencher após a revisão dos textos_
 - **Erro da IA?** não
 - **Tempo estimado poupado:** _preencher_
+
+### 2026-12-19 · M-05 · Grupo de cálculo de inteligência de tempo
+- **Ferramenta:** Claude (projeto no claude.ai) com o servidor MCP de modelagem do Power BI, conectado ao modelo aberto no Desktop
+- **Prompt (resumo):** criar o grupo de cálculo com acumulado no ano, ano anterior e variação, e validar sobre mais de uma medida
+- **Resultado:** grupo `Time Intelligence` com os itens `Current`, `YTD`, `PY`, `YoY` e `YoY %`; validação em `docs/setup-modelo-m05.md`
+- **Ajuste humano:** teste em matriz no Desktop e perguntas sobre o conceito e sobre como criar à mão
+- **Erro da IA?** sim, de diagnóstico. A primeira validação rodou enquanto o Desktop atualizava os dados, as tabelas responderam vazias e o Claude reportou um problema que não existia. Refeita depois da atualização, a validação passou
+- **Tempo estimado poupado:** _preencher_

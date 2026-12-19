@@ -1,6 +1,7 @@
 model Model
 	culture: pt-BR
 	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
 	sourceQueryCulture: pt-BR
 	valueFilterBehavior: independent
 	dataAccessOptions
@@ -11,7 +12,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["Customer","Date","Geography","Product","Order Items","Seller","Orders","Payments","Reviews","Monthly Indicators"]
 
-annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling","CalcGroup"]
 
 ref table Customer
 ref table Date
@@ -24,6 +25,7 @@ ref table Payments
 ref table Reviews
 ref table 'Monthly Indicators'
 ref table 'Key Measures'
+ref table 'Time Intelligence'
 
 ref cultureInfo pt-BR
 
