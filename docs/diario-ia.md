@@ -109,3 +109,11 @@ Padronização dos nomes dos projetos e estrutura em inglês, uma vez que a idei
 - **Ajuste humano:** teste em matriz no Desktop e perguntas sobre o conceito e sobre como criar à mão
 - **Erro da IA?** sim, de diagnóstico. A primeira validação rodou enquanto o Desktop atualizava os dados, as tabelas responderam vazias e o Claude reportou um problema que não existia. Refeita depois da atualização, a validação passou
 - **Tempo estimado poupado:** _preencher_
+
+### 2026-12-19 · R-01 · Esboço das páginas e tema do relatório
+- **Ferramenta:** Claude (projeto no claude.ai), com verificação de paleta por script
+- **Prompt (resumo):** propor o layout de três páginas e gerar o tema JSON do relatório
+- **Resultado:** `docs/setup-relatorio-r01.md`, `docs/img/report-wireframe.png` e `powerbi/themes/olist-theme.json`; 10 medidas de comparação anual na pasta `Time Comparison`, validadas por DAX
+- **Ajuste humano:** tema importado e aprovado no Desktop; pedido de uma camada de IA generativa no relatório, que virou a história R-08
+- **Erro da IA?** sim, de instrução. O caminho indicado para importar o tema (guia Exibição) não existe na versão atual do Desktop
+- **Tempo estimado poupado:** _preencher_

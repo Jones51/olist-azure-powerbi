@@ -114,6 +114,66 @@ table 'Key Measures'
 		displayFolder: Inflation
 		lineageTag: 7126cb04-b3c2-4f53-81c4-9a982f46283a
 
+	/// Revenue in the same period one year earlier. Uses the PY item of the Time Intelligence calculation group.
+	measure 'Revenue PY' = CALCULATE ( [Revenue], 'Time Intelligence'[Time Intelligence] = "PY" )
+		formatString: "R$" #,0.00
+		displayFolder: Time Comparison
+		lineageTag: af2fa386-687c-4047-b4e3-c45c1f60170c
+
+	/// Percentage change in revenue against the same period one year earlier. Blank when either period has no data.
+	measure 'Revenue YoY %' = CALCULATE ( [Revenue], 'Time Intelligence'[Time Intelligence] = "YoY %" )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time Comparison
+		lineageTag: ea3ba88b-6af5-4d58-a1f5-55025c1e26eb
+
+	/// Number of orders in the same period one year earlier.
+	measure 'Order Count PY' = CALCULATE ( [Order Count], 'Time Intelligence'[Time Intelligence] = "PY" )
+		formatString: #,0
+		displayFolder: Time Comparison
+		lineageTag: 085623c2-5931-472b-b786-4b49a815c76d
+
+	/// Percentage change in the number of orders against the same period one year earlier.
+	measure 'Order Count YoY %' = CALCULATE ( [Order Count], 'Time Intelligence'[Time Intelligence] = "YoY %" )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time Comparison
+		lineageTag: e067ebc3-5810-4e17-838f-d06717e9a646
+
+	/// Average order value in the same period one year earlier.
+	measure 'Average Order Value PY' = CALCULATE ( [Average Order Value], 'Time Intelligence'[Time Intelligence] = "PY" )
+		formatString: "R$" #,0.00
+		displayFolder: Time Comparison
+		lineageTag: 7f9943a8-eae6-4820-ae20-f7ab707225a3
+
+	/// Percentage change in average order value against the same period one year earlier.
+	measure 'Average Order Value YoY %' = CALCULATE ( [Average Order Value], 'Time Intelligence'[Time Intelligence] = "YoY %" )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time Comparison
+		lineageTag: 5632e458-4a6c-4840-9f0f-983dfe22051a
+
+	/// Late delivery rate in the same period one year earlier.
+	measure 'Late Delivery Rate PY' = CALCULATE ( [Late Delivery Rate], 'Time Intelligence'[Time Intelligence] = "PY" )
+		formatString: 0.0%
+		displayFolder: Time Comparison
+		lineageTag: a63ba400-1102-46c9-bb5d-d01aa155af0f
+
+	/// Change in the late delivery rate against the same period one year earlier, in percentage points. Positive means more late deliveries.
+	measure 'Late Delivery Rate YoY' = CALCULATE ( [Late Delivery Rate], 'Time Intelligence'[Time Intelligence] = "YoY" )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time Comparison
+		lineageTag: 5d3161ae-efe5-4b4d-acd4-852e2d54edec
+
+	/// Average review score in the same period one year earlier.
+	measure 'Average Review Score PY' = CALCULATE ( [Average Review Score], 'Time Intelligence'[Time Intelligence] = "PY" )
+		formatString: 0.00
+		displayFolder: Time Comparison
+		lineageTag: ef0fd023-573a-4001-b86d-c05bca67d81f
+
+	/// Change in the average review score, in points, against the same period one year earlier.
+	measure 'Average Review Score YoY' = CALCULATE ( [Average Review Score], 'Time Intelligence'[Time Intelligence] = "YoY" )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Time Comparison
+		lineageTag: 8dd74c6c-a258-4ff6-8ea4-f956088119bd
+
 	column Placeholder
 		isHidden
 		lineageTag: 5ea0d26c-6a01-4786-aa0c-748a1a4aac18
