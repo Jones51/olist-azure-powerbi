@@ -26,6 +26,7 @@ ref table Reviews
 ref table 'Monthly Indicators'
 ref table 'Key Measures'
 ref table 'Time Intelligence'
+ref table 'Revenue Basis'
 
 ref cultureInfo pt-BR
 

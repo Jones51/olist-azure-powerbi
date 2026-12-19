@@ -5,7 +5,7 @@
     "x": 24,
     "y": 14,
     "z": 100,
-    "width": 600,
+    "width": 112,
     "height": 18,
     "tabOrder": 0
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "OLIST ANALYTICS  ·  EXECUTIVE OVERVIEW",
+                    "value": "OLIST ANALYTICS",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10px",

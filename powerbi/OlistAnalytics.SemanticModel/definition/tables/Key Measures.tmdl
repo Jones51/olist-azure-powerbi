@@ -440,6 +440,49 @@ table 'Key Measures'
 		displayFolder: Time Comparison
 		lineageTag: 8e7f6b81-7bc0-476f-93c9-b5f4478ae042
 
+	/// Bar color by customer state: accent blue for the state with the highest revenue, gray for the others.
+	measure 'State Highlight Color' = IF ( RANKX ( ALLSELECTED ( Geography[State] ), [Revenue],, DESC ) = 1, "#257DE0", "#CBD5E1" )
+		displayFolder: Report Formatting
+		lineageTag: 18fdb31c-487e-47f5-9d84-678b11696d90
+
+	/// Dynamic title of the Sales page: how much the inflation adjustment (IPCA, December 2018 prices) adds to nominal revenue in the current selection.
+	measure 'Sales Headline' =
+			VAR Nominal = [Revenue]
+			VAR Lift = DIVIDE ( [Real Revenue] - Nominal, Nominal )
+			RETURN
+			    IF (
+			        ISBLANK ( Nominal ),
+			        "No sales in the selected period",
+			        "Inflation-adjusted revenue is " & FORMAT ( Lift, "0.0%" ) & " above the nominal figure"
+			    )
+		displayFolder: Narrative
+		lineageTag: cc8aa080-ec12-49a7-8041-fb7ac0e2bdd4
+
+	/// Rule-based summary for the Sales page: leading category and state with their share of revenue, and the freight ratio. Placeholder until the AI-generated text of story R-08 replaces it.
+	measure 'Sales Insight' =
+			VAR Total = [Revenue]
+			VAR Categories = ADDCOLUMNS ( VALUES ( Product[Category] ), "@Revenue", [Revenue] )
+			VAR TopCategory = TOPN ( 1, Categories, [@Revenue], DESC )
+			VAR States = ADDCOLUMNS ( VALUES ( Geography[State] ), "@Revenue", [Revenue] )
+			VAR TopState = TOPN ( 1, States, [@Revenue], DESC )
+			RETURN
+			    IF (
+			        ISBLANK ( Total ),
+			        "No sales in the selected period.",
+			        "Top category: " & MAXX ( TopCategory, Product[Category] )
+			            & " (" & FORMAT ( DIVIDE ( MAXX ( TopCategory, [@Revenue] ), Total ), "0.0%" ) & " of revenue). Top state: "
+			            & MAXX ( TopState, Geography[State] )
+			            & " (" & FORMAT ( DIVIDE ( MAXX ( TopState, [@Revenue] ), Total ), "0.0%" ) & "). Freight adds "
+			            & FORMAT ( [Freight Ratio], "0.0%" ) & " on top of product revenue."
+			    )
+		displayFolder: Narrative
+		lineageTag: 1cd44207-b187-4b2d-8456-68ac1eaefc82
+
+	/// Bar color by payment type: accent blue for the type with the highest payment amount, gray for the others.
+	measure 'Payment Type Highlight Color' = IF ( RANKX ( ALLSELECTED ( Payments[Payment Type] ), [Payment Amount],, DESC ) = 1, "#257DE0", "#CBD5E1" )
+		displayFolder: Report Formatting
+		lineageTag: e3655800-10e4-4a3c-b2de-9d024bb6a7d4
+
 	column Placeholder
 		isHidden
 		lineageTag: 5ea0d26c-6a01-4786-aa0c-748a1a4aac18

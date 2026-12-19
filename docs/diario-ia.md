@@ -125,3 +125,11 @@ Padronização dos nomes dos projetos e estrutura em inglês, uma vez que a idei
 - **Ajuste humano:** a primeira versão foi considerada simples demais; a segunda voltou com título invisível, valores cortados e minigráficos que não renderizavam, corrigidos na terceira rodada a partir dos prints
 - **Erro da IA?** sim. A comparação inicial com 2017 inteiro (+20%) enganava, porque 2018 só tem dados até agosto; o correto, no mesmo período, é +137%. Também houve erros de formatação que só apareceram no Desktop
 - **Tempo estimado poupado:** _preencher_
+
+### 2026-12-19 · R-03 · Página Sales e navegação entre páginas
+- **Ferramenta:** Claude (projeto no claude.ai) com o servidor MCP de modelagem (modelo carregado dos arquivos TMDL, com o Desktop fechado) e arquivos PBIR gerados por script (`scripts/build_report.py`, que substitui o `build_report_overview.py` e gera todas as páginas)
+- **Prompt (resumo):** montar a página de vendas no mesmo padrão visual e adicionar a navegação entre páginas
+- **Resultado:** página Sales com 30 visuais (quatro indicadores, receita nominal e real ao longo do tempo, estados, formas de pagamento e tabela de categorias), parâmetro de campo `Revenue Basis`, quatro medidas de apoio, botões de navegação e fatiadores de ano e mês sincronizados nas duas páginas
+- **Ajuste humano:** três rodadas a partir dos prints: botões desalinhados, itens dos fatiadores cortados (fatiador de categoria mais largo e com pesquisa) e a posição final do texto dos botões, medida à mão no Desktop
+- **Erro da IA?** sim, de formatação. O botão nativo foi criado com altura menor que a mínima para centralizar o texto e precisou ser trocado por forma, texto e botão transparente. O título e a lista de sete estados não couberam no espaço previsto
+- **Tempo estimado poupado:** _preencher_

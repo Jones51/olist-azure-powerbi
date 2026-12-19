@@ -163,6 +163,19 @@
             "width": 234
           },
           "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 1828,
+            "y": 494
+          },
+          "nodeIndex": "Revenue Basis",
+          "nodeLineageTag": "44d5451a-8745-44db-85dc-6da4ab571c53",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Todas as tabelas",

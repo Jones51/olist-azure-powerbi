@@ -1,19 +1,25 @@
-"""Generate the PBIR files of the 'Executive Overview' report page (story R-02).
+"""Generate the PBIR files of the report pages (stories R-02 and R-03).
 
-Usage: python build_report_overview.py <page folder>
-Rewrites page.json and visuals/<name>/visual.json. Power BI Desktop must be closed.
-Design reference: docs/img/report-mockup-overview.png.
+Usage: python build_report.py <pages folder>
+       e.g. python build_report.py powerbi/OlistAnalytics.Report/definition/pages
+Rewrites pages.json and, for each page, page.json and visuals/<name>/visual.json.
+Power BI Desktop must be closed. Design reference: docs/img/report-mockup-overview.png.
 """
 import json
-import shutil
 import sys
 from pathlib import Path
 
 VISUAL_SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json"
 PAGE_SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json"
-PAGE_NAME = "pg01ExecutiveOverview"
+PAGES_SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json"
+# Page folder name, display name, navigation label and navigation button width.
+PAGES = [
+    ("pg01ExecutiveOverview", "Executive Overview", "Overview", 88),
+    ("pg02Sales", "Sales", "Sales", 64),
+]
 M = "Key Measures"
 INK, MUTED, ACCENT, GRAY, PREVIOUS = "#0F172A", "#64748B", "#257DE0", "#CBD5E1", "#94A3B8"
+WILDCARD = [{"dataViewWildcard": {"matchingOption": 1}}]
 
 
 def lit(value):
@@ -142,11 +148,15 @@ def text_card(name, x, y, w, h, z, tab, measure_name, size, font_color, flat=Tru
     })
 
 
-def kpi(index, x, label, main, change_label, change_color, spark_color=ACCENT):
-    """One KPI tile: value card, change text and a sparkline of the year."""
+def kpi(index, x, label, main, change=None, caption=None, spark_color=ACCENT, w=236):
+    """One KPI tile: value card, a second line and a sparkline of the year.
+
+    The second line is either change=(label measure, color measure) or a static caption.
+    """
     n = 10 + index * 3
-    y, w, h = 94, 236, 146
-    tile = container(f"v{n:02d}Kpi{label.replace(' ', '')}", x, y, w, h, 1000 + index, 10 + index, {
+    y, h = 94, 146
+    key = label.replace(" ", "")
+    tile = container(f"v{n:02d}Kpi{key}", x, y, w, h, 1000 + index, 10 + index, {
         "visualType": "cardVisual",
         "query": {"queryState": {"Data": {"projections": [measure(main)]}}},
         "objects": {
@@ -158,10 +168,13 @@ def kpi(index, x, label, main, change_label, change_color, spark_color=ACCENT):
         "visualContainerObjects": chrome(pad=(8, 84, 12, 12)),
         "drillFilterOtherVisuals": True,
     })
-    change = text_card(f"v{n + 1:02d}Change{label.replace(' ', '')}", x + 4, y + 60, w - 8, 24,
-                       1100 + index, 40 + index, change_label, 9, measure_color(change_color), pad=(0, 0, 8, 8))
+    if change:
+        second = text_card(f"v{n + 1:02d}Change{key}", x + 4, y + 60, w - 8, 24, 1100 + index, 40 + index,
+                           change[0], 9, measure_color(change[1]), pad=(0, 0, 8, 8))
+    else:
+        second = textbox(f"v{n + 1:02d}Caption{key}", x + 24, y + 62, w - 36, 20, 1100 + index, caption, "12px", MUTED)
     month = column("Date", "Month")
-    spark = container(f"v{n + 2:02d}Spark{label.replace(' ', '')}", x + 12, y + 86, w - 24, 54,
+    spark = container(f"v{n + 2:02d}Spark{key}", x + 12, y + 86, w - 24, 54,
                       1200 + index, 60 + index, {
         "visualType": "lineChart",
         "query": {"queryState": {"Category": {"projections": [month]}, "Y": {"projections": [measure(main)]}},
@@ -178,12 +191,13 @@ def kpi(index, x, label, main, change_label, change_color, spark_color=ACCENT):
         "visualContainerObjects": chrome(flat=True, pad=(0, 0, 0, 0)),
         "drillFilterOtherVisuals": True,
     }, [measure_filter(f"FilterSparkMonths{index:07d}", "Revenue Complete Months", 1, "0D")])
-    return [tile, change, spark]
+    return [tile, second, spark]
 
 
-def slicer(name, x, w, z, table, col, selected=None):
+def slicer(name, x, w, z, table, col, selected=None, header=None, sync=None, drill=True, search=False):
+    """Dropdown slicer in the header band. sync = name of the group shared by all pages."""
     objects = {"data": [{"properties": {"mode": lit("'Dropdown'")}}],
-               "header": [{"properties": {"show": lit("true"), "text": text(col)}}]}
+               "header": [{"properties": {"show": lit("true"), "text": text(header or col)}}]}
     if selected is not None:
         objects["general"] = [{"properties": {"filter": {"filter": {
             "Version": 2,
@@ -193,14 +207,95 @@ def slicer(name, x, w, z, table, col, selected=None):
                 "Values": [[{"Literal": {"Value": selected}}]],
             }}}],
         }}}}]
-    return container(name, x, 12, w, 60, z, 1, {
+    if search:
+        objects.setdefault("general", [{"properties": {}}])[0]["properties"]["selfFilterEnabled"] = lit("true")
+    visual = {
         "visualType": "slicer",
         "query": {"queryState": {"Values": {"projections": [column(table, col)]}}},
         "objects": objects,
         "visualContainerObjects": {"padding": padding(6, 8, 10, 10),
                                    "title": [{"properties": {"show": lit("false")}}]},
+    }
+    if sync:
+        visual["syncGroup"] = {"groupName": sync, "fieldChanges": True, "filterChanges": True}
+    if drill:
+        visual["drillFilterOtherVisuals"] = True
+    return container(name, x, 12, w, 60, z, 1, visual)
+
+
+def nav_button(key, x, w, z, label, target, active):
+    """Page navigation item on the header band: rounded pill, centered label and a transparent
+    button on top for the click. An actionButton alone cannot center its label at this height.
+    The current page is drawn in the accent color."""
+    fill, font = (ACCENT, "#FFFFFF") if active else ("#1E293B", GRAY)
+    y, h = 9, 24
+    flat = {"padding": padding(0, 0, 0, 0), "title": [{"properties": {"show": lit("false")}}],
+            "background": [{"properties": {"show": lit("false")}}], "border": [{"properties": {"show": lit("false")}}]}
+    pill = container(f"v02NavPill{key}", x, y, w, h, z, 0, {
+        "visualType": "shape",
+        "objects": {
+            "shape": [{"properties": {"tileShape": lit("'rectangleRounded'"), "roundEdge": lit("12L")}}],
+            "fill": [{"properties": {"fillColor": color(fill), "transparency": lit("0D")},
+                      "selector": {"id": "default"}}],
+            "outline": [{"properties": {"show": lit("false")}, "selector": {"id": "default"}}],
+        },
+        "visualContainerObjects": dict(flat),
+    })
+    caption = textbox(f"v02NavText{key}", x, y + 3, w, h - 2, z + 10, label, "12px", font, "bold", align="center")
+    button = container(f"v02NavButton{key}", x, y, w, h, z + 20, 2, {
+        "visualType": "actionButton",
+        "objects": {
+            "text": [{"properties": {"show": lit("false")}}],
+            "icon": [{"properties": {"show": lit("false")}},
+                     {"properties": {"placement": lit("'left'")}, "selector": {"id": "default"}}],
+            "fill": [{"properties": {"show": lit("false")}}],
+            "outline": [{"properties": {"show": lit("false")}}],
+        },
+        "visualContainerObjects": dict(flat, visualLink=[{"properties": {
+            "show": lit("true"), "type": lit("'PageNavigation'"),
+            "navigationSection": text(target), "tooltip": text(f"Go to {label}")}}]),
         "drillFilterOtherVisuals": True,
     })
+    return [pill, caption, button]
+
+
+def header(page_name, headline_measure):
+    """Dark band shared by all pages: brand, page navigation and the headline measure."""
+    visuals = [
+        container("v00HeaderBand", 0, 0, 1280, 84, 0, 0, {
+            "visualType": "shape",
+            "objects": {
+                "shape": [{"properties": {"tileShape": lit("'rectangle'")}}],
+                "fill": [{"properties": {"fillColor": color(INK), "transparency": lit("0D")},
+                          "selector": {"id": "default"}}],
+                "outline": [{"properties": {"show": lit("false")}, "selector": {"id": "default"}}],
+            },
+            "visualContainerObjects": {
+                "padding": padding(38, 0, 24, 0),
+                "background": [{"properties": {"show": lit("true"), "color": color(INK), "transparency": lit("0D")}}],
+                "border": [{"properties": {"show": lit("false")}}],
+                "subTitle": [{"properties": {"show": lit("false")}}],
+                "title": [{"properties": {
+                    "show": lit("true"),
+                    "text": {"expr": measure_expr(headline_measure)},
+                    "fontColor": color("#FFFFFF"),
+                    "fontSize": lit("16D"),
+                    "fontFamily": text("Segoe UI Semibold"),
+                }}],
+            },
+        }),
+        textbox("v01Eyebrow", 24, 14, 112, 18, 100, "OLIST ANALYTICS", "10px", PREVIOUS, "bold"),
+    ]
+    x = 146
+    for i, (name, _, label, width) in enumerate(PAGES):
+        visuals += nav_button(label.replace(" ", ""), x, width, 600 + i, label, name, name == page_name)
+        x += width + 8
+    return visuals
+
+
+def page_json(name, display):
+    return {"$schema": PAGE_SCHEMA, "name": name, "displayName": display,
+            "displayOption": "FitToPage", "height": 720, "width": 1280}
 
 
 def bar(name, kind, x, y, w, h, i, title, subtitle, category, value, fill_measure, sort, filters=None, extra=None):
@@ -218,35 +313,12 @@ def bar(name, kind, x, y, w, h, i, title, subtitle, category, value, fill_measur
     }, filters)
 
 
-def build():
+def build_overview():
     month = column("Date", "Month")
     revenue = measure("Revenue")
-    visuals = [
-        container("v00HeaderBand", 0, 0, 1280, 84, 0, 0, {
-            "visualType": "shape",
-            "objects": {
-                "shape": [{"properties": {"tileShape": lit("'rectangle'")}}],
-                "fill": [{"properties": {"fillColor": color(INK), "transparency": lit("0D")},
-                          "selector": {"id": "default"}}],
-                "outline": [{"properties": {"show": lit("false")}, "selector": {"id": "default"}}],
-            },
-            "visualContainerObjects": {
-                "padding": padding(34, 0, 24, 0),
-                "background": [{"properties": {"show": lit("true"), "color": color(INK), "transparency": lit("0D")}}],
-                "border": [{"properties": {"show": lit("false")}}],
-                "subTitle": [{"properties": {"show": lit("false")}}],
-                "title": [{"properties": {
-                    "show": lit("true"),
-                    "text": {"expr": measure_expr("Overview Headline")},
-                    "fontColor": color("#FFFFFF"),
-                    "fontSize": lit("16D"),
-                    "fontFamily": text("Segoe UI Semibold"),
-                }}],
-            },
-        }),
-        textbox("v01Eyebrow", 24, 14, 600, 18, 100, "OLIST ANALYTICS  ·  EXECUTIVE OVERVIEW", "10px", PREVIOUS, "bold"),
-        slicer("v03SlicerYear", 1000, 116, 500, "Date", "Year", "2018L"),
-        slicer("v04SlicerMonth", 1126, 130, 501, "Date", "Month"),
+    visuals = header("pg01ExecutiveOverview", "Overview Headline") + [
+        slicer("v03SlicerYear", 1000, 116, 500, "Date", "Year", "2018L", sync="Year"),
+        slicer("v04SlicerMonth", 1126, 130, 501, "Date", "Month", sync="Month"),
     ]
     tiles = [
         ("Revenue", "Revenue", "Revenue YoY Label", "Revenue YoY Color", ACCENT),
@@ -256,7 +328,7 @@ def build():
         ("Average review score", "Average Review Score", "Average Review Score YoY Label", "Average Review Score YoY Color", ACCENT),
     ]
     for i, (label, main, change_label, change_color, spark_color) in enumerate(tiles):
-        visuals += kpi(i, 24 + i * 249, label, main, change_label, change_color, spark_color)
+        visuals += kpi(i, 24 + i * 249, label, main, change=(change_label, change_color), spark_color=spark_color)
 
     visuals.append(text_card("v30Insight", 24, 250, 1232, 36, 1500, 70, "Overview Insight", 10,
                              color("#1E293B"), flat=False, accent=True, pad=(4, 4, 14, 14)))
@@ -295,16 +367,15 @@ def build():
                        score, measure("Review Share"), "Review Score Color", sort_by(score, "Descending"),
                        extra={"categoryAxis": [{"properties": {"axisType": lit("'Categorical'")}}]}))
     late, rating = measure("Late Delivery Rate", "Late rate"), measure("Average Review Score", "Score")
-    wildcard = [{"dataViewWildcard": {"matchingOption": 1}}]
     visuals.append(container("v35TableTopStates", 854, 496, 402, 196, 2004, 84, {
         "visualType": "tableEx",
         "query": {"queryState": {"Values": {"projections": [column("Geography", "State"), revenue, late, rating]}},
                   "sortDefinition": sort_by(revenue, "Descending")},
         "objects": {"values": [
             {"properties": {"fontColor": measure_color("Late Rate Alert Color")},
-             "selector": {"data": wildcard, "metadata": f"{M}.Late Delivery Rate"}},
+             "selector": {"data": WILDCARD, "metadata": f"{M}.Late Delivery Rate"}},
             {"properties": {"fontColor": measure_color("Review Score Alert Color")},
-             "selector": {"data": wildcard, "metadata": f"{M}.Average Review Score"}},
+             "selector": {"data": WILDCARD, "metadata": f"{M}.Average Review Score"}},
         ]},
         "visualContainerObjects": chrome("Top states: where to look", "Red marks late rate above 10% or score below 4"),
         "drillFilterOtherVisuals": True,
@@ -312,14 +383,78 @@ def build():
     visuals.append(textbox("v36Footer", 24, 698, 1232, 16, 100,
                            "Source: Olist public dataset, Azure SQL gold layer  ·  Year-over-year comparisons stop in "
                            "August 2018, the last complete month of data", "9px", PREVIOUS))
-    page = {"$schema": PAGE_SCHEMA, "name": PAGE_NAME, "displayName": "Executive Overview",
-            "displayOption": "FitToPage", "height": 720, "width": 1280}
-    return page, visuals
+    return page_json("pg01ExecutiveOverview", "Executive Overview"), visuals
 
 
-def main(out):
-    out = Path(out)
-    page, visuals = build()
+def build_sales():
+    revenue = measure("Revenue")
+    visuals = header("pg02Sales", "Sales Headline") + [
+        slicer("v03SlicerYear", 682, 88, 500, "Date", "Year", "2018L", sync="Year"),
+        slicer("v04SlicerMonth", 778, 112, 501, "Date", "Month", sync="Month"),
+        slicer("v05SlicerCategory", 898, 210, 502, "Product", "Category", search=True),
+        slicer("v06SlicerRevenueBasis", 1116, 140, 503, "Revenue Basis", "Revenue Basis",
+               header="Revenue basis", drill=False),
+    ]
+    visuals += kpi(0, 24, "Revenue", "Revenue", change=("Revenue YoY Label", "Revenue YoY Color"), w=298)
+    visuals += kpi(1, 335, "Real revenue", "Real Revenue", caption="At December 2018 prices (IPCA)", w=298)
+    visuals += kpi(2, 646, "Inflation effect", "Inflation Effect", caption="Real minus nominal revenue", w=298)
+    visuals += kpi(3, 957, "Freight ratio", "Freight Ratio", caption="Freight as a share of revenue",
+                   spark_color=MUTED, w=298)
+    visuals.append(text_card("v30Insight", 24, 250, 1232, 36, 1500, 70, "Sales Insight", 10,
+                             color("#1E293B"), flat=False, accent=True, pad=(4, 4, 14, 14)))
+
+    year_month = column("Date", "Year Month")
+    visuals.append(container("v31LineRevenueOverTime", 24, 296, 800, 190, 2000, 80, {
+        "visualType": "lineChart",
+        "query": {"queryState": {
+            "Category": {"projections": [year_month]},
+            "Y": {"projections": [measure("Revenue", "Nominal"), measure("Real Revenue", "Real (Dec 2018)")],
+                  "fieldParameters": [{
+                      "parameterExpr": {"Column": {"Expression": {"SourceRef": {"Entity": "Revenue Basis"}},
+                                                   "Property": "Revenue Basis"}},
+                      "index": 0, "length": 2}]}},
+            "sortDefinition": sort_by(year_month, "Ascending")},
+        "objects": {
+            "lineStyles": [{"properties": {"strokeWidth": lit("3D")}}],
+            "categoryAxis": [{"properties": {"fontSize": lit("8D")}}],
+        },
+        "visualContainerObjects": chrome("Revenue over time", "Nominal against real revenue; pick one in Revenue basis"),
+        "drillFilterOtherVisuals": True,
+    }, [measure_filter("FilterCompleteMonths001", "Revenue Complete Months", 1, "0D")]))
+    visuals.append(bar("v32BarTopStates", "clusteredBarChart", 836, 296, 420, 190, 1,
+                       "Top states by revenue", "Five largest customer states",
+                       column("Geography", "State"), revenue, "State Highlight Color", sort_by(revenue, "Descending"),
+                       filters=[measure_filter("FilterTopStates00000002", "State Revenue Rank", 4, "5L")]))
+    paid = measure("Payment Amount")
+    visuals.append(bar("v33BarPaymentTypes", "clusteredBarChart", 24, 496, 402, 196, 2,
+                       "How customers pay", "Payment amount by payment type",
+                       column("Payments", "Payment Type"), paid, "Payment Type Highlight Color",
+                       sort_by(paid, "Descending")))
+    change = measure("Revenue YoY %", "Change")
+    visuals.append(container("v34TableTopCategories", 439, 496, 817, 196, 2003, 83, {
+        "visualType": "tableEx",
+        "query": {"queryState": {"Values": {"projections": [
+            column("Product", "Category"), revenue, measure("Revenue PY Comparable", "Same period last year"),
+            change, measure("Freight Ratio", "Freight ratio"), measure("Average Order Value", "Avg order value")]}},
+            "sortDefinition": sort_by(revenue, "Descending")},
+        "objects": {"values": [
+            {"properties": {"fontColor": measure_color("Revenue YoY Color")},
+             "selector": {"data": WILDCARD, "metadata": f"{M}.Revenue YoY %"}},
+        ]},
+        "visualContainerObjects": chrome("Top categories: growth and freight",
+                                         "Five largest categories; change compares the same months of the previous year"),
+        "drillFilterOtherVisuals": True,
+    }, [measure_filter("FilterTopCategories0002", "Category Revenue Rank", 4, "5L")]))
+    visuals.append(textbox("v36Footer", 24, 698, 1232, 16, 100,
+                           "Source: Olist public dataset, Azure SQL gold layer  ·  Real revenue restates each month at "
+                           "December 2018 prices with the IPCA index from Banco Central do Brasil", "9px", PREVIOUS))
+    return page_json("pg02Sales", "Sales"), visuals
+
+
+BUILDERS = {"pg01ExecutiveOverview": build_overview, "pg02Sales": build_sales}
+
+
+def write_page(out, page, visuals):
     names = [v["name"] for v in visuals]
     assert len(names) == len(set(names)), "duplicate visual names"
     out.mkdir(parents=True, exist_ok=True)
@@ -331,9 +466,19 @@ def main(out):
         folder = visuals_dir / v["name"]
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "visual.json").write_text(json.dumps(v, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"page.json + {len(visuals)} visuals written to {out}")
+    print(f"{page['name']}: page.json + {len(visuals)} visuals written")
     if stale:
-        print("stale visual folders to remove:", ", ".join(sorted(d.name for d in stale)))
+        print("  stale visual folders to remove:", ", ".join(sorted(d.name for d in stale)))
+
+
+def main(pages_dir):
+    pages_dir = Path(pages_dir)
+    order = [name for name, *_ in PAGES]
+    for name in order:
+        write_page(pages_dir / name, *BUILDERS[name]())
+    (pages_dir / "pages.json").write_text(json.dumps(
+        {"$schema": PAGES_SCHEMA, "pageOrder": order, "activePageName": order[0]}, indent=2), encoding="utf-8")
+    print("pages.json:", ", ".join(order))
 
 
 if __name__ == "__main__":
