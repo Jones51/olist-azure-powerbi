@@ -1,0 +1,190 @@
+{
+    "name": "pl_generate_ai_insights",
+    "properties": {
+        "description": "Asks a language model for one short insight per report page and stores it in gold.ai_insights (story R-08). Only aggregated indicators leave the database.",
+        "activities": [
+            {
+                "name": "Get_gemini_key",
+                "description": "Reads the API key from Key Vault with the factory managed identity. The output is hidden from the run history.",
+                "type": "WebActivity",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.00:01:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": true,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "method": "GET",
+                    "url": {
+                        "value": "@concat(pipeline().parameters.key_vault_secret_url, '?api-version=7.5')",
+                        "type": "Expression"
+                    },
+                    "authentication": {
+                        "type": "MSI",
+                        "resource": "https://vault.azure.net"
+                    }
+                }
+            },
+            {
+                "name": "Get_requests",
+                "type": "Lookup",
+                "dependsOn": [
+                    {
+                        "activity": "Get_gemini_key",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.00:05:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "sqlReaderStoredProcedureName": "[gold].[usp_get_ai_requests]",
+                        "queryTimeout": "00:05:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "ds_sql_stg_table",
+                        "type": "DatasetReference",
+                        "parameters": {
+                            "table": "bcb_sgs"
+                        }
+                    },
+                    "firstRowOnly": false
+                }
+            },
+            {
+                "name": "ForEach_page",
+                "type": "ForEach",
+                "dependsOn": [
+                    {
+                        "activity": "Get_requests",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "items": {
+                        "value": "@activity('Get_requests').output.value",
+                        "type": "Expression"
+                    },
+                    "isSequential": true,
+                    "activities": [
+                        {
+                            "name": "Call_model",
+                            "type": "WebActivity",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.00:02:00",
+                                "retry": 1,
+                                "retryIntervalInSeconds": 60,
+                                "secureOutput": false,
+                                "secureInput": true
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "method": "POST",
+                                "url": {
+                                    "value": "@concat('https://generativelanguage.googleapis.com/v1beta/models/', pipeline().parameters.model_name, ':generateContent')",
+                                    "type": "Expression"
+                                },
+                                "headers": {
+                                    "Content-Type": "application/json",
+                                    "x-goog-api-key": {
+                                        "value": "@activity('Get_gemini_key').output.value",
+                                        "type": "Expression"
+                                    }
+                                },
+                                "body": {
+                                    "value": "@json(item().request_body)",
+                                    "type": "Expression"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Save_insight",
+                            "type": "SqlServerStoredProcedure",
+                            "dependsOn": [
+                                {
+                                    "activity": "Call_model",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "timeout": "0.00:02:00",
+                                "retry": 0,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "storedProcedureName": "[gold].[usp_save_ai_insight]",
+                                "storedProcedureParameters": {
+                                    "page_name": {
+                                        "value": {
+                                            "value": "@item().page_name",
+                                            "type": "Expression"
+                                        },
+                                        "type": "String"
+                                    },
+                                    "insight_text": {
+                                        "value": {
+                                            "value": "@activity('Call_model').output.candidates[0].content.parts[0].text",
+                                            "type": "Expression"
+                                        },
+                                        "type": "String"
+                                    },
+                                    "model_name": {
+                                        "value": {
+                                            "value": "@pipeline().parameters.model_name",
+                                            "type": "Expression"
+                                        },
+                                        "type": "String"
+                                    },
+                                    "period_label": {
+                                        "value": {
+                                            "value": "@item().period_label",
+                                            "type": "Expression"
+                                        },
+                                        "type": "String"
+                                    }
+                                }
+                            },
+                            "linkedServiceName": {
+                                "referenceName": "ls_sqldb_olist",
+                                "type": "LinkedServiceReference"
+                            }
+                        }
+                    ]
+                }
+            }
+        ],
+        "parameters": {
+            "model_name": {
+                "type": "string",
+                "defaultValue": "gemini-3.8-flash"
+            },
+            "key_vault_secret_url": {
+                "type": "string",
+                "defaultValue": "https://kv-olist-dev-001.vault.azure.net/secrets/gemini-api-key"
+            }
+        },
+        "annotations": []
+    }
+}

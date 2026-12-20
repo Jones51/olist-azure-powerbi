@@ -332,11 +332,11 @@ def build_overview():
     for i, (label, main, change_label, change_color, spark_color) in enumerate(tiles):
         visuals += kpi(i, 24 + i * 249, label, main, change=(change_label, change_color), spark_color=spark_color)
 
-    visuals.append(text_card("v30Insight", 24, 250, 1232, 36, 1500, 70, "Overview Insight", 10,
+    visuals.append(text_card("v30Insight", 24, 248, 1232, 34, 1500, 70, "Overview Insight", 10,
                              color("#1E293B"), flat=False, accent=True, pad=(4, 4, 14, 14)))
 
     revenue_py = measure("Revenue PY", "Previous year")
-    visuals.append(container("v31LineRevenueByMonth", 24, 296, 800, 190, 2000, 80, {
+    visuals.append(container("v31LineRevenueByMonth", 24, 290, 800, 196, 2000, 80, {
         "visualType": "lineChart",
         "query": {"queryState": {"Category": {"projections": [month]},
                                  "Y": {"projections": [measure("Revenue Complete Months", "Selected year"), revenue_py]}},
@@ -356,7 +356,7 @@ def build_overview():
         "visualContainerObjects": chrome("Revenue by month", "Selected year against the previous year, in R$"),
         "drillFilterOtherVisuals": True,
     }))
-    visuals.append(bar("v32BarRevenueByRegion", "clusteredBarChart", 836, 296, 420, 190, 1,
+    visuals.append(bar("v32BarRevenueByRegion", "clusteredBarChart", 836, 290, 420, 196, 1,
                        "Revenue by region", "Customer region, highest first",
                        column("Geography", "Region"), revenue, "Region Highlight Color", sort_by(revenue, "Descending")))
     visuals.append(bar("v33BarTopCategories", "clusteredBarChart", 24, 496, 402, 196, 2,
@@ -402,11 +402,11 @@ def build_sales():
     visuals += kpi(2, 646, "Inflation effect", "Inflation Effect", caption="Real minus nominal revenue", w=298)
     visuals += kpi(3, 957, "Freight ratio", "Freight Ratio", caption="Freight as a share of revenue",
                    spark_color=MUTED, w=298)
-    visuals.append(text_card("v30Insight", 24, 250, 1232, 36, 1500, 70, "Sales Insight", 10,
+    visuals.append(text_card("v30Insight", 24, 248, 1232, 34, 1500, 70, "Sales Insight", 10,
                              color("#1E293B"), flat=False, accent=True, pad=(4, 4, 14, 14)))
 
     year_month = column("Date", "Year Month")
-    visuals.append(container("v31LineRevenueOverTime", 24, 296, 800, 190, 2000, 80, {
+    visuals.append(container("v31LineRevenueOverTime", 24, 290, 800, 196, 2000, 80, {
         "visualType": "lineChart",
         "query": {"queryState": {
             "Category": {"projections": [year_month]},
@@ -423,7 +423,7 @@ def build_sales():
         "visualContainerObjects": chrome("Revenue over time", "Nominal against real revenue; pick one in Revenue basis"),
         "drillFilterOtherVisuals": True,
     }, [measure_filter("FilterCompleteMonths001", "Revenue Complete Months", 1, "0D")]))
-    visuals.append(bar("v32BarTopStates", "clusteredBarChart", 836, 296, 420, 190, 1,
+    visuals.append(bar("v32BarTopStates", "clusteredBarChart", 836, 290, 420, 196, 1,
                        "Top states by revenue", "Five largest customer states",
                        column("Geography", "State"), revenue, "State Highlight Color", sort_by(revenue, "Descending"),
                        filters=[measure_filter("FilterTopStates00000002", "State Revenue Rank", 4, "5L")]))

@@ -141,3 +141,11 @@ Padronização dos nomes dos projetos e estrutura em inglês, uma vez que a idei
 - **Ajuste humano:** execução do script no banco, conferência do 920, atualização do modelo e revisão dos prints
 - **Erro da IA?** sim, dois, corrigidos antes da entrega ou no primeiro print. A medida da nota "no prazo" usava `Is Late = FALSE`, que em DAX também aceita valores em branco e incluía pedidos não entregues (4,24 em vez de 4,30). E o gráfico de nota por faixa saiu 6 px mais baixo que o necessário, escondendo a quinta barra
 - **Tempo estimado poupado:** _preencher_
+
+### 2026-12-19 · R-08 · Camada de IA generativa no relatório
+- **Ferramenta:** Claude (projeto no claude.ai) para o desenho, o SQL, o JSON do pipeline e as medidas; Gemini (`gemini-3.8-flash`, chave gratuita do Google AI Studio) como modelo que escreve os textos a cada carga
+- **Prompt (resumo):** ter no relatório um campo com análise gerada por IA, respondendo se a meta está sendo batida, refeito a cada carga e sem custo
+- **Resultado:** `gold.ai_insights` e dois procedimentos (`sql/gold/320_gold_ai_insights.sql`), pipeline `pl_generate_ai_insights` com a chave lida do Key Vault pela identidade gerenciada, tabela `AI Insights` no modelo e faixa de insight que mostra o texto da IA na visão padrão e volta ao texto por regra quando há filtro. Guia em `docs/setup-relatorio-r08.md`
+- **Ajuste humano:** criação do cofre, das permissões e do segredo, montagem e depuração do pipeline, conferência dos textos contra o relatório
+- **Erro da IA?** sim, três. O guia trazia os nomes das funções do Key Vault em uma tradução que o portal não usa, o que atrasou a atribuição das permissões. O limite de saída de 1.000 tokens cortou um dos textos no meio da frase (o limite também conta o raciocínio do modelo); subiu para 4.000 e a gravação passou a recusar frase incompleta. E a atividade que lê o banco não tinha nova tentativa para o banco pausado
+- **Tempo estimado poupado:** _preencher_

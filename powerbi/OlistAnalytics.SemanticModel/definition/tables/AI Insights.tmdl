@@ -1,0 +1,49 @@
+/// One short text per report page, written by a language model at each data load (gold.ai_insights). The report shows it in the insight strip of each page.
+table 'AI Insights'
+	lineageTag: 299674c4-bfb9-4b81-bee0-8d796c4be17d
+
+	/// Report page the text belongs to: overview, sales or delivery.
+	column 'Page Name'
+		dataType: string
+		lineageTag: 9160bd5a-d561-40ee-8770-30526320052b
+		summarizeBy: none
+		sourceColumn: page_name
+
+	/// Text written by the language model from aggregated indicators of the page.
+	column 'Insight Text'
+		dataType: string
+		lineageTag: b9697c28-be0b-49a3-b6ac-4bebbf7dfeb8
+		summarizeBy: none
+		sourceColumn: insight_text
+
+	/// Language model that wrote the text.
+	column 'Model Name'
+		dataType: string
+		lineageTag: a67ffb27-8cc6-4aea-9d66-7b50ec2d4158
+		summarizeBy: none
+		sourceColumn: model_name
+
+	/// Period the text talks about.
+	column 'Period Label'
+		dataType: string
+		lineageTag: ae912b94-3f06-4773-bef9-7d71d9390be4
+		summarizeBy: none
+		sourceColumn: period_label
+
+	/// Date and time (UTC) when the text was generated.
+	column 'Generated At'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8c1aa0dd-cf3b-4da0-85bc-e0979757b831
+		summarizeBy: none
+		sourceColumn: generated_at
+
+	partition 'AI Insights' = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("sql-olist-dev-01.database.windows.net", "sqldb-olist"),
+				    gold_ai_insights = Fonte{[Schema="gold",Item="ai_insights"]}[Data]
+				in
+				    gold_ai_insights
+

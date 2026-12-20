@@ -3,10 +3,10 @@
   "name": "v31LineRevenueByMonth",
   "position": {
     "x": 24,
-    "y": 296,
+    "y": 290,
     "z": 2000,
     "width": 800,
-    "height": 190,
+    "height": 196,
     "tabOrder": 80
   },
   "visual": {

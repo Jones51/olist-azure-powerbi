@@ -399,25 +399,16 @@ table 'Key Measures'
 		displayFolder: Narrative
 		lineageTag: 49beb2fa-9fd0-4fb8-8e77-f0ade057548a
 
-	/// Rule-based summary for the Executive Overview page: revenue against the target, late deliveries and review score. Placeholder until the AI-generated text of story R-08 replaces it.
+	/// Insight strip of the Executive Overview page. Shows the text written by the language model (AI Insights table) when the page is on its default view: latest year, all months. With any other selection, or when there is no AI text, it falls back to the rule-based text.
 	measure 'Overview Insight' =
-			VAR t = [Revenue vs Target %]
-			VAR l = [Late Delivery Rate YoY]
-			VAR s = [Average Review Score YoY]
+			VAR AiText = CALCULATE ( MAX ( 'AI Insights'[Insight Text] ), 'AI Insights'[Page Name] = "overview" )
+			VAR IsDefaultView =
+			    SELECTEDVALUE ( 'Date'[Year] ) = YEAR ( [Data Cutoff Date] )
+			        && NOT ISFILTERED ( 'Date'[Month] )
 			RETURN
-			    IF (
-			        ISBLANK ( t ),
-			        "No comparable period in the previous year for this selection.",
-			        "Revenue is " & FORMAT ( ABS ( t ), "0%" ) & IF ( t >= 0, " above", " below" )
-			            & " the target (last year + 10%). Late deliveries are at "
-			            & FORMAT ( [Late Delivery Rate], "0.0%" )
-			            & IF ( ISBLANK ( l ), "", " (" & IF ( l >= 0, "up ", "down " ) & FORMAT ( ABS ( l ) * 100, "0.0" ) & " pp)" )
-			            & " and the average review score is " & FORMAT ( [Average Review Score], "0.00" )
-			            & IF ( ISBLANK ( s ), "", " (" & IF ( s >= 0, "up ", "down " ) & FORMAT ( ABS ( s ), "0.00" ) & ")" )
-			            & "."
-			    )
+			    IF ( IsDefaultView && NOT ISBLANK ( AiText ), "AI insight · " & AiText, [Overview Insight Rule] )
 		displayFolder: Narrative
-		lineageTag: ea43d0fe-98e4-4b77-883e-6e6c44c58dbe
+		lineageTag: f587282f-2ba8-4daf-9302-5641212883b9
 
 	/// Rank of the product category by revenue within the current selection. Used to show only the top categories in charts.
 	measure 'Category Revenue Rank' = IF ( NOT ISBLANK ( [Revenue] ), RANKX ( ALLSELECTED ( Product[Category] ), [Revenue],, DESC ) )
@@ -458,25 +449,17 @@ table 'Key Measures'
 		displayFolder: Narrative
 		lineageTag: cc8aa080-ec12-49a7-8041-fb7ac0e2bdd4
 
-	/// Rule-based summary for the Sales page: leading category and state with their share of revenue, and the freight ratio. Placeholder until the AI-generated text of story R-08 replaces it.
+	/// Insight strip of the Sales page. Shows the text written by the language model (AI Insights table) when the page is on its default view: latest year, all months, all categories. With any other selection, or when there is no AI text, it falls back to the rule-based text.
 	measure 'Sales Insight' =
-			VAR Total = [Revenue]
-			VAR Categories = ADDCOLUMNS ( VALUES ( Product[Category] ), "@Revenue", [Revenue] )
-			VAR TopCategory = TOPN ( 1, Categories, [@Revenue], DESC )
-			VAR States = ADDCOLUMNS ( VALUES ( Geography[State] ), "@Revenue", [Revenue] )
-			VAR TopState = TOPN ( 1, States, [@Revenue], DESC )
+			VAR AiText = CALCULATE ( MAX ( 'AI Insights'[Insight Text] ), 'AI Insights'[Page Name] = "sales" )
+			VAR IsDefaultView =
+			    SELECTEDVALUE ( 'Date'[Year] ) = YEAR ( [Data Cutoff Date] )
+			        && NOT ISFILTERED ( 'Date'[Month] )
+			        && NOT ISFILTERED ( Product[Category] )
 			RETURN
-			    IF (
-			        ISBLANK ( Total ),
-			        "No sales in the selected period.",
-			        "Top category: " & MAXX ( TopCategory, Product[Category] )
-			            & " (" & FORMAT ( DIVIDE ( MAXX ( TopCategory, [@Revenue] ), Total ), "0.0%" ) & " of revenue). Top state: "
-			            & MAXX ( TopState, Geography[State] )
-			            & " (" & FORMAT ( DIVIDE ( MAXX ( TopState, [@Revenue] ), Total ), "0.0%" ) & "). Freight adds "
-			            & FORMAT ( [Freight Ratio], "0.0%" ) & " on top of product revenue."
-			    )
+			    IF ( IsDefaultView && NOT ISBLANK ( AiText ), "AI insight · " & AiText, [Sales Insight Rule] )
 		displayFolder: Narrative
-		lineageTag: 1cd44207-b187-4b2d-8456-68ac1eaefc82
+		lineageTag: a5e0fada-7107-4157-8cfc-7800fa07f063
 
 	/// Bar color by payment type: accent blue for the type with the highest payment amount, gray for the others.
 	measure 'Payment Type Highlight Color' = IF ( RANKX ( ALLSELECTED ( Payments[Payment Type] ), [Payment Amount],, DESC ) = 1, "#257DE0", "#CBD5E1" )
@@ -552,8 +535,73 @@ table 'Key Measures'
 		displayFolder: Narrative
 		lineageTag: 31ec7ed5-21e0-4554-9f59-67617ac6047d
 
-	/// Rule-based summary for the Delivery & Satisfaction page: late delivery rate, average delivery time and the state with the highest late rate (at least 100 delivered orders). Placeholder until the AI-generated text of story R-08 replaces it.
+	/// Insight strip of the Delivery & Satisfaction page. Shows the text written by the language model (AI Insights table) when the page is on its default view: latest year, all months, all regions. With any other selection, or when there is no AI text, it falls back to the rule-based text.
 	measure 'Delivery Insight' =
+			VAR AiText = CALCULATE ( MAX ( 'AI Insights'[Insight Text] ), 'AI Insights'[Page Name] = "delivery" )
+			VAR IsDefaultView =
+			    SELECTEDVALUE ( 'Date'[Year] ) = YEAR ( [Data Cutoff Date] )
+			        && NOT ISFILTERED ( 'Date'[Month] )
+			        && NOT ISFILTERED ( Geography[Region] )
+			RETURN
+			    IF ( IsDefaultView && NOT ISBLANK ( AiText ), "AI insight · " & AiText, [Delivery Insight Rule] )
+		displayFolder: Narrative
+		lineageTag: f28851e4-5b18-4853-aa06-6c7049250f4d
+
+	/// Returns 1 for the five states with the highest late delivery rate (at least 100 delivered orders). Used as a visual filter.
+	measure 'State Late Rate Top 5' =
+			VAR r = [State Late Rate Rank]
+			RETURN IF ( NOT ISBLANK ( r ) && r <= 5, 1 )
+		formatString: 0
+		displayFolder: Report Formatting
+		lineageTag: e8d275f1-17e2-4723-894f-5b00d5714671
+
+	/// Bar color by region: red for the region with the longest average delivery time, gray for the others.
+	measure 'Region Delivery Days Color' = IF ( RANKX ( ALLSELECTED ( Geography[Region] ), [Average Delivery Days],, DESC ) = 1, "#DC3C3D", "#CBD5E1" )
+		displayFolder: Report Formatting
+		lineageTag: fe0cf67b-1f37-4586-9137-3fd27be5b4fd
+
+	/// Rule-based summary for the Executive Overview page: revenue against the target, late deliveries and review score. Used when the AI text does not apply to the current selection.
+	measure 'Overview Insight Rule' =
+			VAR t = [Revenue vs Target %]
+			VAR l = [Late Delivery Rate YoY]
+			VAR s = [Average Review Score YoY]
+			RETURN
+			    IF (
+			        ISBLANK ( t ),
+			        "No comparable period in the previous year for this selection.",
+			        "Revenue is " & FORMAT ( ABS ( t ), "0%" ) & IF ( t >= 0, " above", " below" )
+			            & " the target (last year + 10%). Late deliveries are at "
+			            & FORMAT ( [Late Delivery Rate], "0.0%" )
+			            & IF ( ISBLANK ( l ), "", " (" & IF ( l >= 0, "up ", "down " ) & FORMAT ( ABS ( l ) * 100, "0.0" ) & " pp)" )
+			            & " and the average review score is " & FORMAT ( [Average Review Score], "0.00" )
+			            & IF ( ISBLANK ( s ), "", " (" & IF ( s >= 0, "up ", "down " ) & FORMAT ( ABS ( s ), "0.00" ) & ")" )
+			            & "."
+			    )
+		displayFolder: Narrative
+		lineageTag: ea43d0fe-98e4-4b77-883e-6e6c44c58dbe
+
+	/// Rule-based summary for the Sales page: leading category and state with their share of revenue, and the freight ratio. Used when the AI text does not apply to the current selection.
+	measure 'Sales Insight Rule' =
+			VAR Total = [Revenue]
+			VAR Categories = ADDCOLUMNS ( VALUES ( Product[Category] ), "@Revenue", [Revenue] )
+			VAR TopCategory = TOPN ( 1, Categories, [@Revenue], DESC )
+			VAR States = ADDCOLUMNS ( VALUES ( Geography[State] ), "@Revenue", [Revenue] )
+			VAR TopState = TOPN ( 1, States, [@Revenue], DESC )
+			RETURN
+			    IF (
+			        ISBLANK ( Total ),
+			        "No sales in the selected period.",
+			        "Top category: " & MAXX ( TopCategory, Product[Category] )
+			            & " (" & FORMAT ( DIVIDE ( MAXX ( TopCategory, [@Revenue] ), Total ), "0.0%" ) & " of revenue). Top state: "
+			            & MAXX ( TopState, Geography[State] )
+			            & " (" & FORMAT ( DIVIDE ( MAXX ( TopState, [@Revenue] ), Total ), "0.0%" ) & "). Freight adds "
+			            & FORMAT ( [Freight Ratio], "0.0%" ) & " on top of product revenue."
+			    )
+		displayFolder: Narrative
+		lineageTag: 1cd44207-b187-4b2d-8456-68ac1eaefc82
+
+	/// Rule-based summary for the Delivery & Satisfaction page: late delivery rate, average delivery time and the state with the highest late rate (at least 100 delivered orders). Used when the AI text does not apply to the current selection.
+	measure 'Delivery Insight Rule' =
 			VAR States =
 			    FILTER (
 			        ADDCOLUMNS ( VALUES ( Geography[State] ), "@Rate", [Late Delivery Rate], "@Delivered", [Delivered Orders] ),
@@ -574,19 +622,6 @@ table 'Key Measures'
 			    )
 		displayFolder: Narrative
 		lineageTag: af18e521-94c5-4e60-98d2-14345a7b4eb5
-
-	/// Returns 1 for the five states with the highest late delivery rate (at least 100 delivered orders). Used as a visual filter.
-	measure 'State Late Rate Top 5' =
-			VAR r = [State Late Rate Rank]
-			RETURN IF ( NOT ISBLANK ( r ) && r <= 5, 1 )
-		formatString: 0
-		displayFolder: Report Formatting
-		lineageTag: e8d275f1-17e2-4723-894f-5b00d5714671
-
-	/// Bar color by region: red for the region with the longest average delivery time, gray for the others.
-	measure 'Region Delivery Days Color' = IF ( RANKX ( ALLSELECTED ( Geography[Region] ), [Average Delivery Days],, DESC ) = 1, "#DC3C3D", "#CBD5E1" )
-		displayFolder: Report Formatting
-		lineageTag: fe0cf67b-1f37-4586-9137-3fd27be5b4fd
 
 	column Placeholder
 		isHidden
