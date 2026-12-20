@@ -65,13 +65,6 @@ Orders delivered on time average a review score of 4.30; late orders average 2.2
 
 The "AI insight" strip on each page is written by a language model (Gemini, free-tier key) at the end of every load. The database computes the aggregated indicators, Data Factory sends only those figures to the model, with the key read from Key Vault through the managed identity, and stores the answer in `gold.ai_insights`. When the reader applies a filter, the strip switches to a rule-based DAX text that follows the selection. Details in [`docs/setup-relatorio-r08.md`](docs/setup-relatorio-r08.md).
 
-## Known limitations
-
-- The report is a Power BI Desktop project (`powerbi/OlistAnalytics.pbip`); it is not published to the Power BI Service.
-- The semantic model has no row-level security roles; the access design is recorded in [ADR-0005](docs/adr/0005-controle-de-acesso.md).
-- The pipeline has no schedule trigger; `pl_orchestrate_load` is started manually.
-- The Olist dataset ends in August 2018, so year-over-year comparisons cover January to August only.
-
 ## Repository layout
 
 ```
