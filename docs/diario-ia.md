@@ -149,3 +149,11 @@ Padronização dos nomes dos projetos e estrutura em inglês, uma vez que a idei
 - **Ajuste humano:** criação do cofre, das permissões e do segredo, montagem e depuração do pipeline, conferência dos textos contra o relatório
 - **Erro da IA?** sim, três. O guia trazia os nomes das funções do Key Vault em uma tradução que o portal não usa, o que atrasou a atribuição das permissões. O limite de saída de 1.000 tokens cortou um dos textos no meio da frase (o limite também conta o raciocínio do modelo); subiu para 4.000 e a gravação passou a recusar frase incompleta. E a atividade que lê o banco não tinha nova tentativa para o banco pausado
 - **Tempo estimado poupado:** _preencher_
+
+### 2026-12-20 · C-05 (parcial) · README com o estado atual e as páginas do relatório
+- **Ferramenta:** Claude (projeto no claude.ai)
+- **Prompt (resumo):** revisar o backlog contra o que foi feito e atualizar o README com o estado do projeto e os prints das três páginas
+- **Resultado:** README reescrito com a seção do relatório (três capturas e os principais números), a camada de IA, os diagramas do pipeline e do modelo, o andamento por épico e o roteiro de reprodução; seção "Andamento" no backlog (30 de 72 histórias concluídas)
+- **Ajuste humano:** capturas das páginas feitas à mão no Desktop
+- **Erro da IA?** nenhum identificado até a revisão
+- **Tempo estimado poupado:** _preencher_
