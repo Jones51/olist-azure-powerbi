@@ -7,7 +7,7 @@
     "z": 2000,
     "width": 800,
     "height": 196,
-    "tabOrder": 80
+    "tabOrder": 210
   },
   "visual": {
     "visualType": "lineChart",
@@ -198,6 +198,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Nominal against real revenue; pick one in Revenue basis'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Line chart: Revenue over time. Nominal against real revenue; pick one in Revenue basis'"
                 }
               }
             }

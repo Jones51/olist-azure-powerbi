@@ -7,7 +7,7 @@
     "z": 1202,
     "width": 274,
     "height": 54,
-    "tabOrder": 62
+    "tabOrder": 160
   },
   "visual": {
     "visualType": "lineChart",
@@ -244,6 +244,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Inflation effect, trend by month in the selected year'"
                 }
               }
             }

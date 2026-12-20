@@ -7,7 +7,7 @@
     "z": 2003,
     "width": 402,
     "height": 196,
-    "tabOrder": 83
+    "tabOrder": 250
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -184,6 +184,32 @@
               "expr": {
                 "Literal": {
                   "Value": "'Share of reviews by score, 5 stars to 1 star'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'pg90TooltipDetail'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bar chart: Review scores. Share of reviews by score, 5 stars to 1 star'"
                 }
               }
             }

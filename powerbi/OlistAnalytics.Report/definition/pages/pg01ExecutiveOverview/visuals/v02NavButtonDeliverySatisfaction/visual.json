@@ -7,7 +7,7 @@
     "z": 680,
     "width": 168,
     "height": 24,
-    "tabOrder": 2
+    "tabOrder": 20
   },
   "visual": {
     "visualType": "actionButton",
@@ -181,6 +181,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Go to Delivery & Satisfaction'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Go to Delivery & Satisfaction page'"
                 }
               }
             }

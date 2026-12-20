@@ -7,7 +7,7 @@
     "z": 2000,
     "width": 800,
     "height": 196,
-    "tabOrder": 80
+    "tabOrder": 220
   },
   "visual": {
     "visualType": "lineChart",
@@ -244,6 +244,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Selected year against the previous year, in R$'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Line chart: Revenue by month. Selected year against the previous year, in R$'"
                 }
               }
             }

@@ -7,7 +7,7 @@
     "z": 2001,
     "width": 420,
     "height": 196,
-    "tabOrder": 81
+    "tabOrder": 210
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -171,6 +171,32 @@
               "expr": {
                 "Literal": {
                   "Value": "'Average score, from 1 to 5, of the orders in each band'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'pg90TooltipDetail'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bar chart: Review score by delivery delay. Average score, from 1 to 5, of the orders in each band'"
                 }
               }
             }

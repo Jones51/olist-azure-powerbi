@@ -3,7 +3,8 @@
   "pageOrder": [
     "pg01ExecutiveOverview",
     "pg02Sales",
-    "pg03DeliverySatisfaction"
+    "pg03DeliverySatisfaction",
+    "pg90TooltipDetail"
   ],
   "activePageName": "pg01ExecutiveOverview"
 }

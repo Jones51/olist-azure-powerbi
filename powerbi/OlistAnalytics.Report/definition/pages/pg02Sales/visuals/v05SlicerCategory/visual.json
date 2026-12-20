@@ -7,7 +7,7 @@
     "z": 502,
     "width": 210,
     "height": 60,
-    "tabOrder": 1
+    "tabOrder": 50
   },
   "visual": {
     "visualType": "slicer",
@@ -123,6 +123,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Filter the page by category'"
                 }
               }
             }

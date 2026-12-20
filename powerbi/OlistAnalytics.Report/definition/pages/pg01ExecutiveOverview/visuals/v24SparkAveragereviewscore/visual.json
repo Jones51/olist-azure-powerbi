@@ -7,7 +7,7 @@
     "z": 1204,
     "width": 212,
     "height": 54,
-    "tabOrder": 64
+    "tabOrder": 200
   },
   "visual": {
     "visualType": "lineChart",
@@ -244,6 +244,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Average review score, trend by month in the selected year'"
                 }
               }
             }

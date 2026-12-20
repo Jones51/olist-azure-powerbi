@@ -7,7 +7,7 @@
     "z": 501,
     "width": 124,
     "height": 60,
-    "tabOrder": 1
+    "tabOrder": 40
   },
   "visual": {
     "visualType": "slicer",
@@ -110,6 +110,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Filter the page by month'"
                 }
               }
             }

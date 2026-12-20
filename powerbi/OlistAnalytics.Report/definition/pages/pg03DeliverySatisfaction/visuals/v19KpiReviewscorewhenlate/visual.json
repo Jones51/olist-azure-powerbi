@@ -7,7 +7,7 @@
     "z": 1003,
     "width": 298,
     "height": 146,
-    "tabOrder": 13
+    "tabOrder": 160
   },
   "visual": {
     "visualType": "cardVisual",
@@ -152,6 +152,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Review score when late, value for the selected period'"
                 }
               }
             }

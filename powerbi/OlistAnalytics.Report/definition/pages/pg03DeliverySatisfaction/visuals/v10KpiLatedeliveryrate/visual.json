@@ -7,7 +7,7 @@
     "z": 1000,
     "width": 298,
     "height": 146,
-    "tabOrder": 10
+    "tabOrder": 70
   },
   "visual": {
     "visualType": "cardVisual",
@@ -152,6 +152,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Late delivery rate, value for the selected period'"
                 }
               }
             }

@@ -7,7 +7,7 @@
     "z": 2002,
     "width": 402,
     "height": 196,
-    "tabOrder": 82
+    "tabOrder": 240
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -171,6 +171,32 @@
               "expr": {
                 "Literal": {
                   "Value": "'Five largest product categories'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'pg90TooltipDetail'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bar chart: Top categories by revenue. Five largest product categories'"
                 }
               }
             }

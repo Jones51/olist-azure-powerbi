@@ -7,7 +7,7 @@
     "z": 1102,
     "width": 290,
     "height": 24,
-    "tabOrder": 42
+    "tabOrder": 140
   },
   "visual": {
     "visualType": "cardVisual",
@@ -180,6 +180,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Average review score, change against the same period of the previous year'"
                 }
               }
             }

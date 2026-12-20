@@ -7,7 +7,7 @@
     "z": 600,
     "width": 88,
     "height": 24,
-    "tabOrder": 0
+    "tabOrder": 280
   },
   "visual": {
     "visualType": "shape",
@@ -40,7 +40,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#257DE0'"
+                      "Value": "'#1B6AC9'"
                     }
                   }
                 }

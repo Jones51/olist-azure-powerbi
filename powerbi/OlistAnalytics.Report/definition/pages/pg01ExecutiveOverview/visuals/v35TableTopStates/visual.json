@@ -7,7 +7,7 @@
     "z": 2004,
     "width": 402,
     "height": 196,
-    "tabOrder": 84
+    "tabOrder": 260
   },
   "visual": {
     "visualType": "tableEx",
@@ -228,6 +228,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Red marks late rate above 10% or score below 4'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table: Top states: where to look. Red marks late rate above 10% or score below 4'"
                 }
               }
             }

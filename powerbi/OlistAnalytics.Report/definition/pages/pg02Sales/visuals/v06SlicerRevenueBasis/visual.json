@@ -7,7 +7,7 @@
     "z": 503,
     "width": 140,
     "height": 60,
-    "tabOrder": 1
+    "tabOrder": 60
   },
   "visual": {
     "visualType": "slicer",
@@ -110,6 +110,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Filter the page by revenue basis'"
                 }
               }
             }

@@ -7,7 +7,7 @@
     "z": 1201,
     "width": 274,
     "height": 54,
-    "tabOrder": 61
+    "tabOrder": 130
   },
   "visual": {
     "visualType": "lineChart",
@@ -244,6 +244,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Real revenue, trend by month in the selected year'"
                 }
               }
             }

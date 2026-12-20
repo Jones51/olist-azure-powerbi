@@ -157,3 +157,11 @@ Padronização dos nomes dos projetos e estrutura em inglês, uma vez que a idei
 - **Ajuste humano:** capturas das páginas feitas à mão no Desktop
 - **Erro da IA?** nenhum identificado até a revisão
 - **Tempo estimado poupado:** _preencher_
+
+### 2026-12-20 · R-06 · Acessibilidade, ordem de tabulação e dica de ferramenta
+- **Ferramenta:** Claude (projeto no claude.ai), arquivos PBIR gerados por `scripts/build_report.py`
+- **Prompt (resumo):** fechar a história de navegação, dica de ferramenta personalizada e acessibilidade nas três páginas
+- **Resultado:** texto alternativo em todo visual com dado ou ação, ordem de tabulação na ordem de leitura, página oculta `Tooltip: detail` ligada aos gráficos de barras e contraste medido pela fórmula do WCAG, com duas cores de texto corrigidas. Checklist em `docs/setup-relatorio-r06.md`
+- **Ajuste humano:** conferência da dica de ferramenta no Desktop
+- **Erro da IA?** sim, um, corrigido antes da entrega: o gerador usava uma sintaxe de texto formatado que a versão do Python da máquina não aceita. Fica pendente o vermelho dos textos de alerta, com contraste 4,4 para um mínimo de 4,5
+- **Tempo estimado poupado:** _preencher_

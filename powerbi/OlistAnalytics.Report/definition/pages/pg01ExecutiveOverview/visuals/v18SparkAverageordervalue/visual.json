@@ -7,7 +7,7 @@
     "z": 1202,
     "width": 212,
     "height": 54,
-    "tabOrder": 62
+    "tabOrder": 140
   },
   "visual": {
     "visualType": "lineChart",
@@ -244,6 +244,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Average order value, trend by month in the selected year'"
                 }
               }
             }

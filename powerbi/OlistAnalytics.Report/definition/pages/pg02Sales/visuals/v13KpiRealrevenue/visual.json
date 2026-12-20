@@ -7,7 +7,7 @@
     "z": 1001,
     "width": 298,
     "height": 146,
-    "tabOrder": 11
+    "tabOrder": 110
   },
   "visual": {
     "visualType": "cardVisual",
@@ -152,6 +152,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Real revenue, value for the selected period'"
                 }
               }
             }

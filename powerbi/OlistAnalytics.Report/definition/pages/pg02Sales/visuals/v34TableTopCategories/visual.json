@@ -7,7 +7,7 @@
     "z": 2003,
     "width": 817,
     "height": 196,
-    "tabOrder": 83
+    "tabOrder": 240
   },
   "visual": {
     "visualType": "tableEx",
@@ -228,6 +228,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Five largest categories; change compares the same months of the previous year'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table: Top categories: growth and freight. Five largest categories; change compares the same months of the previous year'"
                 }
               }
             }

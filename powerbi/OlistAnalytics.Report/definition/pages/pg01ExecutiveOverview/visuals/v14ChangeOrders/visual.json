@@ -7,7 +7,7 @@
     "z": 1101,
     "width": 228,
     "height": 24,
-    "tabOrder": 41
+    "tabOrder": 100
   },
   "visual": {
     "visualType": "cardVisual",
@@ -180,6 +180,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Orders, change against the same period of the previous year'"
                 }
               }
             }

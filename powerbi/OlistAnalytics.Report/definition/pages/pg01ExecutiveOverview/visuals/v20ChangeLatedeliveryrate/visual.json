@@ -7,7 +7,7 @@
     "z": 1103,
     "width": 228,
     "height": 24,
-    "tabOrder": 43
+    "tabOrder": 160
   },
   "visual": {
     "visualType": "cardVisual",
@@ -180,6 +180,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Late delivery rate, change against the same period of the previous year'"
                 }
               }
             }

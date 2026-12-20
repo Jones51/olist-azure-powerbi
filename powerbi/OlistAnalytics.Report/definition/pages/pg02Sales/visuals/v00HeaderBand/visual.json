@@ -7,7 +7,7 @@
     "z": 0,
     "width": 1280,
     "height": 84,
-    "tabOrder": 0
+    "tabOrder": 70
   },
   "visual": {
     "visualType": "shape",
@@ -205,6 +205,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Page headline with the main finding for the current filters'"
                 }
               }
             }

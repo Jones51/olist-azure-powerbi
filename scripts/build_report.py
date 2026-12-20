@@ -1,4 +1,4 @@
-"""Generate the PBIR files of the report pages (stories R-02, R-03 and R-04).
+"""Generate the PBIR files of the report pages (stories R-02, R-03, R-04 and R-06).
 
 Usage: python build_report.py <pages folder>
        e.g. python build_report.py powerbi/OlistAnalytics.Report/definition/pages
@@ -20,6 +20,9 @@ PAGES = [
 ]
 M = "Key Measures"
 INK, MUTED, ACCENT, GRAY, PREVIOUS = "#0F172A", "#64748B", "#257DE0", "#CBD5E1", "#94A3B8"
+# Text colors checked for WCAG AA contrast (4.5:1): white on NAV_ACTIVE, FOOTER on the page background.
+NAV_ACTIVE, FOOTER = "#1B6AC9", "#475569"
+TOOLTIP_PAGE = "pg90TooltipDetail"
 WILDCARD = [{"dataViewWildcard": {"matchingOption": 1}}]
 
 
@@ -228,7 +231,7 @@ def nav_button(key, x, w, z, label, target, active):
     """Page navigation item on the header band: rounded pill, centered label and a transparent
     button on top for the click. An actionButton alone cannot center its label at this height.
     The current page is drawn in the accent color."""
-    fill, font = (ACCENT, "#FFFFFF") if active else ("#1E293B", GRAY)
+    fill, font = (NAV_ACTIVE, "#FFFFFF") if active else ("#1E293B", GRAY)
     y, h = 9, 24
     flat = {"padding": padding(0, 0, 0, 0), "title": [{"properties": {"show": lit("false")}}],
             "background": [{"properties": {"show": lit("false")}}], "border": [{"properties": {"show": lit("false")}}]}
@@ -310,7 +313,8 @@ def bar(name, kind, x, y, w, h, i, title, subtitle, category, value, fill_measur
         "query": {"queryState": {"Category": {"projections": [category]}, "Y": {"projections": [value]}},
                   "sortDefinition": sort},
         "objects": objects,
-        "visualContainerObjects": chrome(title, subtitle),
+        "visualContainerObjects": dict(chrome(title, subtitle), visualTooltip=[{"properties": {
+            "section": text(TOOLTIP_PAGE)}}]),
         "drillFilterOtherVisuals": True,
     }, filters)
 
@@ -384,7 +388,7 @@ def build_overview():
     }, [measure_filter("FilterTopStates00000001", "State Revenue Rank", 4, "5L")]))
     visuals.append(textbox("v36Footer", 24, 698, 1232, 16, 100,
                            "Source: Olist public dataset, Azure SQL gold layer  ·  Year-over-year comparisons stop in "
-                           "August 2018, the last complete month of data", "9px", PREVIOUS))
+                           "August 2018, the last complete month of data", "9px", FOOTER))
     return page_json("pg01ExecutiveOverview", "Executive Overview"), visuals
 
 
@@ -449,7 +453,7 @@ def build_sales():
     }, [measure_filter("FilterTopCategories0002", "Category Revenue Rank", 4, "5L")]))
     visuals.append(textbox("v36Footer", 24, 698, 1232, 16, 100,
                            "Source: Olist public dataset, Azure SQL gold layer  ·  Real revenue restates each month at "
-                           "December 2018 prices with the IPCA index from Banco Central do Brasil", "9px", PREVIOUS))
+                           "December 2018 prices with the IPCA index from Banco Central do Brasil", "9px", FOOTER))
     return page_json("pg02Sales", "Sales"), visuals
 
 
@@ -523,11 +527,105 @@ def build_delivery():
     }, [measure_filter("FilterStatesLateRate0001", "State Late Rate Top 5", 1, "0L")]))
     visuals.append(textbox("v36Footer", 24, 698, 1232, 16, 100,
                            "Source: Olist public dataset, Azure SQL gold layer  ·  Late means delivered after the estimated "
-                           "date  ·  Review score by delay links each review to its order", "9px", PREVIOUS))
+                           "date  ·  Review score by delay links each review to its order", "9px", FOOTER))
     return page_json("pg03DeliverySatisfaction", "Delivery & Satisfaction"), visuals
 
 
-BUILDERS = {"pg01ExecutiveOverview": build_overview, "pg02Sales": build_sales,
+def build_tooltip():
+    """Report page tooltip used by the bar charts: the main indicators of the hovered item."""
+    page = {"$schema": PAGE_SCHEMA, "name": TOOLTIP_PAGE, "displayName": "Tooltip: detail",
+            "displayOption": "FitToPage", "height": 240, "width": 320,
+            "type": "Tooltip", "visibility": "HiddenInViewMode"}
+    visuals = [
+        textbox("v00Title", 12, 8, 296, 20, 100, "In this selection", "12px", INK, "bold"),
+        container("v01Detail", 4, 30, 312, 206, 200, 1, {
+            "visualType": "multiRowCard",
+            "query": {"queryState": {"Values": {"projections": [
+                measure("Revenue"), measure("Order Count", "Orders"), measure("Late Delivery Rate", "Late delivery rate"),
+                measure("Average Delivery Days", "Average delivery days"),
+                measure("Average Review Score", "Average review score")]}}},
+            "visualContainerObjects": chrome(flat=True, pad=(0, 0, 4, 4)),
+            "drillFilterOtherVisuals": True,
+        }),
+    ]
+    return page, visuals
+
+
+def accessibility(visuals):
+    """Story R-06: alt text for screen readers and a keyboard tab order that follows the reading
+    order (navigation, filters, headline, indicators, insight, charts, footer)."""
+    def order(v):
+        n, kind = v["name"], v["visual"]["visualType"]
+        if "NavButton" in n:
+            return 100
+        if kind == "slicer":
+            return 200
+        if n == "v00HeaderBand":
+            return 300
+        if n[1:3].isdigit() and 10 <= int(n[1:3]) < 30:
+            return 400
+        if n == "v30Insight":
+            return 500
+        if kind in ("lineChart", "clusteredBarChart", "tableEx", "multiRowCard"):
+            return 600
+        if "Footer" in n:
+            return 800
+        return 900  # decorative: navigation pills and their labels, brand text
+
+    def alt(v):
+        n, kind = v["name"], v["visual"]["visualType"]
+        vco = v["visual"].get("visualContainerObjects", {})
+        title = vco.get("title", [{}])[0].get("properties", {}).get("text", {})
+        sub = vco.get("subTitle", [{}])[0].get("properties", {}).get("text", {})
+        title = title.get("expr", {}).get("Literal", {}).get("Value", "").strip("'").replace("''", "'")
+        sub = sub.get("expr", {}).get("Literal", {}).get("Value", "").strip("'").replace("''", "'")
+        label = v["visual"].get("objects", {}).get("label", [{}])[0].get("properties", {}).get("text", {})
+        label = label.get("expr", {}).get("Literal", {}).get("Value", "").strip("'")
+        if "NavButton" in n:
+            tip = vco["visualLink"][0]["properties"]["tooltip"]["expr"]["Literal"]["Value"].strip("'")
+            return tip.replace("''", "'") + " page"
+        if kind == "slicer":
+            head = v["visual"]["objects"]["header"][0]["properties"]["text"]["expr"]["Literal"]["Value"].strip("'")
+            return f"Filter the page by {head.lower()}"
+        if n == "v00HeaderBand":
+            return "Page headline with the main finding for the current filters"
+        if "Kpi" in n:
+            return f"{label}, value for the selected period"
+        if "Change" in n:
+            return f"{kpi_labels[int(n[1:3]) - 1]}, change against the same period of the previous year"
+        if "Spark" in n:
+            return f"{kpi_labels[int(n[1:3]) - 2]}, trend by month in the selected year"
+        if n == "v30Insight":
+            return "Insight for this page: written by AI at each data load, or by rule when filters are applied"
+        if n == "v01Detail":
+            return "Revenue, orders, late delivery rate, delivery days and review score of the hovered item"
+        names = {"lineChart": "Line chart", "clusteredBarChart": "Bar chart", "tableEx": "Table"}
+        if kind in names and title:
+            return f"{names[kind]}: {title}. {sub}".strip()
+        return None
+
+    def rank(v):
+        # KPI tiles are read one at a time: value, change, sparkline (their names are numbered that way).
+        if order(v) == 400:
+            return (400, int(v["name"][1:3]), 0, 0)
+        return (order(v), v["position"]["y"], v["position"]["x"], v["position"]["z"])
+
+    kpi_labels = {}
+    for v in visuals:
+        if "Kpi" in v["name"]:
+            kpi_labels[int(v["name"][1:3])] = v["visual"]["objects"]["label"][0]["properties"]["text"]["expr"][
+                "Literal"]["Value"].strip("'")
+    ranked = sorted(visuals, key=rank)
+    for i, v in enumerate(ranked):
+        v["position"]["tabOrder"] = i * 10
+        description = alt(v)
+        if description:
+            vco = v["visual"].setdefault("visualContainerObjects", {})
+            vco.setdefault("general", [{"properties": {}}])[0]["properties"]["altText"] = text(description)
+    return visuals
+
+
+BUILDERS = {TOOLTIP_PAGE: build_tooltip, "pg01ExecutiveOverview": build_overview, "pg02Sales": build_sales,
             "pg03DeliverySatisfaction": build_delivery}
 
 
@@ -550,9 +648,10 @@ def write_page(out, page, visuals):
 
 def main(pages_dir):
     pages_dir = Path(pages_dir)
-    order = [name for name, *_ in PAGES]
+    order = [name for name, *_ in PAGES] + [TOOLTIP_PAGE]
     for name in order:
-        write_page(pages_dir / name, *BUILDERS[name]())
+        page, visuals = BUILDERS[name]()
+        write_page(pages_dir / name, page, accessibility(visuals))
     (pages_dir / "pages.json").write_text(json.dumps(
         {"$schema": PAGES_SCHEMA, "pageOrder": order, "activePageName": order[0]}, indent=2), encoding="utf-8")
     print("pages.json:", ", ".join(order))

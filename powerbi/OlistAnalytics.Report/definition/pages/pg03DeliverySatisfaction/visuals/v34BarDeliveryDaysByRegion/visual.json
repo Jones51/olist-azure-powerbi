@@ -7,7 +7,7 @@
     "z": 2003,
     "width": 402,
     "height": 196,
-    "tabOrder": 83
+    "tabOrder": 230
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -171,6 +171,32 @@
               "expr": {
                 "Literal": {
                   "Value": "'Average days from purchase to delivery, longest first'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'pg90TooltipDetail'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bar chart: Delivery time by region. Average days from purchase to delivery, longest first'"
                 }
               }
             }

@@ -7,7 +7,7 @@
     "z": 2000,
     "width": 800,
     "height": 196,
-    "tabOrder": 80
+    "tabOrder": 200
   },
   "visual": {
     "visualType": "lineChart",
@@ -244,6 +244,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Share of delivered orders that arrived after the estimated date'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Line chart: Late delivery rate by month. Share of delivered orders that arrived after the estimated date'"
                 }
               }
             }

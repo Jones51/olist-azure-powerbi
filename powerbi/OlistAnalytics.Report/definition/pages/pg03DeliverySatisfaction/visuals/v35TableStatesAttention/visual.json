@@ -7,7 +7,7 @@
     "z": 2004,
     "width": 402,
     "height": 196,
-    "tabOrder": 84
+    "tabOrder": 240
   },
   "visual": {
     "visualType": "tableEx",
@@ -244,6 +244,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Five highest late rates, 100+ delivered orders'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table: States that need attention. Five highest late rates, 100+ delivered orders'"
                 }
               }
             }

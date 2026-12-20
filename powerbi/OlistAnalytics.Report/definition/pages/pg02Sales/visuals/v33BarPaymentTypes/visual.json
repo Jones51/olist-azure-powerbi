@@ -7,7 +7,7 @@
     "z": 2002,
     "width": 402,
     "height": 196,
-    "tabOrder": 82
+    "tabOrder": 230
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -171,6 +171,32 @@
               "expr": {
                 "Literal": {
                   "Value": "'Payment amount by payment type'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'pg90TooltipDetail'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bar chart: How customers pay. Payment amount by payment type'"
                 }
               }
             }

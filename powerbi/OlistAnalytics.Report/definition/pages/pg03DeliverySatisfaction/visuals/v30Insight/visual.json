@@ -7,7 +7,7 @@
     "z": 1500,
     "width": 1232,
     "height": 34,
-    "tabOrder": 70
+    "tabOrder": 190
   },
   "visual": {
     "visualType": "cardVisual",
@@ -190,6 +190,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Insight for this page: written by AI at each data load, or by rule when filters are applied'"
                 }
               }
             }
