@@ -173,3 +173,11 @@ Padronização dos nomes dos projetos e estrutura em inglês, uma vez que a idei
 - **Ajuste humano:** execução dos scripts, criação do workspace, do usuário e do grupo no Entra, atribuição dos papéis e os testes no Desktop e no Service
 - **Erro da IA?** sim, dois de processo. A tabela e os papéis foram criados com o Desktop aberto e não houve pedido claro para salvar na hora; o Desktop foi fechado e tudo precisou ser recriado. E o guia não dizia que, no "Exibir como", é preciso marcar o papel além do usuário. Acerto que vale registrar: o texto de IA é nacional e vazaria para um gestor regional, então a tabela de IA foi bloqueada nos papéis regionais
 - **Tempo estimado poupado:** _preencher_
+
+### 2026-12-22 · R-07 e P-01 · Linha de base de performance
+- **Ferramenta:** Claude (projeto no claude.ai) lendo a exportação do Performance Analyzer e consultando o modelo pelo servidor MCP; DAX Studio para o tamanho das tabelas
+- **Prompt (resumo):** medir o tempo dos visuais e o tamanho do modelo e apontar onde otimizar
+- **Resultado:** `docs/performance/baseline.md`: nenhum visual acima de 1 segundo, um gráfico com DAX mais caro (`TREATAS` sobre `order_id` em texto) e identificadores em texto ocupando mais de 40% do modelo
+- **Ajuste humano:** gravação no Performance Analyzer e medição no DAX Studio
+- **Erro da IA?** nenhum identificado até a revisão
+- **Tempo estimado poupado:** _preencher_
