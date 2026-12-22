@@ -18,39 +18,39 @@ A exceção é o gráfico **Review score by delivery delay**, com 163 a 354 ms d
 
 ## Tamanho do modelo (VertiPaq Analyzer, DAX Studio)
 
-Cerca de 66 MB no total.
+Arquivo: `model-baseline.vpax`. O modelo ocupa 63,3 MB em memória.
 
 | Tabela | Linhas | Tamanho |
 |---|---|---|
-| Reviews | 99.224 | 15,9 MB |
-| Order Items | 112.650 | 12,3 MB |
-| Orders | 99.441 | 11,5 MB |
-| Payments | 103.886 | 10,6 MB |
-| Customer | 96.096 | 10,1 MB |
-| Product | 32.951 | 3,0 MB |
-| Geography | 19.177 | 2,1 MB |
-| Seller, Date, AI Insights e demais | | 0,7 MB |
+| Reviews | 99.224 | 15,2 MB |
+| Order Items | 112.650 | 11,7 MB |
+| Orders | 99.441 | 11,0 MB |
+| Payments | 103.886 | 10,1 MB |
+| Customer | 96.096 | 9,6 MB |
+| Product | 32.951 | 2,8 MB |
+| Geography | 19.177 | 2,0 MB |
+| Seller, Date, AI Insights e demais | | 0,8 MB |
 
-Colunas com os maiores dicionários (consulta `INFO.STORAGETABLECOLUMNS()` pelo servidor MCP):
+As colunas mais pesadas, com dicionário, dados e hierarquia somados:
 
-| Coluna | Dicionário | Usada em medida ou relação? |
-|---|---|---|
-| `Orders[order_id]` | 4,4 MB | Sim, `Review Score by Delivery` |
-| `Reviews[order_id]` | 4,4 MB | Sim, `Review Score by Delivery` |
-| `Order Items[order_id]` | 4,4 MB | Sim, `Average Order Value` |
-| `Payments[order_id]` | 4,4 MB | Não |
-| `Reviews[review_id]` | 4,4 MB | Não |
-| `Customer[customer_unique_id]` | 4,3 MB | Não |
-| `customer_key` (5 tabelas) | 2,4 MB cada | Sim, relação |
-| `Product[product_id]` | 1,3 MB | Não |
-| `Seller[seller_id]` | 0,1 MB | Não |
+| Coluna | Tipo | Tamanho | Usada em medida ou relação? |
+|---|---|---|---|
+| `Payments[order_id]` | Texto | 5,3 MB | Não |
+| `Order Items[order_id]` | Texto | 5,3 MB | Sim, `Average Order Value` |
+| `Orders[order_id]` | Texto | 5,3 MB | Sim, `Review Score by Delivery` |
+| `Reviews[order_id]` | Texto | 5,3 MB | Sim, `Review Score by Delivery` |
+| `Reviews[review_id]` | Texto | 5,3 MB | Não |
+| `Customer[customer_unique_id]` | Texto | 5,2 MB | Não |
+| `customer_key` (5 tabelas) | Inteiro | 3,4 MB cada | Sim, relação |
+| `Product[product_id]` | Texto | 1,6 MB | Não |
+| `product_key` (2 tabelas) | Inteiro | 1,0 MB cada | Sim, relação |
+| `Seller[seller_id]` | Texto | 0,2 MB | Não |
 
-Os identificadores em texto respondem por cerca de 28 MB, mais de 40% do modelo.
+Os identificadores em texto somam cerca de 34 MB, pouco mais da metade do modelo. As chaves inteiras estão com codificação por dicionário (HASH), que para um inteiro quase único gasta mais do que a codificação por valor.
 
 ## Proposta para a P-02 e a P-03
 
-1. **Remover do modelo as cinco colunas de texto sem uso** (`Payments[order_id]`, `Reviews[review_id]`, `Customer[customer_unique_id]`, `Product[product_id]`, `Seller[seller_id]`). Ganho estimado: 14,5 MB, perto de 22% do modelo. Elas continuam no banco.
-2. **Trocar `order_id` em texto por uma chave inteira `order_key`** criada na camada gold, nas tabelas Orders, Order Items e Reviews. Ganho estimado: mais 10 MB ou mais, e o `TREATAS` do gráfico mais lento passa a comparar inteiros.
-3. Medir de novo com os mesmos passos e registrar o antes e depois, incluindo uma rodada com o papel `Regional Manager` ativo (parte que falta da S-07).
-
-Pendente: o arquivo `model-baseline.vpax` não estava na pasta na hora desta análise. Os tamanhos por tabela vieram da tela do DAX Studio e os dicionários, de consulta direta ao modelo.
+1. **Remover do modelo as cinco colunas de texto sem uso** (`Payments[order_id]`, `Reviews[review_id]`, `Customer[customer_unique_id]`, `Product[product_id]`, `Seller[seller_id]`). Ganho estimado: 17,5 MB, perto de 28% do modelo. Elas continuam no banco.
+2. **Trocar `order_id` em texto por uma chave inteira `order_key`** criada na camada gold, nas tabelas Orders, Order Items e Reviews. Ganho estimado: cerca de 6 MB com a chave em dicionário, mais se ela ficar em codificação por valor, e o `TREATAS` do gráfico mais lento passa a comparar inteiros.
+3. **Ajustar as chaves inteiras ocultas**: pedir codificação por valor e desligar a hierarquia de atributo (`IsAvailableInMDX`), que só serve ao Excel. Ganho a medir.
+4. Medir de novo com os mesmos passos e registrar o antes e depois, incluindo uma rodada com o papel `Regional Manager` ativo (parte que falta da S-07).
