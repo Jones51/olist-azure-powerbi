@@ -1,0 +1,6 @@
+/// Executives and data owners: no row filter. Needed because, once roles exist, a viewer who belongs to no role sees nothing.
+role 'All Data'
+	modelPermission: read
+
+	annotation PBI_Id = eb77dfbfd68b42dfb0e7639e913963ff
+

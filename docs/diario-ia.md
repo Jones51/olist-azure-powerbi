@@ -165,3 +165,11 @@ Padronização dos nomes dos projetos e estrutura em inglês, uma vez que a idei
 - **Ajuste humano:** conferência da dica de ferramenta no Desktop
 - **Erro da IA?** sim, um, corrigido antes da entrega: o gerador usava uma sintaxe de texto formatado que a versão do Python da máquina não aceita. Fica pendente o vermelho dos textos de alerta, com contraste 4,4 para um mínimo de 4,5
 - **Tempo estimado poupado:** _preencher_
+
+### 2026-12-21 · S-01, S-04, S-05, S-07, S-10, V-01 a V-03 · Controle de acesso por perfil e publicação no Service
+- **Ferramenta:** Claude (projeto no claude.ai) com o servidor MCP de modelagem (modelo aberto no Desktop)
+- **Prompt (resumo):** implementar o controle de acesso por perfil de usuário e publicar o relatório no Power BI Service para impor a regra de verdade
+- **Resultado:** matriz de acesso, tabela `gold.user_region_access`, tabela oculta `User Access` e três papéis de RLS no modelo (`All Data`, `Regional Manager` dinâmico e `Southeast Region` estático), usuário de banco só de leitura para o Service, workspace `Olist Analytics [Dev]` na capacidade de avaliação e teste com um leitor de verdade. Guia e resultados em `docs/setup-seguranca-acesso.md`
+- **Ajuste humano:** execução dos scripts, criação do workspace, do usuário e do grupo no Entra, atribuição dos papéis e os testes no Desktop e no Service
+- **Erro da IA?** sim, dois de processo. A tabela e os papéis foram criados com o Desktop aberto e não houve pedido claro para salvar na hora; o Desktop foi fechado e tudo precisou ser recriado. E o guia não dizia que, no "Exibir como", é preciso marcar o papel além do usuário. Acerto que vale registrar: o texto de IA é nacional e vazaria para um gestor regional, então a tabela de IA foi bloqueada nos papéis regionais
+- **Tempo estimado poupado:** _preencher_

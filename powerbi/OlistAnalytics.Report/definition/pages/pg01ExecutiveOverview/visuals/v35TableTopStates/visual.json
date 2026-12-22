@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v35TableTopStates",
   "position": {
     "x": 854,
     "y": 496,
     "z": 2004,
-    "width": 402,
     "height": 196,
+    "width": 402,
     "tabOrder": 260
   },
   "visual": {
@@ -91,8 +91,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

@@ -1,0 +1,12 @@
+/// Static row-level security example: customers of the Southeast region only.
+role 'Southeast Region'
+	modelPermission: read
+
+	tablePermission Geography = Geography[Region] = "Southeast"
+
+	tablePermission 'AI Insights' = FALSE()
+
+	tablePermission 'User Access' = FALSE()
+
+	annotation PBI_Id = 2a24a3264c1b41c48f61f3216b545dda
+

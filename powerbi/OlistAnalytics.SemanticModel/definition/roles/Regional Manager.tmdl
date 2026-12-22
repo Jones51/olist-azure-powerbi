@@ -1,0 +1,12 @@
+/// Dynamic row-level security: each user sees only the customer regions mapped to their sign-in name in User Access (gold.user_region_access). A user with no mapping sees no rows.
+role 'Regional Manager'
+	modelPermission: read
+
+	tablePermission 'User Access' = 'User Access'[User Principal Name] = USERPRINCIPALNAME()
+
+	tablePermission Geography = Geography[Region] IN CALCULATETABLE ( VALUES ( 'User Access'[Region] ), 'User Access'[User Principal Name] = USERPRINCIPALNAME() )
+
+	tablePermission 'AI Insights' = FALSE()
+
+	annotation PBI_Id = 2cb9e582aac14e9bb0403bcdd0d921cc
+

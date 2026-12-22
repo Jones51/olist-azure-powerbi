@@ -28,6 +28,11 @@ ref table 'Key Measures'
 ref table 'Time Intelligence'
 ref table 'Revenue Basis'
 ref table 'AI Insights'
+ref table 'User Access'
+
+ref role 'All Data'
+ref role 'Regional Manager'
+ref role 'Southeast Region'
 
 ref cultureInfo pt-BR
 

@@ -1,0 +1,30 @@
+/// Security mapping: which customer regions each user may see (gold.user_region_access). Used only by the dynamic row-level security role; hidden from report authors.
+table 'User Access'
+	isHidden
+	lineageTag: 52eaf1cd-044c-4ab0-9bf2-dc64f72b59ee
+
+	/// Sign-in name (UPN) of the user, compared with USERPRINCIPALNAME().
+	column 'User Principal Name'
+		dataType: string
+		isHidden
+		lineageTag: da37a9fc-6fa3-4067-a449-712f7c754503
+		summarizeBy: none
+		sourceColumn: user_principal_name
+
+	/// Customer region the user may see; same values as Geography[Region].
+	column Region
+		dataType: string
+		isHidden
+		lineageTag: afd5b3cc-e201-4dba-a6c6-8c89e5e9777a
+		summarizeBy: none
+		sourceColumn: region
+
+	partition 'User Access' = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("sql-olist-dev-01.database.windows.net", "sqldb-olist"),
+				    gold_user_region_access = Fonte{[Schema="gold",Item="user_region_access"]}[Data]
+				in
+				    gold_user_region_access
+
