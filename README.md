@@ -65,6 +65,24 @@ Orders delivered on time average a review score of 4.30; late orders average 2.2
 
 The "AI insight" strip on each page is written by a language model (Gemini, free-tier key) at the end of every load. The database computes the aggregated indicators, Data Factory sends only those figures to the model, with the key read from Key Vault through the managed identity, and stores the answer in `gold.ai_insights`. When the reader applies a filter, the strip switches to a rule-based DAX text that follows the selection. Details in [`docs/setup-relatorio-r08.md`](docs/setup-relatorio-r08.md).
 
+## Access control
+
+Row-level security is defined in the semantic model (`powerbi/OlistAnalytics.SemanticModel/definition/roles/`) and was tested in Power BI Desktop and in the Power BI Service.
+
+| Role | Type | What the user sees |
+|---|---|---|
+| All Data | No filter | Every region, plus the AI-generated text |
+| Regional Manager | Dynamic: `USERPRINCIPALNAME()` matched against `gold.user_region_access` | Only the customer regions mapped to the signed-in user; a user with no mapping sees no rows |
+| Southeast Region | Static filter on `Geography[Region]` | Only Southeast customers |
+
+![Regional Manager role, signed in as a South manager: revenue and the region chart show South only](img/rls-manager-south.png)
+
+In the Service, a viewer who belongs to no role gets "Access denied" even with workspace access.
+
+![Power BI Service message for a viewer outside every role](img/service-no-role-access-denied.png)
+
+The full walkthrough and the test results are in [`docs/setup-seguranca-acesso.md`](docs/setup-seguranca-acesso.md) (written in Portuguese).
+
 ## Repository layout
 
 ```
