@@ -10,7 +10,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["Customer","Date","Geography","Product","Order Items","Seller","Orders","Payments","Reviews","Monthly Indicators","AI Insights"]
+annotation PBI_QueryOrder = ["Customer","Date","Geography","Product","Order Items","Seller","Orders","Payments","Reviews","Monthly Indicators","AI Insights","User Access"]
 
 annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling","CalcGroup"]
 

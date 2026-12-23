@@ -28,6 +28,7 @@ table Payments
 		isHidden
 		formatString: 0
 		isAvailableInMdx: false
+		encodingHint: value
 		lineageTag: b9fb94f4-0c3e-448b-9be7-2c39f7f0a3a9
 		summarizeBy: none
 		sourceColumn: customer_key
@@ -39,6 +40,7 @@ table Payments
 		isHidden
 		formatString: 0
 		isAvailableInMdx: false
+		encodingHint: value
 		lineageTag: 62c73ea1-97f8-42ce-843d-9dcc47a369f4
 		summarizeBy: none
 		sourceColumn: geography_key
@@ -83,7 +85,7 @@ table Payments
 				let
 				    Fonte = Sql.Database("sql-olist-dev-01.database.windows.net", "sqldb-olist"),
 				    gold_fact_payments = Fonte{[Schema="gold",Item="fact_payments"]}[Data],
-				    RemovedUnusedColumns = Table.RemoveColumns(gold_fact_payments, {"order_id"})
+				    RemovedUnusedColumns = Table.RemoveColumns(gold_fact_payments, {"order_id", "order_key"})
 				in
 				    RemovedUnusedColumns
 

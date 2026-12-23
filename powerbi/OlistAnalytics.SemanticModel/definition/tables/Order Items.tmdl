@@ -2,17 +2,6 @@
 table 'Order Items'
 	lineageTag: db3b3231-8556-4650-83a7-859ce5e5736e
 
-	/// Order identifier in the source system.
-	column order_id
-		dataType: string
-		isHidden
-		isAvailableInMdx: false
-		lineageTag: b0dc50ab-21b3-4cf6-929f-e88f5a510415
-		summarizeBy: none
-		sourceColumn: order_id
-
-		annotation SummarizationSetBy = Automatic
-
 	/// Sequence of the item inside the order.
 	column order_item_number
 		dataType: int64
@@ -39,6 +28,7 @@ table 'Order Items'
 		isHidden
 		formatString: 0
 		isAvailableInMdx: false
+		encodingHint: value
 		lineageTag: e159d047-ca02-40d6-8184-4acac15225dd
 		summarizeBy: none
 		sourceColumn: customer_key
@@ -50,6 +40,7 @@ table 'Order Items'
 		isHidden
 		formatString: 0
 		isAvailableInMdx: false
+		encodingHint: value
 		lineageTag: 0555d68c-63d1-4951-bf7a-90ec3bd0f688
 		summarizeBy: none
 		sourceColumn: geography_key
@@ -61,6 +52,7 @@ table 'Order Items'
 		isHidden
 		formatString: 0
 		isAvailableInMdx: false
+		encodingHint: value
 		lineageTag: fb3abc3a-1c00-48f9-9756-9d2c3d358674
 		summarizeBy: none
 		sourceColumn: product_key
@@ -72,6 +64,7 @@ table 'Order Items'
 		isHidden
 		formatString: 0
 		isAvailableInMdx: false
+		encodingHint: value
 		lineageTag: cedad0a0-3298-4b01-92fd-43d14c5ce876
 		summarizeBy: none
 		sourceColumn: seller_key
@@ -113,14 +106,28 @@ table 'Order Items'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Integer key of the order. Replaces the 32-character order id of the source system, which stays in the gold layer.
+	column order_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		encodingHint: value
+		lineageTag: 5d443865-45ee-492a-a387-b81c8212cccd
+		summarizeBy: none
+		sourceColumn: order_key
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'Order Items' = m
 		mode: import
 		source =
 				let
 				    Fonte = Sql.Database("sql-olist-dev-01.database.windows.net", "sqldb-olist"),
-				    gold_fact_order_items = Fonte{[Schema="gold",Item="fact_order_items"]}[Data]
+				    gold_fact_order_items = Fonte{[Schema="gold",Item="fact_order_items"]}[Data],
+				    RemovedUnusedColumns = Table.RemoveColumns(gold_fact_order_items, {"order_id"})
 				in
-				    gold_fact_order_items
+				    RemovedUnusedColumns
 
 	annotation PBI_NavigationStepName = Navegação
 

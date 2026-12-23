@@ -2,17 +2,6 @@
 table Reviews
 	lineageTag: 7195437d-3f18-464a-8234-540fad1f8dee
 
-	/// Order identifier in the source system.
-	column order_id
-		dataType: string
-		isHidden
-		isAvailableInMdx: false
-		lineageTag: 211b18e9-7a14-414e-9b50-3301b9cc327d
-		summarizeBy: none
-		sourceColumn: order_id
-
-		annotation SummarizationSetBy = Automatic
-
 	/// Date key of the review. Used by the inactive relationship to Date.
 	column review_date_key
 		dataType: int64
@@ -39,6 +28,7 @@ table Reviews
 		isHidden
 		formatString: 0
 		isAvailableInMdx: false
+		encodingHint: value
 		lineageTag: c6747b7d-2662-48bf-911f-40853eb53002
 		summarizeBy: none
 		sourceColumn: customer_key
@@ -50,6 +40,7 @@ table Reviews
 		isHidden
 		formatString: 0
 		isAvailableInMdx: false
+		encodingHint: value
 		lineageTag: ff2637a2-6ba1-496e-8cf1-ba6a29908056
 		summarizeBy: none
 		sourceColumn: geography_key
@@ -86,13 +77,26 @@ table Reviews
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Integer key of the order. Replaces the 32-character order id of the source system, which stays in the gold layer.
+	column order_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		encodingHint: value
+		lineageTag: 696f652e-c792-42c8-8ae7-51d845a3e5d0
+		summarizeBy: none
+		sourceColumn: order_key
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Reviews = m
 		mode: import
 		source =
 				let
 				    Fonte = Sql.Database("sql-olist-dev-01.database.windows.net", "sqldb-olist"),
 				    gold_fact_reviews = Fonte{[Schema="gold",Item="fact_reviews"]}[Data],
-				    RemovedUnusedColumns = Table.RemoveColumns(gold_fact_reviews, {"review_id"})
+				    RemovedUnusedColumns = Table.RemoveColumns(gold_fact_reviews, {"review_id", "order_id"})
 				in
 				    RemovedUnusedColumns
 

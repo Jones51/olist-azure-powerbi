@@ -8,6 +8,7 @@ table Geography
 		isHidden
 		formatString: 0
 		isAvailableInMdx: false
+		encodingHint: value
 		lineageTag: 4a212e52-add6-42c5-9ea2-8a9d2822379b
 		summarizeBy: none
 		sourceColumn: geography_key

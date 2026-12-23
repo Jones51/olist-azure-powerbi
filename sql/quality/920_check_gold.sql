@@ -44,6 +44,13 @@ FROM (
     UNION ALL SELECT 'items without product', 0, (SELECT COUNT(*) FROM gold.fact_order_items AS f WHERE NOT EXISTS (SELECT 1 FROM gold.dim_product AS d WHERE d.product_key = f.product_key))
     UNION ALL SELECT 'items without seller', 0, (SELECT COUNT(*) FROM gold.fact_order_items AS f WHERE NOT EXISTS (SELECT 1 FROM gold.dim_seller AS d WHERE d.seller_key = f.seller_key))
     UNION ALL SELECT 'items without geography', 0, (SELECT COUNT(*) FROM gold.fact_order_items AS f WHERE NOT EXISTS (SELECT 1 FROM gold.dim_geography AS d WHERE d.geography_key = f.geography_key))
+    -- 5b. order_key: one integer per order, the same in the four facts.
+    UNION ALL SELECT 'distinct order_key in fact_orders', 99441, (SELECT COUNT(DISTINCT order_key) FROM gold.fact_orders)
+    UNION ALL SELECT 'highest order_key', 99441, (SELECT MAX(order_key) FROM gold.fact_orders)
+    UNION ALL SELECT 'items with an order_key different from the order', 0, (SELECT COUNT(*) FROM gold.fact_order_items AS f WHERE NOT EXISTS (SELECT 1 FROM gold.fact_orders AS o WHERE o.order_id = f.order_id AND o.order_key = f.order_key))
+    UNION ALL SELECT 'payments with an order_key different from the order', 0, (SELECT COUNT(*) FROM gold.fact_payments AS f WHERE NOT EXISTS (SELECT 1 FROM gold.fact_orders AS o WHERE o.order_id = f.order_id AND o.order_key = f.order_key))
+    UNION ALL SELECT 'reviews with an order_key different from the order', 0, (SELECT COUNT(*) FROM gold.fact_reviews AS f WHERE NOT EXISTS (SELECT 1 FROM gold.fact_orders AS o WHERE o.order_id = f.order_id AND o.order_key = f.order_key))
+    UNION ALL SELECT 'orders with items, counted by order_key', 98666, (SELECT COUNT(DISTINCT order_key) FROM gold.fact_order_items)
     -- 6. Indicators: one row per month, all filled.
     UNION ALL SELECT 'monthly_indicators (months)', 36, (SELECT COUNT(*) FROM gold.monthly_indicators)
     UNION ALL SELECT 'months without IPCA or USD', 0, (SELECT COUNT(*) FROM gold.monthly_indicators WHERE ipca_monthly_pct IS NULL OR ipca_index IS NULL OR usd_avg IS NULL OR usd_month_end IS NULL)

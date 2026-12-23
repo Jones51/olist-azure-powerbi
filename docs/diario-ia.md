@@ -181,3 +181,11 @@ Padronização dos nomes dos projetos e estrutura em inglês, uma vez que a idei
 - **Ajuste humano:** gravação no Performance Analyzer e medição no DAX Studio
 - **Erro da IA?** nenhum identificado até a revisão
 - **Tempo estimado poupado:** _preencher_
+
+### 2026-12-23 · P-02 e P-03 · Redução do modelo e chave inteira do pedido
+- **Ferramenta:** Claude (projeto no claude.ai) com o servidor MCP de modelagem; DAX Studio para as métricas
+- **Prompt (resumo):** aplicar os cortes apontados na linha de base e explicar como ler as medições à mão
+- **Resultado:** cinco colunas de texto sem uso removidas, hierarquias de atributo desligadas nas chaves, `order_key` inteiro na camada gold (`sql/migrations/003_add_order_key.sql`) substituindo `order_id` no modelo, guia `docs/performance/como-interpretar.md`
+- **Ajuste humano:** execução dos scripts no banco, conferência do 920 e das páginas
+- **Erro da IA?** estimativa inicial do ganho da chave inteira estava alta (10 MB, depois corrigida para cerca de 6 MB); nome de arquivo sugerido sem deixar claro que a extensão deveria ser `.vpax`
+- **Tempo estimado poupado:** _preencher_

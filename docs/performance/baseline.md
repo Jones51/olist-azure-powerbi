@@ -69,6 +69,47 @@ Aplicado no modelo:
 
 O valor "depois" foi somado por consulta ao modelo (segmentos mais dicionários) e deve ser confirmado com um novo `.vpax`. As medidas conferidas antes e depois deram o mesmo resultado: receita 13.591.643,70, ticket médio 137,75, 99.441 pedidos, nota média 4,086, nota no prazo 4,29 e com atraso 2,27, receita de 2018 no Southeast 4.894.010,58.
 
-Ainda não aplicado: `order_key` inteiro (item 2) e codificação por valor nas chaves (parte do item 3, que precisa do Desktop fechado e de uma atualização completa).
+Os itens 2 e 3 foram aplicados em seguida; ver "Resultado final".
 
 Como interpretar estas medições à mão: [como-interpretar.md](como-interpretar.md).
+
+### Tempo dos visuais depois dos cortes (23/12/2026)
+
+Arquivo: `perf-after-cuts.json`, mesmos passos da linha de base.
+
+| Página | Soma do tempo de DAX, antes | Depois |
+|---|---|---|
+| Executive Overview | 265 ms | 624 ms |
+| Sales | 213 a 345 ms | 216 a 282 ms |
+| Delivery & Satisfaction | 460 a 795 ms | 483 a 786 ms |
+
+O tempo de consulta ficou no mesmo patamar, como esperado: remover colunas sem uso reduz memória, não o tempo das consultas que não as liam. A Overview variou para cima nesta rodada e o maior visual passou de 1 segundo na troca de página (1,1 s na Sales e 1,3 s na Delivery), com o mesmo tempo de DAX. É variação entre execuções, dominada pela fila, e pede repetição com cache limpo antes de qualquer conclusão.
+
+## Resultado final (23/12/2026)
+
+Arquivo: `model-after-order-key.vpax`. Aplicados os itens 1 a 3 da proposta, com `order_key` inteiro criado na camada gold (`sql/migrations/003_add_order_key.sql`).
+
+| Tabela | Antes | Depois |
+|---|---|---|
+| Reviews | 15,2 MB | 1,4 MB |
+| Order Items | 11,7 MB | 3,2 MB |
+| Orders | 11,0 MB | 3,4 MB |
+| Payments | 10,1 MB | 2,3 MB |
+| Customer | 9,6 MB | 3,7 MB |
+| Product | 2,8 MB | 1,0 MB |
+| Geography | 2,0 MB | 1,8 MB |
+| **Modelo** | **63,3 MB** | **17,4 MB** |
+
+Redução de 72%. O que mais contou foi a codificação por valor nas chaves inteiras das tabelas de fatos: `customer_key` caiu de 3,4 MB para 0,3 MB em cada fato, e o `order_key` ocupa 0,3 MB onde o `order_id` ocupava 5,3 MB. No lado das dimensões a chave continua em dicionário (HASH), porque a coluna do lado "um" de uma relação precisa dele. Por isso `Customer[customer_key]`, com 2,7 MB, passou a ser a maior coluna do modelo.
+
+Consulta do gráfico "Review score by delivery delay" (nota e participação por faixa de atraso em 2018), com cache limpo:
+
+| Situação | Tempo |
+|---|---|
+| Linha de base, no Performance Analyzer | 163 a 354 ms |
+| Depois, sem papel de RLS | 60 ms (36 ms de storage engine, 24 ms de formula engine) |
+| Depois, com o papel `Southeast Region` | 80 ms |
+
+A medição "depois" foi feita por consulta equivalente pelo servidor MCP, não pelo Performance Analyzer, então a comparação com a linha de base é aproximada. A diferença com e sem RLS, de 20 ms, fecha a parte de performance da S-07.
+
+Medidas conferidas depois da troca, idênticas à linha de base: receita 13.591.643,70, ticket médio 137,75, 99.441 pedidos, nota média 4,086, nota no prazo 4,29 e com atraso 2,27, pagamentos 16.008.872,12. Com o papel `Southeast Region`, 2018 segue em 4.894.010,58 e 37.684 pedidos.

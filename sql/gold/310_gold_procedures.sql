@@ -153,7 +153,10 @@ GO
 CREATE OR ALTER VIEW gold.vw_order_keys
 AS
     -- Helper for the fact loads: the date, customer and geography keys of each order.
-    SELECT o.order_id, o.order_status,
+    -- order_key is an integer surrogate of order_id (a 32-character text). It is the
+    -- same in the four fact tables and is what the semantic model loads, because a
+    -- high-cardinality text column is the most expensive thing to keep in memory.
+    SELECT o.order_id, ROW_NUMBER() OVER (ORDER BY o.order_id) AS order_key, o.order_status,
            YEAR(o.order_purchase_at) * 10000 + MONTH(o.order_purchase_at) * 100 + DAY(o.order_purchase_at) AS purchase_date_key,
            dc.customer_key, dg.geography_key
     FROM core.orders AS o
@@ -174,10 +177,10 @@ BEGIN
         ), payments AS (
             SELECT order_id, SUM(payment_value) AS paid_amount FROM core.order_payments GROUP BY order_id
         )
-        INSERT INTO gold.fact_orders (order_id, purchase_date_key, customer_key, geography_key, order_status, is_delivered,
+        INSERT INTO gold.fact_orders (order_id, order_key, purchase_date_key, customer_key, geography_key, order_status, is_delivered,
                                       delivered_date, estimated_delivery_date, days_to_deliver, days_late, is_late,
                                       item_count, product_amount, freight_amount, paid_amount)
-        SELECT o.order_id, k.purchase_date_key, k.customer_key, k.geography_key, o.order_status,
+        SELECT o.order_id, k.order_key, k.purchase_date_key, k.customer_key, k.geography_key, o.order_status,
                CASE WHEN o.order_delivered_customer_at IS NOT NULL THEN 1 ELSE 0 END,
                CONVERT(DATE, o.order_delivered_customer_at),
                o.order_estimated_delivery_date,
@@ -200,9 +203,9 @@ BEGIN
     SET NOCOUNT ON; SET XACT_ABORT ON;
     BEGIN TRANSACTION;
         DELETE FROM gold.fact_order_items;
-        INSERT INTO gold.fact_order_items (order_id, order_item_number, purchase_date_key, customer_key, geography_key,
+        INSERT INTO gold.fact_order_items (order_id, order_key, order_item_number, purchase_date_key, customer_key, geography_key,
                                            product_key, seller_key, order_status, product_amount, freight_amount)
-        SELECT i.order_id, i.order_item_id, k.purchase_date_key, k.customer_key, k.geography_key,
+        SELECT i.order_id, k.order_key, i.order_item_id, k.purchase_date_key, k.customer_key, k.geography_key,
                dp.product_key, ds.seller_key, k.order_status, i.price, i.freight_value
         FROM core.order_items AS i
         JOIN gold.vw_order_keys AS k  ON k.order_id = i.order_id
@@ -220,9 +223,9 @@ BEGIN
     SET NOCOUNT ON; SET XACT_ABORT ON;
     BEGIN TRANSACTION;
         DELETE FROM gold.fact_payments;
-        INSERT INTO gold.fact_payments (order_id, payment_sequence, purchase_date_key, customer_key, geography_key,
+        INSERT INTO gold.fact_payments (order_id, order_key, payment_sequence, purchase_date_key, customer_key, geography_key,
                                         payment_type, installments, payment_amount)
-        SELECT p.order_id, p.payment_sequential, k.purchase_date_key, k.customer_key, k.geography_key,
+        SELECT p.order_id, k.order_key, p.payment_sequential, k.purchase_date_key, k.customer_key, k.geography_key,
                COALESCE(REPLACE(p.payment_type, '_', ' '), 'not defined'),
                p.payment_installments, p.payment_value
         FROM core.order_payments AS p
@@ -239,9 +242,9 @@ BEGIN
     SET NOCOUNT ON; SET XACT_ABORT ON;
     BEGIN TRANSACTION;
         DELETE FROM gold.fact_reviews;
-        INSERT INTO gold.fact_reviews (review_id, order_id, review_date_key, purchase_date_key, customer_key, geography_key,
+        INSERT INTO gold.fact_reviews (review_id, order_id, order_key, review_date_key, purchase_date_key, customer_key, geography_key,
                                        review_score, has_comment, hours_to_answer)
-        SELECT r.review_id, r.order_id,
+        SELECT r.review_id, r.order_id, k.order_key,
                YEAR(r.review_created_date) * 10000 + MONTH(r.review_created_date) * 100 + DAY(r.review_created_date),
                k.purchase_date_key, k.customer_key, k.geography_key,
                r.review_score,

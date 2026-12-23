@@ -8,6 +8,7 @@ table Seller
 		isHidden
 		formatString: 0
 		isAvailableInMdx: false
+		encodingHint: value
 		lineageTag: 0f236087-47cb-42a3-bcd2-755eee970441
 		summarizeBy: none
 		sourceColumn: seller_key

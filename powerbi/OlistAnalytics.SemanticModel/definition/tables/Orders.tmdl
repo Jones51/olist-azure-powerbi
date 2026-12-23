@@ -2,17 +2,6 @@
 table Orders
 	lineageTag: b7a3b2ef-c932-4d0c-b188-105142bbebd1
 
-	/// Order identifier in the source system.
-	column order_id
-		dataType: string
-		isHidden
-		isAvailableInMdx: false
-		lineageTag: 420724ac-8a4a-4e86-86cd-12220e07d925
-		summarizeBy: none
-		sourceColumn: order_id
-
-		annotation SummarizationSetBy = Automatic
-
 	column purchase_date_key
 		dataType: int64
 		isHidden
@@ -28,6 +17,7 @@ table Orders
 		isHidden
 		formatString: 0
 		isAvailableInMdx: false
+		encodingHint: value
 		lineageTag: b012302a-af6f-4f9a-a7f3-b639300282f6
 		summarizeBy: none
 		sourceColumn: customer_key
@@ -39,6 +29,7 @@ table Orders
 		isHidden
 		formatString: 0
 		isAvailableInMdx: false
+		encodingHint: value
 		lineageTag: 8e620ec0-1f02-4bde-830e-74dd50af72a5
 		summarizeBy: none
 		sourceColumn: geography_key
@@ -184,14 +175,28 @@ table Orders
 		sourceColumn: delay_band
 		sortByColumn: 'Delay Band Order'
 
+	/// Integer key of the order. Replaces the 32-character order id of the source system, which stays in the gold layer.
+	column order_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		isAvailableInMdx: false
+		encodingHint: value
+		lineageTag: f6ae3b07-2126-4d78-93ec-35427f28dcca
+		summarizeBy: none
+		sourceColumn: order_key
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Orders = m
 		mode: import
 		source =
 				let
 				    Fonte = Sql.Database("sql-olist-dev-01.database.windows.net", "sqldb-olist"),
-				    gold_fact_orders = Fonte{[Schema="gold",Item="fact_orders"]}[Data]
+				    gold_fact_orders = Fonte{[Schema="gold",Item="fact_orders"]}[Data],
+				    RemovedUnusedColumns = Table.RemoveColumns(gold_fact_orders, {"order_id"})
 				in
-				    gold_fact_orders
+				    RemovedUnusedColumns
 
 	annotation PBI_NavigationStepName = Navegação
 

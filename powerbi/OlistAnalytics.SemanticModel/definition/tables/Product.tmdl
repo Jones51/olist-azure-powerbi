@@ -8,6 +8,7 @@ table Product
 		isHidden
 		formatString: 0
 		isAvailableInMdx: false
+		encodingHint: value
 		lineageTag: 5156dc62-c7cd-45c4-aeb1-cc405aee3936
 		summarizeBy: none
 		sourceColumn: product_key

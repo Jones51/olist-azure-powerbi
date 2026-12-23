@@ -8,6 +8,7 @@ table Customer
 		isHidden
 		formatString: 0
 		isAvailableInMdx: false
+		encodingHint: value
 		lineageTag: bf7f5b39-ac4b-418b-8837-93d8b78d03e5
 		summarizeBy: none
 		sourceColumn: customer_key

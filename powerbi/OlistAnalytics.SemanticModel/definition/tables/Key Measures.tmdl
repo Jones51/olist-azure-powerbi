@@ -27,7 +27,7 @@ table 'Key Measures'
 		lineageTag: ca3ea9e3-6137-4834-8c8c-77dfb20a557c
 
 	/// Revenue divided by the number of orders that have at least one item, in BRL.
-	measure 'Average Order Value' = DIVIDE ( [Revenue], DISTINCTCOUNT ( 'Order Items'[order_id] ) )
+	measure 'Average Order Value' = DIVIDE ( [Revenue], DISTINCTCOUNT ( 'Order Items'[order_key] ) )
 		formatString: "R$" #,0.00
 		displayFolder: Sales
 		lineageTag: 958dd294-ad75-4eaf-8d41-653b38635a45
@@ -466,11 +466,11 @@ table 'Key Measures'
 		displayFolder: Report Formatting
 		lineageTag: e3655800-10e4-4a3c-b2de-9d024bb6a7d4
 
-	/// Average review score of the orders in the current selection of the Orders table. Carries filters on order attributes, such as the delay band, to the reviews through the order id.
+	/// Average review score of the orders in the current selection of the Orders table. Carries filters on order attributes, such as the delay band, to the reviews through the order key.
 	measure 'Review Score by Delivery' =
 			CALCULATE (
 			    [Average Review Score],
-			    TREATAS ( VALUES ( Orders[order_id] ), Reviews[order_id] )
+			    TREATAS ( VALUES ( Orders[order_key] ), Reviews[order_key] )
 			)
 		formatString: 0.00
 		displayFolder: Reviews

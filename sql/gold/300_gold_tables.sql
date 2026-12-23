@@ -95,6 +95,7 @@ BEGIN
     -- Grain: one row per order.
     CREATE TABLE gold.fact_orders (
         order_id                CHAR(32)      NOT NULL CONSTRAINT PK_gold_fact_orders PRIMARY KEY,
+        order_key               INT           NOT NULL,   -- integer surrogate of order_id, used by the semantic model
         purchase_date_key       INT           NOT NULL,
         customer_key            INT           NOT NULL,
         geography_key           INT           NOT NULL,   -- customer location
@@ -124,6 +125,7 @@ BEGIN
     -- Grain: one row per order item. This is the revenue table.
     CREATE TABLE gold.fact_order_items (
         order_id                CHAR(32)      NOT NULL,
+        order_key               INT           NOT NULL,
         order_item_number       SMALLINT      NOT NULL,
         purchase_date_key       INT           NOT NULL,
         customer_key            INT           NOT NULL,
@@ -143,6 +145,7 @@ BEGIN
     -- Grain: one row per payment of an order.
     CREATE TABLE gold.fact_payments (
         order_id                CHAR(32)      NOT NULL,
+        order_key               INT           NOT NULL,
         payment_sequence        SMALLINT      NOT NULL,
         purchase_date_key       INT           NOT NULL,
         customer_key            INT           NOT NULL,
@@ -161,6 +164,7 @@ BEGIN
     CREATE TABLE gold.fact_reviews (
         review_id               CHAR(32)      NOT NULL,
         order_id                CHAR(32)      NOT NULL,
+        order_key               INT           NOT NULL,
         review_date_key         INT           NULL,
         purchase_date_key       INT           NOT NULL,
         customer_key            INT           NOT NULL,
