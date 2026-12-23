@@ -6,6 +6,7 @@ table 'Order Items'
 	column order_id
 		dataType: string
 		isHidden
+		isAvailableInMdx: false
 		lineageTag: b0dc50ab-21b3-4cf6-929f-e88f5a510415
 		summarizeBy: none
 		sourceColumn: order_id
@@ -37,6 +38,7 @@ table 'Order Items'
 		dataType: int64
 		isHidden
 		formatString: 0
+		isAvailableInMdx: false
 		lineageTag: e159d047-ca02-40d6-8184-4acac15225dd
 		summarizeBy: none
 		sourceColumn: customer_key
@@ -47,6 +49,7 @@ table 'Order Items'
 		dataType: int64
 		isHidden
 		formatString: 0
+		isAvailableInMdx: false
 		lineageTag: 0555d68c-63d1-4951-bf7a-90ec3bd0f688
 		summarizeBy: none
 		sourceColumn: geography_key
@@ -57,6 +60,7 @@ table 'Order Items'
 		dataType: int64
 		isHidden
 		formatString: 0
+		isAvailableInMdx: false
 		lineageTag: fb3abc3a-1c00-48f9-9756-9d2c3d358674
 		summarizeBy: none
 		sourceColumn: product_key
@@ -67,6 +71,7 @@ table 'Order Items'
 		dataType: int64
 		isHidden
 		formatString: 0
+		isAvailableInMdx: false
 		lineageTag: cedad0a0-3298-4b01-92fd-43d14c5ce876
 		summarizeBy: none
 		sourceColumn: seller_key

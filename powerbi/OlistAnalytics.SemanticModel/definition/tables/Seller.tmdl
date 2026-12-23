@@ -7,19 +7,10 @@ table Seller
 		dataType: int64
 		isHidden
 		formatString: 0
+		isAvailableInMdx: false
 		lineageTag: 0f236087-47cb-42a3-bcd2-755eee970441
 		summarizeBy: none
 		sourceColumn: seller_key
-
-		annotation SummarizationSetBy = Automatic
-
-	/// Seller identifier in the source system.
-	column seller_id
-		dataType: string
-		isHidden
-		lineageTag: 1dbb6a90-11c5-42c2-8641-894b17c0b8a3
-		summarizeBy: none
-		sourceColumn: seller_id
 
 		annotation SummarizationSetBy = Automatic
 
@@ -90,9 +81,10 @@ table Seller
 		source =
 				let
 				    Fonte = Sql.Database("sql-olist-dev-01.database.windows.net", "sqldb-olist"),
-				    gold_dim_seller = Fonte{[Schema="gold",Item="dim_seller"]}[Data]
+				    gold_dim_seller = Fonte{[Schema="gold",Item="dim_seller"]}[Data],
+				    RemovedUnusedColumns = Table.RemoveColumns(gold_dim_seller, {"seller_id"})
 				in
-				    gold_dim_seller
+				    RemovedUnusedColumns
 
 	annotation PBI_NavigationStepName = Navegação
 

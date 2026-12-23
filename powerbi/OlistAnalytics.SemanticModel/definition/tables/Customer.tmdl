@@ -7,19 +7,10 @@ table Customer
 		dataType: int64
 		isHidden
 		formatString: 0
+		isAvailableInMdx: false
 		lineageTag: bf7f5b39-ac4b-418b-8837-93d8b78d03e5
 		summarizeBy: none
 		sourceColumn: customer_key
-
-		annotation SummarizationSetBy = Automatic
-
-	/// Identifier of the person in the source system.
-	column customer_unique_id
-		dataType: string
-		isHidden
-		lineageTag: 42b1fc58-6495-4309-8c76-91b29c57c8a4
-		summarizeBy: none
-		sourceColumn: customer_unique_id
 
 		annotation SummarizationSetBy = Automatic
 
@@ -88,9 +79,10 @@ table Customer
 		source =
 				let
 				    Fonte = Sql.Database("sql-olist-dev-01.database.windows.net", "sqldb-olist"),
-				    gold_dim_customer = Fonte{[Schema="gold",Item="dim_customer"]}[Data]
+				    gold_dim_customer = Fonte{[Schema="gold",Item="dim_customer"]}[Data],
+				    RemovedUnusedColumns = Table.RemoveColumns(gold_dim_customer, {"customer_unique_id"})
 				in
-				    gold_dim_customer
+				    RemovedUnusedColumns
 
 	annotation PBI_NavigationStepName = Navegação
 

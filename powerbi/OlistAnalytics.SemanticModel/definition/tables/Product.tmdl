@@ -7,19 +7,10 @@ table Product
 		dataType: int64
 		isHidden
 		formatString: 0
+		isAvailableInMdx: false
 		lineageTag: 5156dc62-c7cd-45c4-aeb1-cc405aee3936
 		summarizeBy: none
 		sourceColumn: product_key
-
-		annotation SummarizationSetBy = Automatic
-
-	/// Product identifier in the source system.
-	column product_id
-		dataType: string
-		isHidden
-		lineageTag: e6e7a56b-d881-43e5-986d-1215e151a6ec
-		summarizeBy: none
-		sourceColumn: product_id
 
 		annotation SummarizationSetBy = Automatic
 
@@ -106,9 +97,10 @@ table Product
 		source =
 				let
 				    Fonte = Sql.Database("sql-olist-dev-01.database.windows.net", "sqldb-olist"),
-				    gold_dim_product = Fonte{[Schema="gold",Item="dim_product"]}[Data]
+				    gold_dim_product = Fonte{[Schema="gold",Item="dim_product"]}[Data],
+				    RemovedUnusedColumns = Table.RemoveColumns(gold_dim_product, {"product_id"})
 				in
-				    gold_dim_product
+				    RemovedUnusedColumns
 
 	annotation PBI_NavigationStepName = Navegação
 

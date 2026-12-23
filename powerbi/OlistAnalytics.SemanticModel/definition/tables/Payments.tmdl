@@ -2,16 +2,6 @@
 table Payments
 	lineageTag: ca3e00d6-5464-4732-a382-cc38d1dae50e
 
-	/// Order identifier in the source system.
-	column order_id
-		dataType: string
-		isHidden
-		lineageTag: dde52641-a67f-47c1-94dc-fc28efc64482
-		summarizeBy: none
-		sourceColumn: order_id
-
-		annotation SummarizationSetBy = Automatic
-
 	/// Sequence of the payment inside the order.
 	column payment_sequence
 		dataType: int64
@@ -37,6 +27,7 @@ table Payments
 		dataType: int64
 		isHidden
 		formatString: 0
+		isAvailableInMdx: false
 		lineageTag: b9fb94f4-0c3e-448b-9be7-2c39f7f0a3a9
 		summarizeBy: none
 		sourceColumn: customer_key
@@ -47,6 +38,7 @@ table Payments
 		dataType: int64
 		isHidden
 		formatString: 0
+		isAvailableInMdx: false
 		lineageTag: 62c73ea1-97f8-42ce-843d-9dcc47a369f4
 		summarizeBy: none
 		sourceColumn: geography_key
@@ -90,9 +82,10 @@ table Payments
 		source =
 				let
 				    Fonte = Sql.Database("sql-olist-dev-01.database.windows.net", "sqldb-olist"),
-				    gold_fact_payments = Fonte{[Schema="gold",Item="fact_payments"]}[Data]
+				    gold_fact_payments = Fonte{[Schema="gold",Item="fact_payments"]}[Data],
+				    RemovedUnusedColumns = Table.RemoveColumns(gold_fact_payments, {"order_id"})
 				in
-				    gold_fact_payments
+				    RemovedUnusedColumns
 
 	annotation PBI_NavigationStepName = Navegação
 

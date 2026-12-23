@@ -6,6 +6,7 @@ table Orders
 	column order_id
 		dataType: string
 		isHidden
+		isAvailableInMdx: false
 		lineageTag: 420724ac-8a4a-4e86-86cd-12220e07d925
 		summarizeBy: none
 		sourceColumn: order_id
@@ -26,6 +27,7 @@ table Orders
 		dataType: int64
 		isHidden
 		formatString: 0
+		isAvailableInMdx: false
 		lineageTag: b012302a-af6f-4f9a-a7f3-b639300282f6
 		summarizeBy: none
 		sourceColumn: customer_key
@@ -36,6 +38,7 @@ table Orders
 		dataType: int64
 		isHidden
 		formatString: 0
+		isAvailableInMdx: false
 		lineageTag: 8e620ec0-1f02-4bde-830e-74dd50af72a5
 		summarizeBy: none
 		sourceColumn: geography_key

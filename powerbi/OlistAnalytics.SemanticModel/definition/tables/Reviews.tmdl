@@ -2,20 +2,11 @@
 table Reviews
 	lineageTag: 7195437d-3f18-464a-8234-540fad1f8dee
 
-	/// Review identifier in the source system.
-	column review_id
-		dataType: string
-		isHidden
-		lineageTag: 73bb633c-b436-46ee-bdfc-fb71407f2903
-		summarizeBy: none
-		sourceColumn: review_id
-
-		annotation SummarizationSetBy = Automatic
-
 	/// Order identifier in the source system.
 	column order_id
 		dataType: string
 		isHidden
+		isAvailableInMdx: false
 		lineageTag: 211b18e9-7a14-414e-9b50-3301b9cc327d
 		summarizeBy: none
 		sourceColumn: order_id
@@ -47,6 +38,7 @@ table Reviews
 		dataType: int64
 		isHidden
 		formatString: 0
+		isAvailableInMdx: false
 		lineageTag: c6747b7d-2662-48bf-911f-40853eb53002
 		summarizeBy: none
 		sourceColumn: customer_key
@@ -57,6 +49,7 @@ table Reviews
 		dataType: int64
 		isHidden
 		formatString: 0
+		isAvailableInMdx: false
 		lineageTag: ff2637a2-6ba1-496e-8cf1-ba6a29908056
 		summarizeBy: none
 		sourceColumn: geography_key
@@ -98,9 +91,10 @@ table Reviews
 		source =
 				let
 				    Fonte = Sql.Database("sql-olist-dev-01.database.windows.net", "sqldb-olist"),
-				    gold_fact_reviews = Fonte{[Schema="gold",Item="fact_reviews"]}[Data]
+				    gold_fact_reviews = Fonte{[Schema="gold",Item="fact_reviews"]}[Data],
+				    RemovedUnusedColumns = Table.RemoveColumns(gold_fact_reviews, {"review_id"})
 				in
-				    gold_fact_reviews
+				    RemovedUnusedColumns
 
 	annotation PBI_NavigationStepName = Navegação
 

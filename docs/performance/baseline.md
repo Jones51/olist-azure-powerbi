@@ -54,3 +54,21 @@ Os identificadores em texto somam cerca de 34 MB, pouco mais da metade do modelo
 2. **Trocar `order_id` em texto por uma chave inteira `order_key`** criada na camada gold, nas tabelas Orders, Order Items e Reviews. Ganho estimado: cerca de 6 MB com a chave em dicionário, mais se ela ficar em codificação por valor, e o `TREATAS` do gráfico mais lento passa a comparar inteiros.
 3. **Ajustar as chaves inteiras ocultas**: pedir codificação por valor e desligar a hierarquia de atributo (`IsAvailableInMDX`), que só serve ao Excel. Ganho a medir.
 4. Medir de novo com os mesmos passos e registrar o antes e depois, incluindo uma rodada com o papel `Regional Manager` ativo (parte que falta da S-07).
+
+## Depois dos primeiros cortes (22/12/2026)
+
+Aplicado no modelo:
+
+- Removidas as cinco colunas de texto sem uso, também na consulta de origem (`Table.RemoveColumns`), para que não voltem na atualização.
+- Hierarquia de atributo desligada (`IsAvailableInMDX = false`) nas chaves ocultas e nos três `order_id` que continuam em uso.
+
+| Medição | Antes | Depois |
+|---|---|---|
+| Tamanho do modelo | 63,3 MB | cerca de 40 MB |
+| Hierarquias de atributo que restaram | não medido | 1,0 MB |
+
+O valor "depois" foi somado por consulta ao modelo (segmentos mais dicionários) e deve ser confirmado com um novo `.vpax`. As medidas conferidas antes e depois deram o mesmo resultado: receita 13.591.643,70, ticket médio 137,75, 99.441 pedidos, nota média 4,086, nota no prazo 4,29 e com atraso 2,27, receita de 2018 no Southeast 4.894.010,58.
+
+Ainda não aplicado: `order_key` inteiro (item 2) e codificação por valor nas chaves (parte do item 3, que precisa do Desktop fechado e de uma atualização completa).
+
+Como interpretar estas medições à mão: [como-interpretar.md](como-interpretar.md).
