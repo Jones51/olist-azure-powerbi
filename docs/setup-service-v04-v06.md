@@ -43,11 +43,10 @@ Os rótulos estão em inglês, como na documentação. Na sua tela em português
 1. Em app.powerbi.com, abra o workspace `Olist Analytics [Dev]` e clique em **Create deployment pipeline**. Se não achar o botão, use o menu **Workspaces > Deployment pipelines > New pipeline**.
 2. Nome: `Olist Analytics`. Descrição: "Promotes the Olist model and report from development to production". Avance.
 3. Na tela de estágios, **apague o estágio Test** e deixe só **Development** e **Production**. Crie.
-4. Se criou pelo menu geral, atribua o workspace `Olist Analytics [Dev]` ao estágio **Development**. Criando de dentro do workspace, isso já vem feito.
-5. Selecione o estágio **Production**, marque o modelo semântico e o relatório e clique em **Deploy**. Escreva uma nota, por exemplo "First release: model 17 MB, RLS roles, three report pages".
-6. O Fabric cria um workspace novo para produção. Abra as configurações dele e:
-   - ajuste o nome para `Olist Analytics [Prod]`, se vier diferente;
-   - confira em **License info** que o tipo é **Fabric Trial**.
+4. No estágio **Development**, escolha `Olist Analytics [Dev]` e confirme no botão verde com o visto. O estágio passa a listar o modelo e o relatório.
+5. Em outra aba, crie o workspace de produção: **Workspaces > Novo workspace**, nome `Olist Analytics [Prod]`, descrição "Olist portfolio case: production workspace", tipo de licença **Fabric Trial**. Ele fica vazio.
+6. De volta ao pipeline, atualize a página. No estágio **Production**, escolha `Olist Analytics [Prod]` e confirme no botão verde. Um workspace só pode ocupar um estágio, então o de Dev não serve aqui.
+7. Com o estágio Production selecionado, a parte de baixo da tela mostra **Deploy from Development**. Marque o modelo semântico e o relatório e clique em **Deploy**. Escreva uma nota, por exemplo "First release: model 17 MB, RLS roles, three report pages".
 
 Print: `img\service-pipeline-first-deploy.png`, com os dois estágios e o sinal de que estão iguais.
 
