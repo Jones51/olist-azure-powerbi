@@ -104,6 +104,20 @@ Para mostrar o fluxo completo uma vez:
 
 Print: `img\service-pipeline-compare.png`, com a tela de comparação antes da implantação.
 
+### Resultado (23/12/2026)
+
+Mudança de teste: o fatiador de ano da Executive Overview foi deslocado e o relatório republicado em Dev.
+
+| Etapa | O que apareceu | Evidência |
+|---|---|---|
+| Depois de publicar em Dev | Estágio Production marcado com "Items not the same as source"; relatório "Different from source" e modelo "Same as source" | `img/service-pipeline-compare.png` |
+| Implantação | Só o relatório foi selecionado e implantado, com a nota "Filter place change" | |
+| Atualização do app | O fatiador apareceu na nova posição no app de produção | |
+
+O pipeline identificou que só o relatório mudou, então o modelo de produção não foi tocado e não precisou de nova atualização de dados. A mudança de teste foi desfeita em seguida pelo mesmo caminho.
+
+Também conferido: credencial do modelo de Dev atualizada depois da troca de senha do `pbi_service_reader`, atualização diária agendada em produção e grupo de leitores removido do workspace de Dev.
+
 ## 8. O que este case simplifica
 
 - **Um banco só.** Dev e Prod leem o mesmo `sqldb-olist`. Em um projeto com dois bancos, o estágio de produção teria uma regra de implantação (Deployment rules > Data source rule) trocando o servidor e o banco, ou parâmetros no modelo com uma regra de parâmetro. Regras não podem ser criadas no estágio de desenvolvimento e só valem a partir da implantação seguinte.
