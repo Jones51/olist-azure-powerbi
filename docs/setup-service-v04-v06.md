@@ -82,6 +82,16 @@ Existem dois tipos de app no Service. O app de workspace é um por workspace e s
 
 Prints: `img\service-app-manager-southeast.png` e `img\service-app-audience.png`. O domínio do tenant aparece nessas telas e é coberto antes do commit.
 
+### Resultado (23/12/2026)
+
+| Passo | Resultado | Evidência |
+|---|---|---|
+| Primeira implantação | Modelo e relatório iguais nos dois estágios, "Successful deployment" | `img/service-pipeline-first-deploy.png` |
+| Público do app | Só o grupo `sg-olist-regional-managers`, organização inteira desmarcada | `img/service-app-audience.png` |
+| `manager.southeast` no app | R$ 4,89 M e 38 mil pedidos em 2018, só Southeast, insight por regra | `img/service-app-manager-southeast.png` |
+
+Os valores são os mesmos do teste no workspace de desenvolvimento, agora com o modelo de 17 MB e o acesso vindo só pelo app. O link do app não fica no repositório, porque ele traz o identificador do tenant.
+
 ## 7. Ciclo de uma mudança
 
 Para mostrar o fluxo completo uma vez:
