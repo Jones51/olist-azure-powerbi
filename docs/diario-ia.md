@@ -190,10 +190,10 @@ Padronização dos nomes dos projetos e estrutura em inglês, uma vez que a idei
 - **Erro da IA?** estimativa inicial do ganho da chave inteira estava alta (10 MB, depois corrigida para cerca de 6 MB); nome de arquivo sugerido sem deixar claro que a extensão deveria ser `.vpax`
 - **Tempo estimado poupado:** _preencher_
 
-### 2026-12-23 · V-04 a V-06 · Ambientes Dev e Prod, pipeline de implantação e app
+### 2026-12-23 · V-01, V-05 e V-06 · Ambientes Dev e Prod, pipeline de implantação e app
 - **Ferramenta:** Claude (projeto no claude.ai), com consulta à documentação da Microsoft
 - **Prompt (resumo):** montar os ambientes, a publicação controlada e o app para os leitores
 - **Resultado:** `docs/setup-service-v04-v06.md`; pipeline de dois estágios, workspace de produção configurado, app com público restrito ao grupo de segurança e RLS conferido pelo app
 - **Ajuste humano:** toda a execução no Power BI Service e os testes com o usuário leitor
-- **Erro da IA?** o guia descrevia a tela antiga do pipeline (implantar em estágio vazio); na tela nova foi preciso criar o workspace de produção antes e atribuí-lo ao estágio
+- **Erro da IA?** o guia descrevia a tela antiga do pipeline (implantar em estágio vazio); na tela nova foi preciso criar o workspace de produção antes e atribuí-lo ao estágio. A IA também numerou as histórias de memória (V-04 a V-06) sem reler o backlog; o certo era V-01, V-05 e V-06, corrigido depois
 - **Tempo estimado poupado:** _preencher_

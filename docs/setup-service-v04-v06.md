@@ -1,6 +1,6 @@
-# Ambientes Dev e Prod, pipeline de implantação e app (V-04 a V-06)
+# Ambientes Dev e Prod, pipeline de implantação e app (V-01, V-05 e V-06)
 
-Continuação do [setup-seguranca-acesso.md](setup-seguranca-acesso.md). Até aqui existe um workspace só, `Olist Analytics [Dev]`, e o leitor de teste entra nele como Visualizador. O objetivo agora é separar quem constrói de quem consome.
+Continuação do [setup-seguranca-acesso.md](setup-seguranca-acesso.md). No backlog, este guia cobre a V-01 (workspace de produção), a V-05 (pipeline de implantação) e a V-06 (app). A V-04, integração do workspace com o Git, não está aqui e segue aberta. O nome do arquivo ficou da primeira versão. Até aqui existe um workspace só, `Olist Analytics [Dev]`, e o leitor de teste entra nele como Visualizador. O objetivo agora é separar quem constrói de quem consome.
 
 ## 1. Desenho
 
@@ -36,7 +36,7 @@ Por isso, depois da primeira implantação, produção precisa de quatro configu
 - Ser administrador desse workspace (feito).
 - Capacidade: cada estágio precisa de um workspace em capacidade do Fabric. A avaliação atende.
 
-## 3. Criar o pipeline e promover (V-04)
+## 3. Criar o pipeline e promover (V-05)
 
 Os rótulos estão em inglês, como na documentação. Na sua tela em português podem aparecer traduzidos.
 
@@ -50,7 +50,7 @@ Os rótulos estão em inglês, como na documentação. Na sua tela em português
 
 Print: `img\service-pipeline-first-deploy.png`, com os dois estágios e o sinal de que estão iguais.
 
-## 4. Configurar produção (V-05)
+## 4. Configurar produção (V-01 e V-05)
 
 No workspace `Olist Analytics [Prod]`, no modelo semântico `OlistAnalytics`:
 
