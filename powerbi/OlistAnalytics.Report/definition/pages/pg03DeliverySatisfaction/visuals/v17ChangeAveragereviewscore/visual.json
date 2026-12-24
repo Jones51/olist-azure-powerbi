@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v17ChangeAveragereviewscore",
   "position": {
     "x": 650,
     "y": 154,
-    "z": 1102,
-    "width": 290,
+    "z": 21000,
     "height": 24,
+    "width": 290,
     "tabOrder": 140
   },
   "visual": {

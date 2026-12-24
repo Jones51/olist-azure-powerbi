@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v10KpiLatedeliveryrate",
   "position": {
     "x": 24,
     "y": 94,
-    "z": 1000,
-    "width": 298,
+    "z": 15000,
     "height": 146,
+    "width": 298,
     "tabOrder": 70
   },
   "visual": {

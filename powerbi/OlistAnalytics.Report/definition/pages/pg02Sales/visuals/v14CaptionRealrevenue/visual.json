@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v14CaptionRealrevenue",
   "position": {
     "x": 359,
     "y": 156,
-    "z": 1101,
-    "width": 262,
+    "z": 21000,
     "height": 20,
+    "width": 262,
     "tabOrder": 120
   },
   "visual": {
